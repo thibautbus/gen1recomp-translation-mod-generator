@@ -1,0 +1,93 @@
+# Once a day, compare the pinned gen1recomp revision with its latest release
+# and open an issue when it moves or adds text the mods translate.  While that
+# issue is open, later releases update it instead of opening another one.
+name: Engine drift
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "gen1recomp release to compare (empty: the latest)"
+        default: ""
+      open_issue:
+        description: "Open an issue (otherwise only write the run summary)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: engine-drift
+
+jobs:
+  compare:
+    # Scheduled workflows would run on forks that enable them too.
+    if: github.event_name != 'schedule' || github.repository == 'thibautbus/gen1recomp-translation-mod-generator'
+    runs-on: ubuntu-22.04
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      ENGINE: bryanthaboi/gen1recomp
+      OPEN_ISSUE: ${{ github.event_name == 'schedule' || inputs.open_issue }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-python@42375524e23c412d93fb67b49958b491fce71c38
+        with: {python-version: "3.12"}
+      - name: Find the release to compare
+        id: release
+        env:
+          TAG: ${{ inputs.tag }}
+        run: |
+          set -euo pipefail
+          tag=${TAG:-$(gh api "repos/$ENGINE/releases/latest" --jq .tag_name)}
+          [[ "$tag" =~ ^v[0-9]+(\.[0-9]+)*$ ]] || { echo "::error::unexpected release tag"; exit 1; }
+          pinned=$(python -c "import tomllib; print(tomllib.load(open('config/pipeline.toml', 'rb'))['gen1recomp']['revision'])")
+          state=$(gh api "repos/$ENGINE/compare/$pinned...$tag" --jq .status)
+          compare=true
+          # The pin is this release, or already carries it.
+          if [[ "$state" == identical || "$state" == behind ]]; then compare=false; fi
+          # A release already reported stays reported, even once its issue is closed.
+          if [[ "$compare" == true && "$OPEN_ISSUE" == true ]]; then
+            gh label create engine-update --color FBCA04 \
+              --description "A gen1recomp release moved or added text" --force
+            known=$(gh issue list --label engine-update --state all --limit 1000 --json title \
+              --jq "[.[] | select(.title | startswith(\"gen1recomp $tag:\"))] | length")
+            if [[ "$known" != 0 ]]; then compare=false; fi
+          fi
+          echo "$tag against $pinned: $state, compare=$compare" | tee -a "$GITHUB_STEP_SUMMARY"
+          printf '%s\n' "tag=$tag" "pinned=$pinned" "compare=$compare" >> "$GITHUB_OUTPUT"
+      - name: Compare the two sources
+        if: steps.release.outputs.compare == 'true'
+        env:
+          TAG: ${{ steps.release.outputs.tag }}
+          PINNED: ${{ steps.release.outputs.pinned }}
+        run: |
+          set -euo pipefail
+          fetch() {
+            git init --quiet "$1"
+            git -C "$1" fetch --quiet --depth 1 "https://github.com/$ENGINE.git" "$2"
+            git -C "$1" checkout --quiet --detach FETCH_HEAD
+          }
+          fetch "$RUNNER_TEMP/pinned" "$PINNED"
+          fetch "$RUNNER_TEMP/latest" "refs/tags/$TAG"
+          python -m pipeline.shared.engine_drift --pinned "$RUNNER_TEMP/pinned" \
+            --latest "$RUNNER_TEMP/latest" --pinned-name "${PINNED:0:8}" --tag "$TAG" \
+            --output "$RUNNER_TEMP/body.md" > "$RUNNER_TEMP/report.json"
+          status=$(jq -r .status "$RUNNER_TEMP/report.json")
+          title=$(jq -r .title "$RUNNER_TEMP/report.json")
+          echo "Result: $status" >> "$GITHUB_STEP_SUMMARY"
+          if [[ "$status" == none ]]; then exit 0; fi
+          { echo; echo "## $title"; echo; cat "$RUNNER_TEMP/body.md"; } >> "$GITHUB_STEP_SUMMARY"
+          if [[ "$OPEN_ISSUE" == true ]]; then
+            number=$(gh issue list --label engine-update --state open --json number --jq '.[0].number // empty')
+            if [[ -n "$number" ]]; then
+              gh issue edit "$number" --title "$title" --body-file "$RUNNER_TEMP/body.md"
+              gh issue comment "$number" --body "Updated for gen1recomp $TAG."
+            else
+              gh issue create --title "$title" --label engine-update --body-file "$RUNNER_TEMP/body.md"
+            fi
+          fi
