@@ -64,7 +64,7 @@ target_lang = "fr"
 
 [gen1recomp]
 # Immutable engine source used by the interactive builder and Modkit.
-# Pinned at v0.4.0, which carries Ruby and Sapphire
+# Pinned at v0.4.10, which carries Ruby and Sapphire
 # (gen1recomp 67748895, released in v0.3.52), the Emerald screens translation
 # mods reach (gen1recomp#2678, released in v0.3.53), the Ruby and Sapphire
 # screens they reach (gen1recomp#2724, released in v0.3.58), Ruby and
@@ -81,10 +81,10 @@ target_lang = "fr"
 # (gen1recomp#2398), takes Unicode braille cells (gen1recomp#2400) and draws
 # Japanese with the cart's own fonts (gen1recomp#2406).
 source = "https://github.com/bryanthaboi/gen1recomp.git"
-revision = "5bf900e3fa8510bbec9f2d02a3015ee17c08eb64"
-archive_url = "https://codeload.github.com/bryanthaboi/gen1recomp/zip/5bf900e3fa8510bbec9f2d02a3015ee17c08eb64"
-archive_sha256 = "81473cfa49a25b15c64e6bf4e3b9d4b5cc2b129544ca6c531656ebeb4473eecc"
-archive_tree_sha256 = "4feea9b6d0dbd38a50e05ae711239b1e70c168b468a8b38ff9ccbd849f737eba"
+revision = "f857204bd27537436f973b6affb2d573d4d7dc3c"
+archive_url = "https://codeload.github.com/bryanthaboi/gen1recomp/zip/f857204bd27537436f973b6affb2d573d4d7dc3c"
+archive_sha256 = "b25a2dbb44b382a82f17b42e284f456b6e451d0bd12a4b9b271d7f55bd7dbd79"
+archive_tree_sha256 = "ae3a3dddfc9d90967c94915dcbe8d8e811feb22a4fae14463de1ad073be6b99f"
 
 # pret's FireRed/LeafGreen decompilation data the generation-3 release joins
 # through (never code, never game text): the symbol tables name every ROM

@@ -222,18 +222,6 @@ class GenerateGsModTests(unittest.TestCase):
             self.assertNotIn("crystal_game_version", main)
 
 
-class GsUiLabelTests(unittest.TestCase):
-    def test_the_start_menu_pack_label_comes_from_the_start_menus_own_row(self):
-        # The Japanese and Korean carts order their battle menu FIGHT/PACK/
-        # #MON/RUN, so its third segment is the #MON label there: taking PACK
-        # from it printed ポケモン/포켓몬 on the start menu's bag entry.
-        rows = [
-            ("gs.menu.BattleMenuHeader.Text", "FIGHT@<PK><MN>@PACK@RUN@", "たたかう@リュック@#@にげる@"),
-            ("gs.start_menu.StartMenu.PackString", "PACK@", "リュック@"),
-        ]
-        self.assertEqual(_gs_ui_labels(rows)["PACK"], "リュック")
-
-
 class JapaneseKanaTests(unittest.TestCase):
     def test_japanese_overrides_are_written_in_kana(self):
         # The Japanese carts print kana, and the 8px Japanese font draws kanji
@@ -699,15 +687,16 @@ class BuildGsDialogueModTests(unittest.TestCase):
             "FixtureBattleText\t{USER}\\nfixture line!{PROMPT}\n_FixtureText\tFixture text.\n",
             encoding="utf-8",
         )
-        # The engine files config/gsc/rom_text_scope.json lists as data.text
-        # readers; only the battle names one of the extracted labels.
+        # Every extracted label is in the rom_text scope; the ROM manifest
+        # says which ones are single cart strings.
         engine = root / "engine"
-        for reader in ("src/battle/gen2/Battle.lua", "src/script/gen2/specials/battle_tower.lua",
-                       "src/ui/gen2/GenderSelect.lua", "src/ui/gen2/union/Text.lua"):
-            (engine / reader).parent.mkdir(parents=True, exist_ok=True)
-            (engine / reader).write_text("return {}\n", encoding="utf-8")
+        (engine / "src/battle/gen2").mkdir(parents=True)
         (engine / "src/battle/gen2/Battle.lua").write_text(
             'self:moveText("FixtureBattleText", attacker, defender)\n', encoding="utf-8",
+        )
+        (engine / "tools").mkdir()
+        (engine / "tools/rom_manifest_gold.json").write_text(
+            '{"text": {"labels": [], "strings": {}}}', encoding="utf-8",
         )
         (gold_out / "gs_species.tsv").write_text("BULBASAUR\t1\tBULBASAUR\n", encoding="utf-8")
         (gold_out / "gs_moves.tsv").write_text("ABSORB\t71\tABSORB\n", encoding="utf-8")
@@ -912,11 +901,11 @@ class BuildGsDialogueModTests(unittest.TestCase):
             self.assertEqual(match.call_args.kwargs["engine_profile"], PINNED_PROFILE)
             self.assertEqual(stats["_gate_catalogs"]["strings"], {"Hello!": "Bonjour!"})
             self.assertEqual(stats["engine_profile"], PINNED_PROFILE)
-            # The pinned engine reads its battle text by label: the label the
-            # battle names joins its corpus row and keeps the line's ending.
+            # The pinned engine reads its cart text by label: a label joins
+            # its corpus row and keeps the line's ending.
             self.assertEqual(stats["_gate_catalogs"]["rom_text"],
                              {"FixtureBattleText": "{USER}\nligne de test!{PROMPT}"})
-            self.assertEqual(stats["coverage"]["rom_text"]["total"], 1)
+            self.assertEqual(stats["coverage"]["rom_text"]["total"], 2)
             self.assertIn("mod.content.rom_text:override(id, value)",
                           (mod_dir / "main.lua").read_text(encoding="utf-8"))
 
@@ -1037,9 +1026,8 @@ class GsRegistriesGateTests(unittest.TestCase):
 
 
 class GsUiLabelsTests(unittest.TestCase):
-    """PcMenu/StartMenu/PartyMenu rows reach the player through public
-    gen1recomp list hooks (ui.pc.items, ui.start_menu.items,
-    ui.party.submenu) this mod already wraps; _gs_ui_labels() is what
+    """PcMenu/PartyMenu rows reach the player through public gen1recomp
+    list hooks (ui.pc.items, ui.party.submenu) this mod already wraps; _gs_ui_labels() is what
     feeds their translations into that catalog.
     """
 
@@ -1053,7 +1041,6 @@ class GsUiLabelsTests(unittest.TestCase):
         self.assertEqual(labels["WITHDRAW <PK><MN>"], "RETIRER <PK><MN>")
         self.assertEqual(labels["DEPOSIT <PK><MN>"], "STOCKER <PK><MN>")
         self.assertEqual(labels["CHANGE BOX"], "CHANGER BOITE")
-        self.assertEqual(labels["MOVE <PK><MN> W/O MAIL"], "DEP.<PK><MN> SNS LETTRE")
         self.assertEqual(labels["SEE YA!"], "SALUT!")
 
     def test_single_tag_pkmn_markup_is_normalized_to_the_two_glyph_form(self):
@@ -1065,11 +1052,10 @@ class GsUiLabelsTests(unittest.TestCase):
         corpus_rows = [
             ("gs.bills_pc_top.BillsPC.strings",
              "WITHDRAW <PK><MN>@DEPOSIT <PK><MN>@CHANGE BOX@MOVE <PK><MN> W/O MAIL@SEE YA!@",
-             "SACAR <PK><MN>@DEJAR <PK><MN>@CAMBIA CAJA@MOVER <PKMN> SIN CAR@¡NOS VEMOS!@"),
+             "SACAR <PKMN>@DEJAR <PK><MN>@CAMBIA CAJA@MOVER <PKMN> SIN CAR@¡NOS VEMOS!@"),
         ]
         labels = _gs_ui_labels(corpus_rows)
-        self.assertEqual(labels["MOVE <PK><MN> W/O MAIL"], "MOVER <PK><MN> SIN CAR")
-        self.assertNotIn("<PKMN>", labels["MOVE <PK><MN> W/O MAIL"])
+        self.assertEqual(labels["WITHDRAW <PK><MN>"], "SACAR <PK><MN>")
 
     def test_battle_party_submenu_switch_and_stats_rows(self):
         corpus_rows = [
@@ -1078,16 +1064,6 @@ class GsUiLabelsTests(unittest.TestCase):
         labels = _gs_ui_labels(corpus_rows)
         self.assertEqual(labels["SWITCH"], "CHANGER")
         self.assertEqual(labels["STATS"], "STATS")
-
-    def test_start_menu_two_line_descriptions_are_keyed_by_both_lines(self):
-        corpus_rows = [
-            ("gs.start_menu.StartMenu.PokedexDesc", "#MON<NEXT>database@", "Index<NEXT>#MON@"),
-            ("gs.start_menu.StartMenu.PackDesc", "Contains<NEXT>items@", "Contient<NEXT>objets@"),
-        ]
-        labels = _gs_ui_labels(corpus_rows)
-        self.assertEqual(labels["POKéMON\ndatabase"], "Index\nPOKéMON")
-        self.assertEqual(labels["Contains\nitems"], "Contient\nobjets")
-
 
 class BuildGsEngineSourceTests(unittest.TestCase):
     """build_gs() must mirror pipeline.rby.build.build()'s engine_source/engine_profile

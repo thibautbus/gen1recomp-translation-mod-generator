@@ -2,11 +2,6 @@
   "schema": "gen1recomp-translation-mods/engine-overrides",
   "version": 1,
   "entries": {
-    " lined up!\nScored %d coins!": {
-      "override": "tris! Vinci\n%d gettoni!",
-      "reason": "engine-corpus",
-      "provenance": "Corpus automatic unique match from poke-corpus RedBlue rb.text_2.LinedUpText."
-    },
     "%s\ncanceled.": {
       "override": "%s\nha annullato.",
       "reason": "engine-original",
@@ -17,25 +12,10 @@
       "reason": "engine-original",
       "provenance": "AI-generated translation of gen1recomp's cross-game Union Room text (src/ui/union/gen1/Text.lua), worded with the carts' Union Room terms (SALA CONTATTO) and their official Emerald/FireRed phrasing where it matches; requires in-game visual validation."
     },
-    "%s\nfainted!": {
-      "override": "%s\nè esausto!",
-      "reason": "engine-contract-gap",
-      "provenance": "AI-generated neutral translation (it); shared incompatible contexts are rb.text_2.EnemyMonFaintedText, rb.text_2.PlayerMonFaintedText, and rb.text_4.PokemonFaintedText; could be improved by a split/context change upstream in Gen1Recomp for ROM fidelity; requires in-game validation of all callsites."
-    },
     "%s\nhas left.": {
       "override": "%s\nnon c'è più.",
       "reason": "engine-original",
       "provenance": "AI-generated translation of gen1recomp's cross-game Union Room text (src/ui/union/gen1/Text.lua), worded with the carts' Union Room terms (SALA CONTATTO) and their official Emerald/FireRed phrasing where it matches; requires in-game visual validation."
-    },
-    "%s\nis refusing!": {
-      "override": "%s\nsi rifiuta!",
-      "reason": "engine-corpus",
-      "provenance": "Corpus automatic unique match from poke-corpus Yellow y.text_9.RefusingText."
-    },
-    "%s\nlearned\n%s!": {
-      "override": "%s impara\n%s!",
-      "reason": "engine-contract-gap",
-      "provenance": "Disambiguated: poke-corpus's automatic matcher found multiple candidate rows for this key and could not pick one on its own; this override selects the closer match by hand."
     },
     "%s\nplays %s!\fImport %s\nto see them here.": {
       "override": "%s\ngioca a %s!\fImporta %s\nper vedere com'è.",
@@ -47,45 +27,20 @@
       "reason": "engine-original",
       "provenance": "AI-generated translation of gen1recomp's cross-game Union Room text (src/ui/union/gen1/Text.lua), worded with the carts' Union Room terms (SALA CONTATTO) and their official Emerald/FireRed phrasing where it matches; requires in-game visual validation."
     },
-    "%s\nsnapped out of\nconfusion!": {
-      "override": "%s non è\npiù\nconfuso!",
-      "reason": "engine-original",
-      "provenance": "No PokeCorpus row: this port composes its own text here (no exact vanilla cart precedent -- this port's own _ConfusedNoMoreText fallback (\"snapped out of confusion\") reads differently from the cart's own \"confused no more!\" wording)."
-    },
-    "%s ": {
-      "override": "%s",
-      "reason": "engine-contract-gap",
-      "provenance": "Disambiguated: poke-corpus's automatic matcher found multiple candidate rows for this key and could not pick one on its own; this override selects the closer match by hand."
-    },
     "%s can't\ndo that now.": {
       "override": "%s non può\nfarlo ora.",
       "reason": "engine-original",
       "provenance": "AI-generated translation of gen1recomp's cross-game Union Room text (src/ui/union/gen1/Text.lua), worded with the carts' Union Room terms (SALA CONTATTO) and their official Emerald/FireRed phrasing where it matches; requires in-game visual validation."
-    },
-    "%s can't\nlearn that move!": {
-      "override": "%s non può\nimparare quella mossa!",
-      "reason": "engine-original",
-      "provenance": "No PokeCorpus row: this port composes its own text here (no exact vanilla cart precedent -- this port simplifies the cart's own two-sentence _MonCannotLearnMachineMoveText (\"X is not compatible with Y. It can't learn Y.\") into one generic line naming neither the TM/HM nor the move by name)."
     },
     "%s checked the\nTRADING BOARD.": {
       "override": "%s visita\nl'AREA SCAMBI.",
       "reason": "engine-original",
       "provenance": "AI-generated Italian translation of gen1recomp's cross-game Union Room TRADING BOARD text (src/online/union/Board.lua, src/ui/union/gen1/Board.lua or src/ui/gen2/union/Board.lua), worded from the official FireRed/LeafGreen row frlg.common.union_room_message.gText_UR_XCheckedTradingBoard; requires in-game visual validation."
     },
-    "%s is out of\nuseable POKéMON!\f%s blacked\nout!": {
-      "override": "%s non ha più\nPOKéMON utili!\f%s è\ncrollato!",
-      "reason": "engine-contract-gap",
-      "provenance": "Disambiguated: poke-corpus's automatic matcher found multiple candidate rows for this key and could not pick one on its own; this override selects the closer match by hand."
-    },
     "%s looks\nbusy right now.": {
       "override": "%s sembra\navere da fare.",
       "reason": "engine-original",
       "provenance": "AI-generated translation of gen1recomp's cross-game Union Room text (src/ui/union/gen1/Text.lua), worded with the carts' Union Room terms (SALA CONTATTO) and their official Emerald/FireRed phrasing where it matches; requires in-game visual validation."
-    },
-    "%s looks\nunhappy about it!": {
-      "override": "%s ha\nun'aria triste!",
-      "reason": "engine-corpus",
-      "provenance": "Corpus automatic unique match from poke-corpus Yellow y.text_3.PikachuUnhappyText."
     },
     "%s wants\nto BATTLE!\fWill you accept?": {
       "override": "%s ti sfida\na LOTTARE!\fAccetti la sfida?",
@@ -97,36 +52,6 @@
       "reason": "engine-original",
       "provenance": "AI-generated translation of gen1recomp's cross-game Union Room text (src/ui/union/gen1/Text.lua), worded with the carts' Union Room terms (SALA CONTATTO) and their official Emerald/FireRed phrasing where it matches; requires in-game visual validation."
     },
-    "%s's\n%s\ngreatly fell!": {
-      "override": "Cala %2$s di\n%1$s\nmolto!",
-      "reason": "engine-corpus-reordered",
-      "provenance": "Restores RedBlue's own wording now that Strings() accepts numbered directives (gen1recomp#2346): rb.text_3.MonsStats{Rose,Fell}Text names the stat before the POKéMON (\"Cresce ATTACCO di PIKACHU\"), while the engine passes the POKéMON first. The cart drops \"greatly\" in Italian (rb.text_3.GreatlyRoseText is empty), which would make this key read exactly like its plain sibling; \"molto\" is kept so the engine's two messages stay distinguishable."
-    },
-    "%s's\n%s\ngreatly rose!": {
-      "override": "Cresce %2$s di\n%1$s\nmolto!",
-      "reason": "engine-corpus-reordered",
-      "provenance": "Restores RedBlue's own wording now that Strings() accepts numbered directives (gen1recomp#2346): rb.text_3.MonsStats{Rose,Fell}Text names the stat before the POKéMON (\"Cresce ATTACCO di PIKACHU\"), while the engine passes the POKéMON first. The cart drops \"greatly\" in Italian (rb.text_3.GreatlyRoseText is empty), which would make this key read exactly like its plain sibling; \"molto\" is kept so the engine's two messages stay distinguishable."
-    },
-    "%s's\n%s fell!": {
-      "override": "Cala %2$s di\n%1$s!",
-      "reason": "engine-corpus-reordered",
-      "provenance": "Restores RedBlue's own wording now that Strings() accepts numbered directives (gen1recomp#2346): rb.text_3.MonsStats{Rose,Fell}Text names the stat before the POKéMON (\"Cresce ATTACCO di PIKACHU\"), while the engine passes the POKéMON first. "
-    },
-    "%s's\n%s rose!": {
-      "override": "Cresce %2$s di\n%1$s!",
-      "reason": "engine-corpus-reordered",
-      "provenance": "Restores RedBlue's own wording now that Strings() accepts numbered directives (gen1recomp#2346): rb.text_3.MonsStats{Rose,Fell}Text names the stat before the POKéMON (\"Cresce ATTACCO di PIKACHU\"), while the engine passes the POKéMON first. "
-    },
-    "%s's\nstatus returned\nto normal!": {
-      "override": "Lo stato di %s\nè tornato\nnormale!",
-      "reason": "engine-original",
-      "provenance": "No PokeCorpus row: this port composes its own text here (no exact vanilla cart precedent -- this port's own generic status-cure confirmation (shared across every status-healing item) replaces the cart's own per-status cure messages)."
-    },
-    "%s's HP\nwas restored!": {
-      "override": "I PS di %s\nsono stati ripristinati!",
-      "reason": "engine-original",
-      "provenance": "No PokeCorpus row: this port composes its own text here (no exact vanilla cart precedent -- this port's own _PotionText fallback intentionally drops the cart's own exact recovered-HP number ({wHPBarHPDifference}) in favor of a simple confirmation line)."
-    },
     "%s's NEST": {
       "override": "NIDO DI %s",
       "reason": "engine-contract-gap",
@@ -136,11 +61,6 @@
       "override": "PC DI %s",
       "reason": "engine-contract-gap",
       "provenance": "Corpus-backed from poke-corpus RedBlue rb.bills_pc.PlayersPCText: the cart's own label, with the player name placed where that language's cart places it. Replaces the AI-composed value the upstream-only layer carried. Promoted from the upstream-only overrides/<language>/rby/engine_upstream.json layer (the v0.2.41 contract) into the pinned layer: this key is a real Strings() callsite on the pinned gen1recomp revision (v0.2.61), so pinned builds -- which never load the upstream layer -- were showing it in English."
-    },
-    "%s's PP\nincreased!": {
-      "override": "PP di %s\naumentati!",
-      "reason": "engine-corpus",
-      "provenance": "Corpus automatic unique match from poke-corpus RedBlue rb.text_6.PPIncreasedText."
     },
     ":L%d No.%03d": {
       "override": ":L%d Nº%03d",
@@ -171,11 +91,6 @@
       "override": "AUTO",
       "reason": "engine-original",
       "provenance": "User-validated 2026-08-05; engine-only option value (no pokered/ROM equivalent in poke-corpus); <=17 chars in-game value line."
-    },
-    "All sleeping\nPOKéMON woke up!": {
-      "override": "Tutti i POKéMON\naddormentati si\u000bsono svegliati!",
-      "reason": "engine-corpus",
-      "provenance": "Corpus automatic unique match from poke-corpus RedBlue rb.text_6.FluteWokeUpText."
     },
     "BADGES": {
       "override": "MEDAGLIE",
@@ -261,16 +176,6 @@
       "override": "Annulli la\nregistrazione di\u000b%2$s del L.%1$s?",
       "reason": "engine-original",
       "provenance": "AI-generated Italian translation of gen1recomp's cross-game Union Room TRADING BOARD text (src/online/union/Board.lua, src/ui/union/gen1/Board.lua or src/ui/gen2/union/Board.lua), worded from the official FireRed/LeafGreen row frlg.common.union_room_message.gText_UR_CancelRegistrationOfMon; requires in-game visual validation."
-    },
-    "Choose a\n<PK><MN> BOX.": {
-      "override": "Scegli un\n<PK><MN> BOX!",
-      "reason": "engine-contract-gap",
-      "provenance": "Corpus-backed from rb.text_3.ChooseABoxText; does not auto-match because the corpus row spells the glyph as a single <PKMN> token while this engine literal (ui/BoxMenu.lua's fallback for a ROM missing a real _ChooseABoxText label, new in gen1recomp v0.2.56) uses the two-token <PK><MN> pair, the same gap this catalog's own <PK><MN>LEAGUE entry already documents; requires in-game visual validation."
-    },
-    "Coin count:\n%d": {
-      "override": "Numero gettoni:\n%d",
-      "reason": "engine-original",
-      "provenance": "No PokeCorpus row: this port composes its own text here (no exact vanilla cart precedent -- this port's own _CoinCaseNumCoinsText fallback relabels the cart's bare \"Coins\" counter with an explicit \"Coin count:\" prefix)."
     },
     "Congrats! This": {
       "override": "Congratulazioni!",
@@ -407,11 +312,6 @@
       "reason": "engine-original",
       "provenance": "AI-generated RBY engine-string localization; source introduced by gen1recomp d633cb4d. Promoted from the upstream-only overrides/<language>/rby/engine_upstream.json layer (the v0.2.41 contract) into the pinned layer: this key is a real Strings() callsite on the pinned gen1recomp revision (v0.2.61), so pinned builds -- which never load the upstream layer -- were showing it in English."
     },
-    "It knows that\nmove already!": {
-      "override": "Conosce già\nquella mossa!",
-      "reason": "engine-original",
-      "provenance": "No PokeCorpus row: this port composes its own text here (no exact vanilla cart precedent -- this port simplifies the cart's own _AlreadyKnowsText (\"X knows Y!\", naming the move) into one generic line)."
-    },
     "LANDSCAPE": {
       "override": "ORIZZONTALE",
       "reason": "engine-original",
@@ -527,20 +427,10 @@
       "reason": "engine-original",
       "provenance": "User-validated manual translation (2026-08-05); in-game Options menu label (20-tile box, <=18 chars) and launcher settings row."
     },
-    "Once released,\n%s is\ngone forever. OK?": {
-      "override": "Una volta liberato,\n%s sarà\nperso per sempre. OK?",
-      "reason": "engine-contract-gap",
-      "provenance": "AI-generated translation; concrete engine contract limitation is reordered release-confirmation context around one argument; could be improved by an upstream Gen1Recomp change; requires in-game visual validation."
-    },
     "PERFORMANCE": {
       "override": "PRESTAZIONI",
       "reason": "engine-original",
       "provenance": "User-validated manual translation (2026-08-05); in-game Options menu label (20-tile box, <=18 chars) and launcher settings row."
-    },
-    "PIKACHU looks\ncontent.": {
-      "override": "PIKACHU sembra\ncontento.",
-      "reason": "engine-original",
-      "provenance": "No PokeCorpus row: this port composes its own text here (no exact vanilla cart precedent -- Yellow's own Pikachu-following happiness check has no corresponding PokeCorpus qid)."
     },
     "PIKACHU'S BEACH": {
       "override": "SPIAGGIA DI PIKACHU",
@@ -727,16 +617,6 @@
       "reason": "engine-original",
       "provenance": "AI-generated translation of gen1recomp's cross-game Union Room text (src/ui/union/gen1/Text.lua), worded with the carts' Union Room terms (SALA CONTATTO) and their official Emerald/FireRed phrasing where it matches; requires in-game visual validation."
     },
-    "The boulder fell\nthrough!": {
-      "override": "Il masso è caduto\nnel buco!",
-      "reason": "engine-original",
-      "provenance": "AI-generated engine-original translation; no compatible PokeCorpus qid was found; requires in-game visual validation."
-    },
-    "The boulder fell\nthrough.": {
-      "override": "Il masso è caduto\nnel buco.",
-      "reason": "engine-original",
-      "provenance": "AI-generated engine-original translation; no compatible PokeCorpus qid was found; requires in-game visual validation."
-    },
     "The link couldn't\nbe made again.\fNo other TRAINERS\nare here for now.": {
       "override": "Impossibile\nricollegarsi.\fPer ora non ci\nsono ALLENATORI.",
       "reason": "engine-original",
@@ -761,11 +641,6 @@
       "override": "La richiesta è\nstata annullata.",
       "reason": "engine-original",
       "provenance": "AI-generated translation of gen1recomp's cross-game Union Room text (src/ui/union/gen1/Text.lua), worded with the carts' Union Room terms (SALA CONTATTO) and their official Emerald/FireRed phrasing where it matches; requires in-game visual validation."
-    },
-    "There isn't any\nresponse...": {
-      "override": "Nessuna risposta!",
-      "reason": "engine-corpus",
-      "provenance": "Corpus automatic unique match from poke-corpus Yellow y.text_3.SleepingPikachuText1."
     },
     "This TRADING BOARD\nis used for\u000boffering a POKéMON\u000bfor a trade.\fAll you need to do\nis register a\u000bPOKéMON for a\u000btrade.\fAnother TRAINER\nmay offer a party\u000bPOKéMON in return\u000bfor the trade.": {
       "override": "Nell'AREA SCAMBI\nsi può offrire\u000bun POKéMON per\u000buno scambio.\fDevi solo\nregistrare il\u000bPOKéMON che vuoi\u000bscambiare.\fUn altro\nALLENATORE potrà\u000boffrirti un suo\u000bPOKéMON in cambio.",

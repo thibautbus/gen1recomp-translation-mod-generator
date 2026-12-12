@@ -66,7 +66,6 @@ class MultilingualTests(unittest.TestCase):
         worksheets = Path(".cache/interactive/fr/complete-modkit-worksheet")
         if not (worksheets / "strings.lua").is_file():
             self.skipTest("cached modkit worksheet unavailable")
-        rom_keys = ("Crammed full of\nPOKéMON books!", "Keep it up!", "No SURFing here!", "Nothing to CUT!", "POKéDEX Rating{COLON}", "{RIVAL}: Yeah! Am\nI great or what?", "Welcome to our\nPOKéMON CENTER!", "Your POKéMON are\nfighting fit!")
         from tempfile import TemporaryDirectory
         for language in ("fr", "de", "es", "it", "ja-Hrkt"):
             worksheet = Path(".cache/interactive") / language / "complete-modkit-worksheet"
@@ -76,10 +75,10 @@ class MultilingualTests(unittest.TestCase):
             with TemporaryDirectory() as tmp:
                 mod = generate_mod(rows, Path(tmp) / "mod", language=language, modkit_worksheet=worksheet, engine_catalog=worksheet / "strings.lua", engine_overrides=self._partial_fixture_overrides(language, worksheet / "strings.lua", tmp), strict_engine=True)
                 strings = (mod / "lang/strings.lua").read_text(encoding="utf-8")
-                for key in ("NAME", "ATTACK", "DEFENSE", "SPEED", "SPECIAL"):
-                    self.assertIn(f'  ["{key}"] = ', strings, language)
-                for key in rom_keys:
-                    self.assertIn(f'  [{lua_string(key)}] = "",', strings, language)
+                # The ROM-owned lines these keys once mirrored (the books, the
+                # Pokémon Center welcome...) read the cart by label since
+                # gen1recomp v0.4.6, so only the dialogue carries them.
+                self.assertIn('  ["NAME"] = ', strings, language)
                 self.assertIn('  ["_PokemonBooksText"] = ', (mod / "lang/dialogue.lua").read_text(encoding="utf-8"), language)
 
     def test_real_corpus_type_names_cover_all_runtime_types(self):
@@ -158,8 +157,6 @@ class MultilingualTests(unittest.TestCase):
         if not oak_source.is_file():
             self.skipTest("pinned Gen1Recomp checkout is unavailable")
         oak_runtime = oak_source.read_text(encoding="utf-8")
-        self.assertIn('Strings.source("This world is\\ninhabited by\\vcreatures called\\vPOKéMON!")', oak_runtime)
-        self.assertIn('_OakSpeechText2A = Strings.source("This world is\\ninhabited by\\vcreatures called\\vPOKéMON!")', oak_runtime)
         self.assertIn('self:sayText(textOr(self.game, "_OakSpeechText2A"), function() self:advance() end,', oak_runtime)
         for language, target in translations.items():
             with tempfile.TemporaryDirectory() as tmp:
@@ -191,41 +188,6 @@ class MultilingualTests(unittest.TestCase):
                     dialogue, language,
                 )
                 self.assertIn('  ["_OakSpeechText2A"] = "",', strings, language)
-
-    def test_es_it_engine_override_files_load_from_overrides_tree(self):
-        # The four stat-stage messages used to carry an editorial wording,
-        # because RedBlue words them "<STAT> de <MON>" in both languages and
-        # the engine passes the POKéMON first.  Numbered directives express
-        # that order now (gen1recomp#2346), so they carry the cart's own line.
-        stage_keys = {
-            "%s's\n%s rose!", "%s's\n%s fell!",
-            "%s's\n%s\ngreatly rose!", "%s's\n%s\ngreatly fell!",
-        }
-        for language in ("es", "it"):
-            path = Path("overrides") / language / "rby" / "engine.json"
-            self.assertTrue(path.is_file())
-            overrides = load_engine_overrides(path)
-            self.assertTrue(stage_keys <= set(overrides), language)
-            for key in stage_keys:
-                entry = overrides[key]
-                self.assertEqual(entry.get("reason"), "engine-corpus-reordered", (language, key))
-                self.assertIn("%2$s", entry["override"], (language, key))
-                self.assertIn("%1$s", entry["override"], (language, key))
-            self.assertEqual(
-                sum(entry.get("reason") == "editorial-correction" for entry in overrides.values()), 0)
-            self.assertTrue(all(entry.get("provenance") for entry in overrides.values()))
-
-    def test_german_greatly_stage_overrides_cover_empty_corpus_fragments(self):
-        expected = {
-            "%s's\n%s\ngreatly rose!": "%ss\n%s nimmt stark zu!",
-            "%s's\n%s\ngreatly fell!": "%ss\n%s sinkt stark!",
-        }
-        overrides = load_engine_overrides(Path("overrides/de/rby/engine.json"))
-        for key, value in expected.items():
-            self.assertEqual(overrides[key]["override"], value)
-            self.assertEqual(overrides[key]["reason"], "engine-original")
-            self.assertIn("German corpus omits", overrides[key]["provenance"])
-            self.assertEqual(printf_directives(key), printf_directives(value))
 
     def test_cli_ja_alias_serializes_canonical_target(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -793,10 +755,10 @@ class MultilingualTests(unittest.TestCase):
                 for qid, (label, translations) in qids.items():
                     self.assertIn(f'  ["{label}"] = "{translations[language]}",', dialogue,
                                   (language, qid))
-                # The shared English cry remains unresolved in the engine table;
-                # each species-specific dialogue qid supplies the localized value.
+                # The shared English cry never gets one translation in the engine
+                # table; each species-specific dialogue qid supplies the value.
                 strings = (mod / "lang/strings.lua").read_text(encoding="utf-8")
-                self.assertIn('  ["Gyaoo!"] = "",', strings, language)
+                self.assertNotRegex(strings, r'\["Gyaoo!"\] = "[^"]', language)
 
     def test_real_corpus_item_use_anchor_exact_outputs_and_provenance_all_languages(self):
         root = Path(".cache/dependencies/poke-corpus/corpus/RedBlue")
@@ -934,22 +896,14 @@ class MultilingualTests(unittest.TestCase):
         checkout = Path(".cache/dependencies/gen1recomp")
         if not checkout.is_dir():
             self.skipTest("cached Gen1Recomp checkout is unavailable")
-        # gen1recomp's v0.2.49 Gen 2 UI localization pass wrapped its own
-        # hardcoded "USE" label in Strings.source() (ui/gen2/PackMenu.lua),
-        # so the RBY key now has a real Gen 2 callsite too -- mixed, like
-        # BATTLE ANIMATION, rather than an RBY exclusive.
-        mixed_keys = {"BATTLE ANIMATION", "USE"}
+        # The Gen 2 PACK reads its USE label from the cart since gen1recomp
+        # v0.4.6, so the key is an RBY exclusive again.
+        mixed_keys = {"BATTLE ANIMATION"}
         keys = {
-            "USE": {"ui/BagMenu.lua", "ui/gen2/PackMenu.lua"},
-            "You can't carry\nany more items.": {"ui/PlayerPC.lua", "ui/ShopMenu.lua"},
+            "USE": {"ui/BagMenu.lua"},
             "SEEN %3d  OWN %3d": {"ui/PokedexMenu.lua"},
-            "%s is out of\nuseable POKéMON!": {"battle/BattleState.lua"},
-            # v0.4.0: the overworld's white-out reads the cart's
-            # _PlayerBlackedOutText by label; only the battle still calls Strings().
-            "%s blacked\nout!": {"battle/BattleState.lua"},
             "Diploma": {"ui/Diploma.lua"},
             "BATTLE ANIMATION": {"ui/OptionsMenu.lua", "import/LauncherSettings.lua"},
-            "When you change a\nPOKéMON BOX, data\x0bwill be saved.\x0cIs that okay?": {"ui/BoxMenu.lua"},
         }
         catalog = classify_callsites(iter_callsites(checkout))
         for key, paths in keys.items():
@@ -1104,77 +1058,6 @@ class MultilingualTests(unittest.TestCase):
             if language in {"fr", "de", "ja-Hrkt"}:
                 rendered = output[keys[0]] % ("PIKACHU", "ATTACK")
                 self.assertIn("ATTACK", rendered, language)
-
-    def test_real_corpus_es_it_stat_stage_editorial_overrides_are_language_scoped(self):
-        """Stat-stage overrides use the real qid corpus only for the anchor set.
-
-        The four ES/IT entries are deliberately not qid-derived: overrides win
-        over semantic anchors and report their provenance without a qid.  They
-        carry RedBlue's own "<STAT> de <MON>" order through numbered
-        directives, which is why their directives read %2$s then %1$s.  Other
-        languages must continue through their normal semantic/fallback paths,
-        proving that the per-language override files do not leak.
-        """
-        root = Path(".cache/dependencies/poke-corpus/corpus/RedBlue")
-        if not (root / "qid_msg.txt").is_file():
-            self.skipTest("canonical local poke-corpus checkout is unavailable")
-        keys = (
-            "%s's\n%s rose!", "%s's\n%s\ngreatly rose!",
-            "%s's\n%s fell!", "%s's\n%s\ngreatly fell!",
-        )
-        expected = {
-            "es": {
-                keys[0]: '¡%2$s de\n%1$s\x0bcreció!',
-                keys[1]: '¡%2$s de\n%1$s\x0bmucho creció!',
-                keys[2]: '¡%2$s de\n%1$s\x0bbajó!',
-                keys[3]: '¡%2$s de\n%1$s\x0bmucho bajó!',
-            },
-            "it": {
-                keys[0]: 'Cresce %2$s di\n%1$s!',
-                keys[1]: 'Cresce %2$s di\n%1$s\nmolto!',
-                keys[2]: 'Cala %2$s di\n%1$s!',
-                keys[3]: 'Cala %2$s di\n%1$s\nmolto!',
-            },
-        }
-        anchors = load_semantic_anchors()
-        for language in ("es", "it"):
-            items = align(parse_redblue(root, language), target_lang=language)
-            override_path = Path("overrides") / language / "rby" / "engine.json"
-            overrides = load_engine_overrides(override_path)
-            self.assertTrue(set(keys) <= set(overrides), language)
-            self.assertTrue(all("provenance" in overrides[key] for key in keys), language)
-            output, report = match_engine_catalog(
-                {key: "" for key in keys}, items, overrides,
-                semantic_anchors=anchors, target_lang=language,
-            )
-            self.assertEqual(report["translated"], 4, language)
-            self.assertEqual(report["override"], 4, language)
-            for key in keys:
-                self.assertEqual(output[key], expected[language][key], (language, key))
-                self.assertEqual(report["details"][key], "override", (language, key))
-                provenance = report["provenance"][key]
-                self.assertEqual(provenance, {"method": "override", "target_lang": language})
-                self.assertNotIn("qid", provenance)
-                self.assertEqual(printf_directives(output[key]), ["%2$s", "%1$s"], (language, key))
-                self.assertEqual(check_printf_directives(key, output[key]), [], (language, key))
-            # Ensure the actual language package scaffold contains the exact
-            # source keys consumed by generation, including their line breaks.
-            scaffold = Path(".cache/build") / language / "mod-worksheet" / "strings.lua"
-            if not scaffold.is_file():
-                self.skipTest(f"cached {language} engine scaffold is unavailable")
-            catalog = read_engine_catalog(scaffold)
-            self.assertTrue(set(keys) <= set(catalog), language)
-
-        # FR/DE/JA do not load ES/IT override files. Their proven semantic paths
-        # therefore remain untouched and never report editorial overrides.
-        for language in ("fr", "de", "ja-Hrkt"):
-            items = align(parse_redblue(root, language), target_lang=language)
-            output, report = match_engine_catalog(
-                {key: "" for key in keys}, items,
-                semantic_anchors=anchors, target_lang=language,
-            )
-            self.assertEqual(report["override"], 0, language)
-            self.assertTrue(all(report["details"][key] != "override" for key in keys), language)
 
     def test_stat_stage_composite_anchor_fails_closed_on_duplicate_or_missing_qid(self):
         root = Path(".cache/dependencies/poke-corpus/corpus/RedBlue")

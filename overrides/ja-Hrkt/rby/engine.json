@@ -2,11 +2,6 @@
   "schema": "gen1recomp-translation-mods/engine-overrides",
   "version": 1,
   "entries": {
-    " lined up!\nScored %d coins!": {
-      "override": "が　そろった！\nコイン%dまい　いただき！",
-      "reason": "engine-corpus",
-      "provenance": "Corpus automatic unique match from poke-corpus RedBlue rb.text_2.LinedUpText."
-    },
     "%s\ncanceled.": {
       "override": "%sが\nキャンセル　しました",
       "reason": "engine-original",
@@ -17,25 +12,10 @@
       "reason": "engine-original",
       "provenance": "AI-generated Japanese translation of gen1recomp's cross-game Union Room text (src/ui/union/gen1/Text.lua), worded with the carts' Union Room terms (ユニオンルーム) and their official Emerald/FireRed phrasing where it matches; worded in the cart's kana style; requires in-game visual validation."
     },
-    "%s\nfainted!": {
-      "override": "%sは\nたおれた！",
-      "reason": "engine-contract-gap",
-      "provenance": "AI-generated neutral translation (ja-Hrkt); shared incompatible contexts are rb.text_2.EnemyMonFaintedText, rb.text_2.PlayerMonFaintedText, and rb.text_4.PokemonFaintedText; could be improved by a split/context change upstream in Gen1Recomp for ROM fidelity; requires in-game validation of all callsites."
-    },
     "%s\nhas left.": {
       "override": "%sは\nいなくなりました",
       "reason": "engine-original",
       "provenance": "AI-generated Japanese translation of gen1recomp's cross-game Union Room text (src/ui/union/gen1/Text.lua), worded with the carts' Union Room terms (ユニオンルーム) and their official Emerald/FireRed phrasing where it matches; worded in the cart's kana style; requires in-game visual validation."
-    },
-    "%s\nis refusing!": {
-      "override": "%sは　いやがっている！",
-      "reason": "engine-corpus",
-      "provenance": "Corpus automatic unique match from poke-corpus Yellow y.text_9.RefusingText."
-    },
-    "%s\nlearned\n%s!": {
-      "override": "%sは\n%sを　おぼえた！",
-      "reason": "engine-contract-gap",
-      "provenance": "Disambiguated: poke-corpus's automatic matcher found multiple candidate rows for this key and could not pick one on its own; this override selects the closer match by hand."
     },
     "%s\nplays %s!\fImport %s\nto see them here.": {
       "override": "%sの　ゲームは\n%s！\f%sを　よみこむと\nここで　みられます",
@@ -47,55 +27,20 @@
       "reason": "engine-original",
       "provenance": "AI-generated Japanese translation of gen1recomp's cross-game Union Room text (src/ui/union/gen1/Text.lua), worded with the carts' Union Room terms (ユニオンルーム) and their official Emerald/FireRed phrasing where it matches; worded in the cart's kana style; requires in-game visual validation."
     },
-    "%s\nsnapped out of\nconfusion!": {
-      "override": "%sは\nこんらんから\nさめた！",
-      "reason": "engine-original",
-      "provenance": "No PokeCorpus row: this port composes its own text here (no exact vanilla cart precedent -- this port's own _ConfusedNoMoreText fallback (\"snapped out of confusion\") reads differently from the cart's own \"confused no more!\" wording)."
-    },
-    "%s\nwoke up!": {
-      "override": "%sは\nめを　さました",
-      "reason": "engine-contract-gap",
-      "provenance": "Disambiguated: poke-corpus's automatic matcher found multiple candidate rows for this key and could not pick one on its own; this override selects the closer match by hand."
-    },
-    "%s ": {
-      "override": "%s",
-      "reason": "engine-contract-gap",
-      "provenance": "Disambiguated: poke-corpus's automatic matcher found multiple candidate rows for this key and could not pick one on its own; this override selects the closer match by hand."
-    },
     "%s can't\ndo that now.": {
       "override": "%sは　いま\nそれが　できません",
       "reason": "engine-original",
       "provenance": "AI-generated Japanese translation of gen1recomp's cross-game Union Room text (src/ui/union/gen1/Text.lua), worded with the carts' Union Room terms (ユニオンルーム) and their official Emerald/FireRed phrasing where it matches; worded in the cart's kana style; requires in-game visual validation."
-    },
-    "%s can't\nlearn that move!": {
-      "override": "%sは\nそのわざを　おぼえられない！",
-      "reason": "engine-original",
-      "provenance": "No PokeCorpus row: this port composes its own text here (no exact vanilla cart precedent -- this port simplifies the cart's own two-sentence _MonCannotLearnMachineMoveText (\"X is not compatible with Y. It can't learn Y.\") into one generic line naming neither the TM/HM nor the move by name)."
     },
     "%s checked the\nTRADING BOARD.": {
       "override": "%sは\nこうかんけいじばんを　みた！",
       "reason": "engine-original",
       "provenance": "AI-generated Japanese translation of gen1recomp's cross-game Union Room TRADING BOARD text (src/online/union/Board.lua, src/ui/union/gen1/Board.lua or src/ui/gen2/union/Board.lua), worded from the official FireRed/LeafGreen row frlg.common.union_room_message.gText_UR_XCheckedTradingBoard; requires in-game visual validation."
     },
-    "%s defeated\n%s!": {
-      "override": "%sが\n%sを　たおした！",
-      "reason": "engine-contract-gap",
-      "provenance": "Adapted from poke-corpus RedBlue rb.text_2.TrainerDefeatedText (\"%sとの　しょうぶに　かった！\"): its own translation only names the trainer, leaving the player implicit (implicit from context in the original sentence), but this port's own Strings.source() contract requires the placeholder to be filled, so it is added back explicitly."
-    },
-    "%s is out of\nuseable POKéMON!\f%s blacked\nout!": {
-      "override": "%sの　てもとには\nたたかえる　ポケモンが　いない！\f%sは\nめのまえが　まっくらに　なった！",
-      "reason": "engine-contract-gap",
-      "provenance": "Disambiguated: poke-corpus's automatic matcher found multiple candidate rows for this key and could not pick one on its own; this override selects the closer match by hand."
-    },
     "%s looks\nbusy right now.": {
       "override": "%sは　いま\nいそがしい　ようです",
       "reason": "engine-original",
       "provenance": "AI-generated Japanese translation of gen1recomp's cross-game Union Room text (src/ui/union/gen1/Text.lua), worded with the carts' Union Room terms (ユニオンルーム) and their official Emerald/FireRed phrasing where it matches; worded in the cart's kana style; requires in-game visual validation."
-    },
-    "%s looks\nunhappy about it!": {
-      "override": "そやけど　%s　いやそうやで！",
-      "reason": "engine-corpus",
-      "provenance": "Corpus automatic unique match from poke-corpus Yellow y.text_3.PikachuUnhappyText."
     },
     "%s wants\nto BATTLE!\fWill you accept?": {
       "override": "%sが　たいせんを\nもうしこんで　きました！\fたいせん　しますか？",
@@ -107,16 +52,6 @@
       "reason": "engine-original",
       "provenance": "AI-generated Japanese translation of gen1recomp's cross-game Union Room text (src/ui/union/gen1/Text.lua), worded with the carts' Union Room terms (ユニオンルーム) and their official Emerald/FireRed phrasing where it matches; worded in the cart's kana style; requires in-game visual validation."
     },
-    "%s's\nstatus returned\nto normal!": {
-      "override": "%sの\nじょうたいは\nもとにもどった！",
-      "reason": "engine-original",
-      "provenance": "No PokeCorpus row: this port composes its own text here (no exact vanilla cart precedent -- this port's own generic status-cure confirmation (shared across every status-healing item) replaces the cart's own per-status cure messages)."
-    },
-    "%s's HP\nwas restored!": {
-      "override": "%sの\nHPが　かいふくした！",
-      "reason": "engine-original",
-      "provenance": "No PokeCorpus row: this port composes its own text here (no exact vanilla cart precedent -- this port's own _PotionText fallback intentionally drops the cart's own exact recovered-HP number ({wHPBarHPDifference}) in favor of a simple confirmation line)."
-    },
     "%s's NEST": {
       "override": "%sの　すみか",
       "reason": "engine-contract-gap",
@@ -127,11 +62,6 @@
       "reason": "engine-contract-gap",
       "provenance": "Corpus-backed from poke-corpus RedBlue rb.bills_pc.PlayersPCText: the cart's own label, with the player name placed where that language's cart places it. Replaces the AI-composed value the upstream-only layer carried. Promoted from the upstream-only overrides/<language>/rby/engine_upstream.json layer (the v0.2.41 contract) into the pinned layer: this key is a real Strings() callsite on the pinned gen1recomp revision (v0.2.61), so pinned builds -- which never load the upstream layer -- were showing it in English."
     },
-    "%s's PP\nincreased!": {
-      "override": "%sの\nわざポイントが　ふえた！",
-      "reason": "engine-corpus",
-      "provenance": "Corpus automatic unique match from poke-corpus RedBlue rb.text_6.PPIncreasedText."
-    },
     ":L%d No.%03d": {
       "override": ":L%d No.%03d",
       "reason": "engine-original",
@@ -141,11 +71,6 @@
       "override": "ポケモン　リーグ",
       "reason": "engine-original",
       "provenance": "Corpus-backed from rb.bills_pc.PKMNLeaguePCText ('ポケモン　リーグ@'); does not auto-match because this engine literal (world/OverworldController.lua's Bill's PC PKMN LEAGUE row, new in gen1recomp #1566) uses the <PK><MN> glyph-token pair while the real cart's own Japanese text spells the word out instead of using the glyph macro; requires in-game visual validation."
-    },
-    "A COIN CASE is\nrequired!": {
-      "override": "コインケースを　もっていない！",
-      "reason": "engine-contract-gap",
-      "provenance": "Disambiguated: poke-corpus's automatic matcher found multiple candidate rows for this key and could not pick one on its own; this override selects the closer match by hand."
     },
     "ADVANCED": {
       "override": "こうせい",
@@ -166,11 +91,6 @@
       "override": "じどう",
       "reason": "engine-original",
       "provenance": "User-validated 2026-08-05; engine-only option value (no pokered/ROM equivalent in poke-corpus); <=17 chars in-game value line. Converted to kana-only: the Gen-1 ja GB font has no kanji (corpus ja charset check 2026-08-05)."
-    },
-    "All sleeping\nPOKéMON woke up!": {
-      "override": "すべての　ポケモンが\nめを　さました！",
-      "reason": "engine-corpus",
-      "provenance": "Corpus automatic unique match from poke-corpus RedBlue rb.text_6.FluteWokeUpText."
     },
     "BADGES": {
       "override": "バッジ",
@@ -256,16 +176,6 @@
       "override": "とうろく　されている\n%2$s　レベル%1$sを\u000bかいじょ　しますか？",
       "reason": "engine-original",
       "provenance": "AI-generated Japanese translation of gen1recomp's cross-game Union Room TRADING BOARD text (src/online/union/Board.lua, src/ui/union/gen1/Board.lua or src/ui/gen2/union/Board.lua), worded from the official FireRed/LeafGreen row frlg.common.union_room_message.gText_UR_CancelRegistrationOfMon; requires in-game visual validation."
-    },
-    "Choose a\n<PK><MN> BOX.": {
-      "override": "ポケモン　ボックスを\nえらんでください",
-      "reason": "engine-contract-gap",
-      "provenance": "Corpus-backed from rb.text_3.ChooseABoxText; does not auto-match because the corpus row spells the glyph as a single <PKMN> token while this engine literal (ui/BoxMenu.lua's fallback for a ROM missing a real _ChooseABoxText label, new in gen1recomp v0.2.56) uses the two-token <PK><MN> pair, the same gap this catalog's own <PK><MN>LEAGUE entry already documents; requires in-game visual validation."
-    },
-    "Coin count:\n%d": {
-      "override": "コインの　かず：\n%d",
-      "reason": "engine-original",
-      "provenance": "No PokeCorpus row: this port composes its own text here (no exact vanilla cart precedent -- this port's own _CoinCaseNumCoinsText fallback relabels the cart's bare \"Coins\" counter with an explicit \"Coin count:\" prefix)."
     },
     "Congrats! This": {
       "override": "あなたは　ポケモンずかんを",
@@ -392,16 +302,6 @@
       "reason": "engine-contract-gap",
       "provenance": "Kept identical to the English source: ui/DexEntryMenu.lua's imperial-unit branch (new in gen1recomp v0.2.56, replacing the old combined \"HT %d′%02d″\"/\"WT %.1flb\" templates) draws this label at a fixed pixel column, then draws the ′/″/lb unit glyphs as separate literals at their own fixed columns right after it -- a longer translated label would run into them. Every localized cart's own Pokédex uses metric units instead (poke-corpus RedBlue's own combined \"HT ?′??″<NEXT>WT ???lb\" row translates to metric TAI/GR./AL/h/たかさ ・ PDS/GEW/PE/P/おもさ with m/kg units in every shipped language), so this specific imperial branch has no real cart precedent to translate from in any language; requires in-game visual validation."
     },
-    "How many?": {
-      "override": "いくつ？",
-      "reason": "engine-contract-gap",
-      "provenance": "Corpus-inspired neutral localization; PlayerPC.lua:47 shares one key across deposit and withdrawal; rb.text_2.DepositHowManyText, rb.text_2.WithdrawHowManyText, and rb.text_2.TossHowManyText provide the common いくつ phrase; the engine omits the operation-specific verb; could be improved by splitting the key upstream in Gen1Recomp; requires in-game validation of both callsites."
-    },
-    "INDIGO PLATEAU": {
-      "override": "セキエイ",
-      "reason": "engine-contract-gap",
-      "provenance": "Disambiguated: poke-corpus's automatic matcher found multiple candidate rows for this key and could not pick one on its own; this override selects the closer match by hand."
-    },
     "INFO": {
       "override": "せつめいをきく",
       "reason": "engine-original",
@@ -411,16 +311,6 @@
       "override": "どうぐ",
       "reason": "engine-original",
       "provenance": "AI-generated RBY engine-string localization; source introduced by gen1recomp d633cb4d. Promoted from the upstream-only overrides/<language>/rby/engine_upstream.json layer (the v0.2.41 contract) into the pinned layer: this key is a real Strings() callsite on the pinned gen1recomp revision (v0.2.61), so pinned builds -- which never load the upstream layer -- were showing it in English."
-    },
-    "It knows that\nmove already!": {
-      "override": "そのわざは\nすでに　おぼえている！",
-      "reason": "engine-original",
-      "provenance": "No PokeCorpus row: this port composes its own text here (no exact vanilla cart precedent -- this port simplifies the cart's own _AlreadyKnowsText (\"X knows Y!\", naming the move) into one generic line)."
-    },
-    "It won't have\nany effect.": {
-      "override": "つかっても　こうかが　ないよ",
-      "reason": "engine-contract-gap",
-      "provenance": "Disambiguated: poke-corpus's automatic matcher found multiple candidate rows for this key and could not pick one on its own; this override selects the closer match by hand."
     },
     "LANDSCAPE": {
       "override": "よこ",
@@ -497,11 +387,6 @@
       "reason": "engine-original",
       "provenance": "User-validated 2026-08-05; aligned with poke-corpus rb.text_1.NothingHereText phrasing per language; empty-list message (ui/ListMenu.lua:214, direct Strings render, no data.text shadow)."
     },
-    "Now saving...": {
-      "override": "レポートを　かきこんでいます……",
-      "reason": "engine-original",
-      "provenance": "AI-generated Japanese translation of the SaveMenu hold text (ui/StartMenu.lua); the Japanese Red/Blue cart has no such row (poke-corpus rb.save.NowSavingString is [NULL]), so it follows this catalog's own Gold wording for the same moment (\"POKéレポートに　かきこんでいます\"); requires in-game visual validation."
-    },
     "OFF": {
       "override": "オフ",
       "reason": "engine-original",
@@ -542,20 +427,10 @@
       "reason": "engine-original",
       "provenance": "User-validated manual translation (2026-08-05); in-game Options menu label (20-tile box, <=18 chars) and launcher settings row. Converted to kana-only: the Gen-1 ja GB font has no kanji (corpus ja charset check 2026-08-05)."
     },
-    "Once released,\n%s is\ngone forever. OK?": {
-      "override": "いちど　にがすと、\n%sは\nにどと　もどらない。OK？",
-      "reason": "engine-contract-gap",
-      "provenance": "AI-generated translation; concrete engine contract limitation is reordered release-confirmation context around one argument; could be improved by an upstream Gen1Recomp change; requires in-game visual validation."
-    },
     "PERFORMANCE": {
       "override": "パフォーマンス",
       "reason": "engine-original",
       "provenance": "User-validated manual translation (2026-08-05); in-game Options menu label (20-tile box, <=18 chars) and launcher settings row."
-    },
-    "PIKACHU looks\ncontent.": {
-      "override": "ピカチュウは\nまんぞくそうだ。",
-      "reason": "engine-original",
-      "provenance": "No PokeCorpus row: this port composes its own text here (no exact vanilla cart precedent -- Yellow's own Pikachu-following happiness check has no corresponding PokeCorpus qid)."
     },
     "PIKACHU'S BEACH": {
       "override": "ピカチュウのビーチ",
@@ -742,16 +617,6 @@
       "reason": "engine-original",
       "provenance": "AI-generated Japanese translation of gen1recomp's cross-game Union Room text (src/ui/union/gen1/Text.lua), worded with the carts' Union Room terms (ユニオンルーム) and their official Emerald/FireRed phrasing where it matches; worded in the cart's kana style; requires in-game visual validation."
     },
-    "The boulder fell\nthrough!": {
-      "override": "いわが　あなに\nおちた！",
-      "reason": "engine-original",
-      "provenance": "AI-generated engine-original translation; no compatible PokeCorpus qid was found; requires in-game visual validation."
-    },
-    "The boulder fell\nthrough.": {
-      "override": "いわが　あなに\nおちた。",
-      "reason": "engine-original",
-      "provenance": "AI-generated engine-original translation; no compatible PokeCorpus qid was found; requires in-game visual validation."
-    },
     "The link couldn't\nbe made again.\fNo other TRAINERS\nare here for now.": {
       "override": "もういちど　せつぞく\nできませんでした\fいまは　ほかの\nトレーナーが　いません",
       "reason": "engine-original",
@@ -776,11 +641,6 @@
       "override": "もうしこみは\nキャンセル　されました",
       "reason": "engine-original",
       "provenance": "AI-generated Japanese translation of gen1recomp's cross-game Union Room text (src/ui/union/gen1/Text.lua), worded with the carts' Union Room terms (ユニオンルーム) and their official Emerald/FireRed phrasing where it matches; worded in the cart's kana style; requires in-game visual validation."
-    },
-    "There isn't any\nresponse...": {
-      "override": "あれ？　いない…",
-      "reason": "engine-corpus",
-      "provenance": "Corpus automatic unique match from poke-corpus Yellow y.text_3.SleepingPikachuText1."
     },
     "This TRADING BOARD\nis used for\u000boffering a POKéMON\u000bfor a trade.\fAll you need to do\nis register a\u000bPOKéMON for a\u000btrade.\fAnother TRAINER\nmay offer a party\u000bPOKéMON in return\u000bfor the trade.": {
       "override": "この　こうかんけいじばん　に\nポケモンを　とうろく　しておくと\fけいじばんを　みた　トレーナーが\nその　とうろくされた　ポケモンと\fてもちの　ポケモンを\nこうかん　することが　できます",

@@ -32,26 +32,6 @@
       "reason": "engine-original",
       "provenance": "AI-generated translation of a string gen1recomp writes itself for its own link and Mystery Gift screens; worded from the cart's own vocabulary; requires in-game visual validation."
     },
-    "%s wants to battle!\nWill you accept?": {
-      "override": "%s veut se battre!\nAccepter?",
-      "reason": "engine-original",
-      "provenance": "AI-generated translation of a string gen1recomp writes itself for its own link and Mystery Gift screens; worded from the cart's own vocabulary; requires in-game visual validation."
-    },
-    "%s wants to chat!\nWill you join?": {
-      "override": "%s veut discuter!\nRejoindre?",
-      "reason": "engine-original",
-      "provenance": "AI-generated translation of a string gen1recomp writes itself for its own link and Mystery Gift screens; worded from the cart's own vocabulary; requires in-game visual validation."
-    },
-    "%s wants to show\nyou a TRAINER CARD. OK?": {
-      "override": "%s veut montrer sa\nCARTE DE DRESSEUR. OK?",
-      "reason": "engine-original",
-      "provenance": "AI-generated translation of a string gen1recomp writes itself for its own link and Mystery Gift screens; worded from the cart's own vocabulary; requires in-game visual validation."
-    },
-    "%s wants to trade!": {
-      "override": "%s veut échanger!",
-      "reason": "engine-original",
-      "provenance": "AI-generated translation of a string gen1recomp writes itself for its own link and Mystery Gift screens; worded from the cart's own vocabulary; requires in-game visual validation."
-    },
     "A:OK  B:BACK": {
       "override": "A:OK  B:RETOUR",
       "reason": "engine-original",
@@ -72,30 +52,15 @@
       "reason": "engine-original",
       "provenance": "Options group label added by gen1recomp; Identical to English in this language; recorded so the key counts as reviewed rather than as an English fallback."
     },
-    "AURORA TICKET": {
-      "override": "TICKETAURORA",
-      "reason": "engine-corpus",
-      "provenance": "From items.gItems.371; the Wonder Card title and list label use the item's name."
-    },
     "AUTO or CHOOSE finds a partner.\nSET PIN hosts a private room.": {
       "override": "AUTO ou CHOISIR trouve un\npartenaire. CODE ouvre un salon privé.",
       "reason": "engine-original",
       "provenance": "AI-generated translation of a string gen1recomp writes itself for its own link and Mystery Gift screens; worded from the cart's own vocabulary; requires in-game visual validation."
     },
-    "An EGG can't be used on.": {
-      "override": "Impossible sur un OEUF.",
-      "reason": "engine-contract-gap",
-      "provenance": "Worded after strings.gText_EggCantBeTradedNow (gen1recomp's own English is cut short)."
-    },
     "B: CANCEL": {
       "override": "B: RETOUR",
       "reason": "engine-original",
       "provenance": "Button hint of the Ruby/Sapphire link lobby added by gen1recomp (src/ui/game3/rs/cable_lobby.lua:50); CANCEL as the Ruby/Sapphire cart words it (rs.common.strings.gOtherText_CancelNoTerminator)."
-    },
-    "BATTLE COUNT CARD": {
-      "override": "CARTE COMBAT",
-      "reason": "engine-corpus",
-      "provenance": "From mystery_event_msg.sText_MysteryGiftBattleCountCard; the card's name as the cart's message spells it."
     },
     "BATTLE SPEED": {
       "override": "VIT. COMBAT",
@@ -106,11 +71,6 @@
       "override": "MISE %d",
       "reason": "engine-original",
       "provenance": "AI-generated engine-original translation; the slot machine's bet counter, drawn only when the ROM's reel graphics are missing (src/ui/game3/slot_machine.lua)."
-    },
-    "CAVE have changed.": {
-      "override": "METAMO ont changé.",
-      "reason": "engine-contract-gap",
-      "provenance": "Worded from mystery_event_msg.sText_MysteryGiftAlteringCave; second of the card's four body lines, ending the cave's name."
     },
     "CH": {
       "override": "CE",
@@ -162,21 +122,6 @@
       "reason": "engine-original",
       "provenance": "Option label added by gen1recomp, as the Red/Blue overrides word it; fr writes FIDÈLE, which Gen 1's font could not (FIDèLE) and FireRed's can."
     },
-    "From the POKéMON CENTER we": {
-      "override": "Le CENTRE POKéMON vous offre",
-      "reason": "engine-contract-gap",
-      "provenance": "Worded from mystery_event_msg.sText_MysteryGiftEgg, first of the Wonder Card's four body lines."
-    },
-    "GIFT System.": {
-      "override": "CADEAU MYST.",
-      "reason": "engine-corpus",
-      "provenance": "From mystery_event_msg.sText_MysteryGiftAlteringCave; the Wonder Card body's second line, the second line of the cart's greeting."
-    },
-    "Go and see what turns up": {
-      "override": "Allez voir ce qui s'y passe",
-      "reason": "engine-contract-gap",
-      "provenance": "Worded from mystery_event_msg.sText_MysteryGiftAlteringCave (\"Why not visit there...?\"); third of the card's four body lines."
-    },
     "HOW MANY?": {
       "override": "COMBIEN?",
       "reason": "engine-original",
@@ -202,11 +147,6 @@
       "reason": "engine-original",
       "provenance": "Zoom step label from Zoom.offsetLabel, added by gen1recomp; kept as the engine's compact IN/OUT step so the value still fits the Options column."
     },
-    "It is for use at VERMILION CITY port.": {
-      "override": "Il sert au port de CARMIN SUR MER.",
-      "reason": "engine-contract-gap",
-      "provenance": "Worded from mystery_event_msg.sText_AuroraTicket2 (\"It appears to be for use at the VERMILION CITY port.\"), kept to one Wonder Card line."
-    },
     "LIGHT": {
       "override": "LÉGÈRE",
       "reason": "engine-original",
@@ -221,11 +161,6 @@
       "override": "Désynchro! %s diffère. Les deux jeux ont-ils la même version et les mêmes mods?",
       "reason": "engine-original",
       "provenance": "AI-generated translation of a string gen1recomp writes itself for its own link and Mystery Gift screens; worded from the cart's own vocabulary; requires in-game visual validation."
-    },
-    "Look for them and battle!": {
-      "override": "Cherchez-les et combattez!",
-      "reason": "engine-contract-gap",
-      "provenance": "Worded from mystery_event_msg.sText_MysteryGiftBattleCountCard (\"Look for and battle TRAINERS who have the same CARD\"), shortened to the card's last body line."
     },
     "Lv%s": {
       "override": "N.%s",
@@ -247,16 +182,6 @@
       "reason": "engine-original",
       "provenance": "Title of the mod manager screen added by gen1recomp (src/ui/game3/mod_manager.lua)."
     },
-    "MOVE %s": {
-      "override": "CAPACITE %s",
-      "reason": "engine-corpus",
-      "provenance": "Fallback move label; MOVE as strings.gEasyChatGroupName_Move1 names it."
-    },
-    "MYSTIC TICKET": {
-      "override": "TICKETMYSTIK",
-      "reason": "engine-corpus",
-      "provenance": "From items.gItems.370; the Wonder Card title and list label use the item's name."
-    },
     "Mods that change link play are on, so this game can't go online.": {
       "override": "Des mods modifient le jeu en réseau: cette partie ne peut pas se connecter.",
       "reason": "engine-original",
@@ -276,11 +201,6 @@
       "override": "OK, BATTONS-NOUS!",
       "reason": "engine-original",
       "provenance": "Union Room greeting gen1recomp falls back to when a linked trainer has no Easy Chat greeting (src/core/game3/scripting/natives_wireless.lua)."
-    },
-    "OPTION %s": {
-      "override": "OPTIONS %s",
-      "reason": "engine-corpus",
-      "provenance": "Fallback multichoice label; OPTION as strings.gText_MenuOption names it."
     },
     "OUT1": {
       "override": "OUT1",
@@ -322,20 +242,10 @@
       "reason": "engine-original",
       "provenance": "AI-generated engine-original translation; two-letter stand-in for a slot reel icon when the ROM's graphics are missing (src/ui/game3/slot_machine.lua PLACEHOLDER): the first letters of this language's name for it (PIKACHU, PSYDUCK, cherries, MAGNEMITE, SHELLDER)."
     },
-    "POKéMON EGG": {
-      "override": "OEUF POKéMON",
-      "reason": "engine-corpus",
-      "provenance": "From mystery_event_msg.sText_MysteryGiftEgg; the gift's name as the cart's message spells it (French from strings.gText_EggNickname, OEUF)."
-    },
     "PS": {
       "override": "PS",
       "reason": "engine-original",
       "provenance": "AI-generated engine-original translation; two-letter stand-in for a slot reel icon when the ROM's graphics are missing (src/ui/game3/slot_machine.lua PLACEHOLDER): the first letters of this language's name for it (PIKACHU, PSYDUCK, cherries, MAGNEMITE, SHELLDER)."
-    },
-    "Please raise it with love and": {
-      "override": "Elevez-le avec amour et",
-      "reason": "engine-corpus",
-      "provenance": "From mystery_event_msg.sText_MysteryGiftEgg; the line before the cart's last word; Spanish and Italian word the sentence on one line of their own, split here for the card."
     },
     "RETURN TO MAIN\nMENU?": {
       "override": "RETOURNER AU MENU\nPRINCIPAL?",
@@ -372,20 +282,10 @@
       "reason": "engine-original",
       "provenance": "Screen-position value shown while a device skin is active; same word as the Options row itself in every language."
     },
-    "STAMP CARD": {
-      "override": "CARTE TAMPON",
-      "reason": "engine-corpus",
-      "provenance": "From mystery_event_msg.sText_MysteryGiftStampCard; the card's name as the cart's message spells it."
-    },
     "START": {
       "override": "START",
       "reason": "engine-original",
       "provenance": "Leader's choice that starts the activity in the Ruby/Sapphire link lobby added by gen1recomp (src/core/game3/rs/link_entry.lua:58); the carts ask the leader to press START when everyone is ready and keep the button's name (e.common.union_room.sText_AwaitingLinkPressStart), the Japanese cart writes it スタート (e.common.easy_chat_group_time.gEasyChatWord_Start). Identical to English in this language; recorded so the key counts as reviewed rather than as an English fallback."
-    },
-    "SURFING PICHU EGG": {
-      "override": "OEUF PICHU SURFEUR",
-      "reason": "engine-original",
-      "provenance": "AI-generated engine-original translation; the Mystery Gift list label of the port's built-in Pichu egg (src/core/game3/mystery_gift.lua)."
     },
     "Save failed.": {
       "override": "Echec de la sauvegarde.",
@@ -407,35 +307,10 @@
       "reason": "engine-original",
       "provenance": "AI-generated translation of a string gen1recomp writes itself for its own link and Mystery Gift screens; worded from the cart's own vocabulary; requires in-game visual validation."
     },
-    "Speak to the deliveryman": {
-      "override": "Parlez au livreur",
-      "reason": "engine-original",
-      "provenance": "AI-generated engine-original translation; the Wonder Card footer's first line (src/core/game3/mystery_gift.lua); the cart's own card footers are event data, not ROM text."
-    },
-    "System.": {
-      "override": "CARTE TAMPON.",
-      "reason": "engine-corpus",
-      "provenance": "From mystery_event_msg.sText_MysteryGiftStampCard; the second line of the cart's greeting, which follows the Stamp Card line above."
-    },
     "TRAINER": {
       "override": "DRESSEUR",
       "reason": "engine-corpus",
       "provenance": "Pokédex size comparison label for the player, worded after trainer_class_names.gTrainerClassNames.0 (the Easy Chat group name the same English reads as is not this sense)."
-    },
-    "TRAINERS with the same CARD.": {
-      "override": "DRESSEURS ayant la même CARTE.",
-      "reason": "engine-contract-gap",
-      "provenance": "Worded from mystery_event_msg.sText_MysteryGiftBattleCountCard, third of the card's four body lines."
-    },
-    "Thank you for using the MYSTERY": {
-      "override": "Merci d'utiliser le système",
-      "reason": "engine-corpus",
-      "provenance": "From mystery_event_msg.sText_MysteryGiftAlteringCave; the Wonder Card body's first line, the first line of the cart's greeting."
-    },
-    "Thank you for using the STAMP CARD": {
-      "override": "Merci d'utiliser le système",
-      "reason": "engine-corpus",
-      "provenance": "From mystery_event_msg.sText_MysteryGiftStampCard; the first line of the cart's greeting."
     },
     "The BAG is empty.": {
       "override": "Le SAC est vide.",
@@ -446,11 +321,6 @@
       "override": "Le code ne correspond pas.",
       "reason": "engine-original",
       "provenance": "AI-generated translation of a string gen1recomp writes itself for its own link and Mystery Gift screens; worded from the cart's own vocabulary; requires in-game visual validation."
-    },
-    "The POKéMON living in ALTERING": {
-      "override": "Les POKéMON de la GROTTE",
-      "reason": "engine-contract-gap",
-      "provenance": "Worded from mystery_event_msg.sText_MysteryGiftAlteringCave and the cart's ALTERING CAVE name (region_map_entry_strings.sMapsecName_ALTERINGCAVE); first of the card's four body lines."
     },
     "The TRAINER": {
       "override": "Le DRESSEUR",
@@ -477,30 +347,15 @@
       "reason": "engine-original",
       "provenance": "Save failure gen1recomp reports where the cart cannot fail (src/ui/game3/save_menu.lua); worded from strings.gText_SaveFailedCheckingBackup and gText_WouldYouLikeToSaveTheGame."
     },
-    "There is a ticket here for you.": {
-      "override": "Il y a un ticket pour vous.",
-      "reason": "engine-corpus",
-      "provenance": "From mystery_event_msg.sText_AuroraTicket1; the sentence after the player's name."
-    },
     "This POKéMON isn't holding anything.": {
       "override": "Ce POKéMON ne tient rien.",
       "reason": "engine-corpus",
       "provenance": "From strings.gText_PkmnNotHolding with the POKéMON spelled out."
     },
-    "This can't be used right now.": {
-      "override": "C'est inutilisable\npour l'instant.",
-      "reason": "engine-contract-gap",
-      "provenance": "Worded after battle_message.sText_ItemsCantBeUsedNow."
-    },
     "Too many tries. Please try again later.": {
       "override": "Trop d'essais. Réessayez plus tard.",
       "reason": "engine-original",
       "provenance": "AI-generated translation of a string gen1recomp writes itself for its own link and Mystery Gift screens; worded from the cart's own vocabulary; requires in-game visual validation."
-    },
-    "Trade with other TRAINERS to fill": {
-      "override": "Echangez avec des DRESSEURS",
-      "reason": "engine-contract-gap",
-      "provenance": "Worded from mystery_event_msg.sText_MysteryGiftStampCard (\"...to fill your STAMP CARD\"); third of the card's four body lines."
     },
     "UPPER": {
       "override": "HAUT",
@@ -532,30 +387,15 @@
       "reason": "engine-original",
       "provenance": "AI-generated translation of a string gen1recomp writes itself for its own link and Mystery Gift screens; worded from the cart's own vocabulary; requires in-game visual validation; named with the cart's own term (gText_WonderCards / gText_WonderNews)."
     },
-    "Which move?": {
-      "override": "Quelle capacité?",
-      "reason": "engine-contract-gap",
-      "provenance": "Worded after strings.gText_RestoreWhichMove."
-    },
     "You don't have that item.": {
       "override": "Vous n'avez pas cet objet.",
       "reason": "engine-original",
       "provenance": "Battle bag message added by gen1recomp."
     },
-    "Your BATTLE COUNT CARD keeps": {
-      "override": "La CARTE COMBAT garde la trace",
-      "reason": "engine-contract-gap",
-      "provenance": "Worded from mystery_event_msg.sText_MysteryGiftBattleCountCard: the engine's Wonder Card body is four lines of its own, so the cart sentence is split at the same points."
-    },
     "ZOOM": {
       "override": "ZOOM",
       "reason": "engine-original",
       "provenance": "Options row added by gen1recomp; Identical to English in this language; recorded so the key counts as reviewed rather than as an English fallback."
-    },
-    "at a POKéMON CENTER.": {
-      "override": "d'un CENTRE POKéMON.",
-      "reason": "engine-original",
-      "provenance": "AI-generated engine-original translation; the Wonder Card footer's second line (src/core/game3/mystery_gift.lua)."
     },
     "easyChat.EVENTS|?????": {
       "override": "?????",
@@ -566,31 +406,6 @@
       "override": "POKéRUS",
       "reason": "engine-corpus",
       "provenance": "From easy_chat_group_status.sEasyChatWord_Pkrs. The English word is the [PK] glyph and RS, which the engine keys as {PK}RS; every European cart spells it POKéRUS."
-    },
-    "have a gift, a POKéMON EGG!": {
-      "override": "un cadeau: un OEUF POKéMON!",
-      "reason": "engine-contract-gap",
-      "provenance": "Worded from mystery_event_msg.sText_MysteryGiftEgg, second of the Wonder Card's four body lines."
-    },
-    "kindness.": {
-      "override": "gentillesse.",
-      "reason": "engine-corpus",
-      "provenance": "From mystery_event_msg.sText_MysteryGiftEgg; the end of the cart's last sentence, the Wonder Card's last body line."
-    },
-    "on SIX ISLAND.": {
-      "override": "sur l'ILE 6.",
-      "reason": "engine-contract-gap",
-      "provenance": "The cart's SIX ISLAND name (region_map_entry_strings.sMapsecName_SIXISLAND); the card's last body line."
-    },
-    "track of your battle record against": {
-      "override": "de vos combats contre les",
-      "reason": "engine-contract-gap",
-      "provenance": "Worded from mystery_event_msg.sText_MysteryGiftBattleCountCard, second of the card's four body lines."
-    },
-    "your STAMP CARD.": {
-      "override": "pour remplir la CARTE TAMPON.",
-      "reason": "engine-contract-gap",
-      "provenance": "Worded from mystery_event_msg.sText_MysteryGiftStampCard; the card's last body line, naming the card as the cart does."
     },
     "{A_BUTTON}NEXT   {B_BUTTON}SKIP": {
       "override": "{A_BUTTON}SUIV.   {B_BUTTON}PASSER",
@@ -781,6 +596,11 @@
       "override": "JEU SEUL",
       "reason": "engine-original",
       "provenance": "AI-generated translation of a string gen1recomp writes itself (the AUDIO MODE option row added in v0.3.63: the game's own sound, an external soundtrack, or both); kept as short as the English for the option value column; requires in-game visual validation."
+    },
+    "MAP": {
+      "override": "CARTE",
+      "reason": "engine-original",
+      "provenance": "Value of the void fill option row (src/ui/game3/option_rows.lua, VoidFill.label): the map's own tiles past its edge. Same word as the Gold/Silver Pokegear MAP card, whose override this was until that card read the cart by label (gen1recomp v0.4.6)."
     }
   }
 }

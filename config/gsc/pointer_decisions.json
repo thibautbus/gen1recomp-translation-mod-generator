@@ -168,6 +168,8 @@
     "65:5d07": {"qid": "gs.common_2.HerbalLadyHowManyText", "symbol": "_HerbalLadyHowManyText"},
     "65:5d12": {"qid": "gs.common_2.HerbalLadyFinalPriceText", "symbol": "_HerbalLadyFinalPriceText"},
     "65:5ee2": {"qid": "gs.common_2.PharmacyHowManyText", "symbol": "_PharmacyHowManyText"},
-    "65:5f97": {"qid": "gs.common_2.MartSellHowManyText", "symbol": "_MartSellHowManyText"}
+    "65:5f97": {"qid": "gs.common_2.MartSellHowManyText", "symbol": "_MartSellHowManyText"},
+    "09:4787": {"qid": "gs.scrolling_menu.ScrollingMenu_UpdateDisplay.CancelString", "symbol": "ScrollingMenu_UpdateDisplay.CancelString"},
+    "33:40a7": {"qid": "gs.display_stats.DisplayCaughtContestMonStats.Health", "symbol": "DisplayCaughtContestMonStats.Health"}
   }
 }

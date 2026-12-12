@@ -96,9 +96,10 @@ class GoldEngineCatalogTests(unittest.TestCase):
         self.assertNotIn("Hello!", gen2)
 
     def test_engine_string_keys_defaults_to_the_real_exclusions_file(self):
-        exclusions = load_gs_engine_scope_exclusions()
-        self.assertIn("Cancel your BATTLE\nROOM challenge?", exclusions)
-        self.assertGreaterEqual(len(exclusions), 39)
+        # Since gen1recomp v0.4.6 the Crystal-only screens (Battle Tower,
+        # Move Tutor, gender question) read their lines from the cart by
+        # label, so no Strings() key is left to exclude.
+        self.assertEqual(load_gs_engine_scope_exclusions(), set())
 
     def test_all_languages_translate_new_gen2_options(self):
         keys = {
@@ -120,55 +121,6 @@ class GoldEngineCatalogTests(unittest.TestCase):
                 self.assertTrue(available[key]["override"].strip(), f"{language}: {key}")
                 self.assertTrue(available[key]["provenance"].strip(), f"{language}: {key}")
 
-    def test_the_battle_menu_pokemon_option_follows_each_carts_menu_order(self):
-        # gs.menu.BattleMenuHeader.Text is "FIGHT@<PK><MN>@PACK@RUN@" in
-        # English but lists POKéMON third in Japanese and Korean; the charmap
-        # row gs.text.PlacePKMNText is no label (Japanese: the particle が).
-        root = Path(__file__).resolve().parents[2]
-        for language, value in (("ja-Hrkt", "ポケモン"), ("ko", "포켓몬")):
-            overrides = load_engine_overrides(root / "overrides" / language / "gsc" / "engine.json")
-            self.assertEqual(overrides["<PK><MN>"]["override"], value, language)
-            self.assertIn("BattleMenuHeader", overrides["<PK><MN>"]["provenance"], language)
-
-    def test_stat_changes_join_the_carts_rows(self):
-        # the opening row ("<USER>の<LINE><STAT>が") runs on into the change;
-        # the Japanese "sharply" row stops at its adverb
-        root = Path(__file__).resolve().parents[2]
-        expected = {
-            "ja-Hrkt": {
-                "%s's %s rose!": "%sの\n%sが　あがった！",
-                "%s's %s sharply rose!": "%sの\n%sが\vぐーんと　あがった！",
-                "%s's %s fell!": "%sの\n%sが　さがった！",
-                "%s's %s sharply fell!": "%sの\n%sが\vがくっと　さがった！",
-            },
-            "ko": {
-                "%s's %s rose!": "%s의\n%s(이)가 올랐다!",
-                "%s's %s sharply rose!": "%s의\n%s(이)가\v부쩍 올랐다!",
-                "%s's %s fell!": "%s의\n%s(이)가 떨어졌다!",
-                "%s's %s sharply fell!": "%s의\n%s(이)가\v확 떨어졌다!",
-            },
-        }
-        for language, lines in expected.items():
-            overrides = load_engine_overrides(root / "overrides" / language / "gsc" / "engine.json")
-            for key, value in lines.items():
-                self.assertEqual(overrides[key]["override"], value, (language, key))
-
-    def test_japanese_crystal_shape_gaps_have_explicit_overrides(self):
-        root = Path(__file__).resolve().parents[2]
-        overrides = load_engine_overrides(root / "overrides" / "ja-Hrkt" / "gsc" / "engine.json")
-        no_op = load_engine_no_op_entries("ja-Hrkt")
-        available = {**no_op, **overrides}
-        keys = {
-            "%s is\nnot compatible\vwith %s.",
-            "???",
-            "Day",
-            "Hm… %s\ncame from %s\vin a trade?\f%s\nwas where %s\vmet %s!",
-        }
-        self.assertEqual(keys <= set(available), True)
-        for key in keys:
-            self.assertTrue(available[key]["override"])
-            self.assertIn("Crystal", available[key]["provenance"])
-
     def test_load_gs_engine_scope_exclusions_rejects_malformed_input(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "exclusions.json"
@@ -177,7 +129,7 @@ class GoldEngineCatalogTests(unittest.TestCase):
                 load_gs_engine_scope_exclusions(path)
             path.write_text(
                 '{"schema": "gen1recomp-translation-mods/gs-engine-scope-exclusions", '
-                '"version": 2, "source_revision": "5bf900e3fa8510bbec9f2d02a3015ee17c08eb64", '
+                '"version": 2, "source_revision": "f857204bd27537436f973b6affb2d573d4d7dc3c", '
                 '"excluded_keys": {"X": {"reason": ""}}}',
                 encoding="utf-8",
             )

@@ -627,6 +627,44 @@ def build(
             yellow_scaffold, yellow_root / "complete-modkit-worksheet"
         )
 
+    log("\nReading the cart strings the engine prints by label...")
+    status("Reading the cart strings the engine prints by label")
+    from .rom_strings import compose, extract_rom_strings, join_rom_strings, load_compositions
+    from ..gsc.join import read_corpus_rows
+    from ..gsc.rom_text import joined_labels, rom_text_edition_layer
+    compositions = load_compositions()
+    # The titles a composition splits are joined by it, not by the affix rule.
+    composed = {label for row in compositions for label in (row["suffix"], *row["prefixes"])}
+    rb_strings = extract_rom_strings(rb_info["version"], rb_rom, gen1recomp, log_fn=log_fn)
+    # Titles are composed on what each edition shows, after the layers.
+    rb_own, rom_strings_report = join_rom_strings(
+        rb_strings, read_corpus_rows(corpus / "corpus" / "RedBlue", language), language, "rb.",
+        compositions=(), joined=joined_labels(gen1recomp, rb_strings) - composed,
+    )
+    rom_strings = compose(rb_own, compositions)
+    yellow_rom_strings: dict[str, str] = {}
+    if yellow_rom is not None:
+        yellow_strings = extract_rom_strings("yellow", yellow_rom, gen1recomp, log_fn=log_fn)
+        yellow_own, yellow_strings_report = join_rom_strings(
+            yellow_strings, read_corpus_rows(corpus / "corpus" / "Yellow", language), language, "y.",
+            compositions=(), joined=joined_labels(gen1recomp, yellow_strings) - composed,
+        )
+        on_yellow = {**rb_own, **rom_text_edition_layer(rb_own, rb_strings, yellow_own, yellow_strings)}
+        on_yellow = compose(
+            {label: value for label, value in on_yellow.items() if label in yellow_strings},
+            compositions,
+        )
+        yellow_rom_strings = {
+            label: value for label, value in on_yellow.items() if rom_strings.get(label) != value
+        }
+        rom_strings_report["yellow"] = {
+            key: yellow_strings_report[key]
+            for key in ("translated", "total", "percent", "unmatched", "details")
+        }
+    log(f"  cart strings: {rom_strings_report['translated']}/{rom_strings_report['total']}"
+        + (f", Yellow {rom_strings_report['yellow']['translated']}/{rom_strings_report['yellow']['total']}"
+           if "yellow" in rom_strings_report else ""))
+
     log("\nMatching poke-corpus translations...")
     status("Matching poke-corpus translations")
     records = parse_redblue(corpus, language)
@@ -663,6 +701,29 @@ def build(
             language,
             red_translation=red_joined.get("dialogue", {}),
         )
+        from .rom_strings import engine_text_reads, guard_slots
+        referenced = engine_text_reads(gen1recomp, set(red_text) | set(yellow_text))
+        yellow_dialogue, yellow_slot_guarded = guard_slots(
+            yellow_dialogue, yellow_text, referenced,
+        )
+        red_kept, _ = guard_slots(red_joined.get("dialogue", {}), red_text, referenced)
+        # The shared catalog applies on Yellow too: where its line does not
+        # fit Yellow's slots and Yellow ships no line of its own, Yellow's
+        # English stands in.
+        _, misfit = guard_slots(
+            {label: value for label, value in red_kept.items() if label not in yellow_dialogue},
+            yellow_text, referenced,
+        )
+        for label in misfit:
+            if yellow_text.get(label):
+                yellow_dialogue[label] = yellow_text[label]
+                yellow_slot_guarded[label] = "slots_mismatch"
+        # A guarded Yellow line of its own must not show the shared
+        # translation of Red's different line either.
+        for label in list(yellow_slot_guarded):
+            if yellow_text.get(label) and red_text.get(label) != yellow_text[label]:
+                yellow_dialogue[label] = yellow_text[label]
+        yellow_stats["slot_guarded"] = sorted(yellow_slot_guarded)
         for catalog_name, values in yellow_joined.items():
             if catalog_name == "dialogue":
                 continue
@@ -784,8 +845,10 @@ def build(
         engine_scope=resource_root() / "config" / "rby" / "engine_scope.json",
         font_source=font_source,
         font_profile=font_profile,
-        yellow_dialogue=yellow_dialogue,
+        yellow_dialogue={**yellow_rom_strings, **(yellow_dialogue or {})} or None,
         yellow_stats=yellow_stats,
+        rom_strings=rom_strings,
+        rom_strings_report=rom_strings_report,
         yellow_catalogs=yellow_catalogs,
         yellow_engine_overrides=yellow_engine_values,
         precomputed_join=(red_joined, red_join_report) if red_joined is not None else None,

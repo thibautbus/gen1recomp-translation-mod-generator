@@ -87,10 +87,12 @@ class EngineScopeTests(unittest.TestCase):
             self.skipTest("pinned Gen1Recomp checkout is unavailable")
         callsites = list(iter_callsites(checkout))
         source_keys = {row.get("source") for row in callsites}
-        stat_keys = {"NAME", "ATTACK", "DEFENSE", "SPEED", "SPECIAL"}
+        # The four stat names read the cart's stat box by label since
+        # gen1recomp v0.4.6 (PrintStatsBox.StatsText, pipeline.rby.rom_strings).
+        stat_keys = {"NAME"}
         self.assertEqual(stat_keys <= source_keys, True)
         # A future engine_scope.json/classify_catalog change that misclassifies
-        # these five stat-name keys would otherwise ship undetected: literal
+        # this key would otherwise ship undetected: literal
         # discovery alone doesn't prove they're still eligible for translation.
         classified = classify_catalog(stat_keys, callsites, scope)
         for key in stat_keys:
@@ -105,14 +107,14 @@ class EngineScopeTests(unittest.TestCase):
         self.assertEqual(result["ADAPTIVE"]["category"], "modern")
         self.assertEqual(result["ADAPTIVE"]["eligibility"], "ineligible")
         self.assertEqual(result["ADAPTIVE"]["provenance"], "engine_dynamic")
-        self.assertIn("src/ui/OptionsMenu.lua:533", result["ADAPTIVE"]["callsite"])
+        self.assertIn("src/ui/OptionsMenu.lua:528", result["ADAPTIVE"]["callsite"])
         self.assertIn("src/ui/gen2/OptionsMenu.lua:469", result["ADAPTIVE"]["callsite"])
 
     def test_finite_dynamic_option_and_time_domains_are_manifested(self):
         scope = load_scope()
         expected = {
             "LIGHT", "NORMAL", "STRONG", "PALETTE", "SKIN", "CENTER", "UPPER", "TOP",
-            "AM", "PM", "FILL ", "DEVICE", "DD-MM-YYYY", "MM-DD-YYYY", "YYYY-MM-DD",
+            "FILL ", "DEVICE", "DD-MM-YYYY", "MM-DD-YYYY", "YYYY-MM-DD",
             "24 HOUR", "12 HOUR",
         }
         self.assertEqual(expected <= set(scope["engine_dynamic_values"]), True)
@@ -238,7 +240,7 @@ class EngineScopeTests(unittest.TestCase):
 
     def test_manifest_and_lua_suffix_rules(self):
         scope = load_scope()
-        self.assertEqual(scope["gen1recomp_revision"], "5bf900e3fa8510bbec9f2d02a3015ee17c08eb64")
+        self.assertEqual(scope["gen1recomp_revision"], "f857204bd27537436f973b6affb2d573d4d7dc3c")
         self.assertEqual(
             classify_callsites([{"source": "x", "path": "ui/BagMenu.lua", "line": 1}])["x"]["eligibility"],
             "eligible",

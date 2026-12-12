@@ -4,25 +4,13 @@
   "policy": "fallbacks are tracked but never emitted as runtime overrides",
   "languages": {
     "de": {
-      "total": 43,
+      "total": 25,
       "entries": {
-        " 50 :  ¥1000": {
-          "override": " 50 :  ¥1000",
-          "reason": "engine-fallback",
-          "status": "reviewed-identity",
-          "provenance": "Explicit English fallback: poke-corpus GoldSilver gs.std_scripts.CoinVendor_IntroScript.MenuData's first segment is spelled identically to the English source in this language (same ¥-before-amount order); no divergence to translate."
-        },
         "%dX": {
           "override": "%dX",
           "reason": "engine-fallback",
           "status": "reviewed-identity",
           "provenance": "Explicit English fallback: a technical multiplier notation, kept identical in every language (matching 1X/2X/3X)."
-        },
-        "%s.": {
-          "override": "%s.",
-          "reason": "engine-fallback",
-          "status": "reviewed-identity",
-          "provenance": "Explicit English fallback: poke-corpus's own name-then-period convention keeps a bare ASCII period after a name token in every language (including ja-Hrkt/ko, which otherwise favour the full-width \"。\"); no divergence to translate."
         },
         "1X": {
           "override": "1X",
@@ -48,37 +36,11 @@
           "status": "reviewed-identity",
           "provenance": "Explicit English fallback: a technical multiplier notation, kept identical in every language (matching 1X/2X/3X)."
         },
-        "500 : ¥10000": {
-          "override": "500 : ¥10000",
-          "reason": "engine-fallback",
-          "status": "reviewed-identity",
-          "provenance": "Explicit English fallback: poke-corpus GoldSilver gs.std_scripts.CoinVendor_IntroScript.MenuData's second segment is spelled identically to the English source in this language; no divergence to translate."
-        },
-        "<PK><MN>": {
-          "override": "<PK><MN>",
-          "reason": "engine-fallback",
-          "status": "reviewed-identity",
-          "provenance": "Explicit English fallback: runtime identity no-op; original provenance: Corpus automatic unique match from poke-corpus GoldSilver; printf and multiline contract validated.",
-          "original_reason": "engine-corpus",
-          "original_provenance": "Corpus automatic unique match from poke-corpus GoldSilver; printf and multiline contract validated."
-        },
-        "ABRA": {
-          "override": "ABRA",
-          "reason": "engine-fallback",
-          "status": "reviewed-identity",
-          "provenance": "Explicit English fallback: poke-corpus GoldSilver gs.names.PokemonNames.63 spells this identically to the English source in this language; no divergence to translate."
-        },
         "AUTO": {
           "override": "AUTO",
           "reason": "engine-fallback",
           "status": "reviewed-identity",
           "provenance": "Explicit English fallback: \"AUTO\" is already a common abbreviation identical to the English source in this language."
-        },
-        "BOX%d": {
-          "override": "BOX%d",
-          "reason": "engine-fallback",
-          "status": "reviewed-identity",
-          "provenance": "Explicit English fallback: poke-corpus GoldSilver's German BOX-number labels already render this word identically to the English source (no divergence to translate)."
         },
         "CYAN": {
           "override": "CYAN",
@@ -91,12 +53,6 @@
           "reason": "engine-fallback",
           "status": "reviewed-identity",
           "provenance": "Explicit English fallback: the official Nintendo model name for the original Game Boy, a technical/brand term kept identical in every language."
-        },
-        "DRATINI": {
-          "override": "DRATINI",
-          "reason": "engine-fallback",
-          "status": "reviewed-identity",
-          "provenance": "Explicit English fallback: poke-corpus GoldSilver gs.names.PokemonNames.147 spells this identically to the English source in this language."
         },
         "GEN 2": {
           "override": "GEN 2",
@@ -174,31 +130,11 @@
           "status": "reviewed-identity",
           "provenance": "Explicit English fallback: this catalog's own established POKéMON spelling is kept identical to the English source in every existing translation for this language; no divergence to translate."
         },
-        "POKéRUS": {
-          "override": "POKéRUS",
-          "reason": "engine-fallback",
-          "status": "reviewed-identity",
-          "provenance": "Explicit English fallback: runtime identity no-op; original provenance: Corpus automatic unique match from poke-corpus GoldSilver; printf and multiline contract validated.",
-          "original_reason": "engine-corpus",
-          "original_provenance": "Corpus automatic unique match from poke-corpus GoldSilver; printf and multiline contract validated."
-        },
-        "PORYGON": {
-          "override": "PORYGON",
-          "reason": "engine-fallback",
-          "status": "reviewed-identity",
-          "provenance": "Explicit English fallback: poke-corpus GoldSilver gs.names.PokemonNames.137 spells this identically to the English source in this language; no divergence to translate."
-        },
         "PP": {
           "override": "PP",
           "reason": "engine-fallback",
           "status": "reviewed-identity",
           "provenance": "Explicit English fallback: \"PP\" (Power Points) is a universal Pokémon abbreviation kept identical in every language; no compatible standalone PokeCorpus row found."
-        },
-        "RADIO": {
-          "override": "RADIO",
-          "reason": "engine-fallback",
-          "status": "reviewed-identity",
-          "provenance": "Explicit English fallback: \"radio\" is a shared loanword spelled identically to the English source in this language; no divergence to translate."
         },
         "SAND": {
           "override": "SAND",
@@ -218,71 +154,14 @@
           "status": "reviewed-identity",
           "provenance": "Explicit English fallback: poke-corpus GoldSilver gs.stats_screen.LoadPinkPage.Status_Type spells this identically to the English source in German."
         },
-        "Start!": {
-          "override": "Start!",
-          "reason": "engine-fallback",
-          "status": "reviewed-identity",
-          "provenance": "Explicit English fallback: runtime identity no-op; original provenance: Corpus automatic unique match from poke-corpus GoldSilver; printf and multiline contract validated.",
-          "original_reason": "engine-corpus",
-          "original_provenance": "Corpus automatic unique match from poke-corpus GoldSilver; printf and multiline contract validated."
-        },
-        "TM14": {
-          "override": "TM14",
-          "reason": "engine-fallback",
-          "status": "reviewed-identity",
-          "provenance": "Explicit English fallback: poke-corpus GoldSilver gs.names.ItemNames.205 spells this identically to the English source in this language."
-        },
-        "TM15": {
-          "override": "TM15",
-          "reason": "engine-fallback",
-          "status": "reviewed-identity",
-          "provenance": "Explicit English fallback: poke-corpus GoldSilver gs.names.ItemNames.206 spells this identically to the English source in this language."
-        },
-        "TM25": {
-          "override": "TM25",
-          "reason": "engine-fallback",
-          "status": "reviewed-identity",
-          "provenance": "Explicit English fallback: poke-corpus GoldSilver gs.names.ItemNames.216 spells this identically to the English source in this language."
-        },
-        "TM29": {
-          "override": "TM29",
-          "reason": "engine-fallback",
-          "status": "reviewed-identity",
-          "provenance": "Explicit English fallback: poke-corpus GoldSilver gs.names.ItemNames.221 spells this identically to the English source in this language."
-        },
-        "TM32": {
-          "override": "TM32",
-          "reason": "engine-fallback",
-          "status": "reviewed-identity",
-          "provenance": "Explicit English fallback: poke-corpus GoldSilver gs.names.ItemNames.224 spells this identically to the English source in this language."
-        },
-        "TM38": {
-          "override": "TM38",
-          "reason": "engine-fallback",
-          "status": "reviewed-identity",
-          "provenance": "Explicit English fallback: poke-corpus GoldSilver gs.names.ItemNames.230 spells this identically to the English source in this language."
-        },
         "ZOOM": {
           "override": "ZOOM",
           "reason": "engine-fallback",
           "status": "reviewed-identity",
           "provenance": "Explicit English fallback: \"Zoom\" is already a common word identical to the English source in this language."
-        },
-        "……": {
-          "override": "……",
-          "reason": "engine-fallback",
-          "status": "reviewed-identity",
-          "provenance": "Explicit English fallback: poke-corpus GoldSilver gs.text.SixDotsCharText is the identical six-dot glyph string in all six languages."
         }
       },
       "no_op_entries": {
-        "%d min.": {
-          "override": "%d min.",
-          "reason": "engine-fallback",
-          "provenance": "Explicit English fallback: runtime identity no-op; original provenance: Corpus-confirmed from gs.timeset.String_min (identical to the English source, \"min.\"); no German-specific text to adapt.",
-          "original_reason": "engine-contract-gap",
-          "original_provenance": "Corpus-confirmed from gs.timeset.String_min (identical to the English source, \"min.\"); no German-specific text to adapt."
-        },
         "/": {
           "override": "/",
           "reason": "engine-fallback",
@@ -296,13 +175,6 @@
           "provenance": "Explicit English fallback: runtime identity no-op; original provenance: Invariant level token used by the engine renderer.",
           "original_reason": "engine-original",
           "original_provenance": "Invariant level token used by the engine renderer."
-        },
-        "{STRBUF}.": {
-          "override": "{STRBUF}.",
-          "reason": "engine-fallback",
-          "provenance": "Explicit English fallback: runtime identity no-op; original provenance: Runtime name fragment; punctuation is language-invariant.",
-          "original_reason": "engine-contract-gap",
-          "original_provenance": "Runtime name fragment; punctuation is language-invariant."
         },
         "⁂": {
           "override": "⁂",
@@ -367,41 +239,6 @@
           "original_reason": "engine-original",
           "original_provenance": "AI-generated German translation of the port-added grouped Gen 2 Options label; requires in-game visual validation."
         },
-        "BOX NAME?": {
-          "override": "BOX NAME?",
-          "reason": "engine-fallback",
-          "provenance": "Explicit English fallback: runtime identity no-op; original provenance: Corpus-confirmed from gs.naming_screen.NamingScreenJumptable.BoxNameString (identical to the English source, 'BOX NAME?'); no German-specific text to adapt.",
-          "original_reason": "engine-contract-gap",
-          "original_provenance": "Corpus-confirmed from gs.naming_screen.NamingScreenJumptable.BoxNameString (identical to the English source, 'BOX NAME?'); no German-specific text to adapt."
-        },
-        "MONO  ": {
-          "override": "MONO  ",
-          "reason": "engine-fallback",
-          "provenance": "Explicit English fallback: runtime identity no-op; original provenance: Corpus-confirmed from gs.options_menu.Options_Sound.Mono (identical to the English source, 'MONO'); no German-specific text to adapt.",
-          "original_reason": "engine-contract-gap",
-          "original_provenance": "Corpus-confirmed from gs.options_menu.Options_Sound.Mono (identical to the English source, 'MONO'); no German-specific text to adapt."
-        },
-        "STEREO": {
-          "override": "STEREO",
-          "reason": "engine-fallback",
-          "provenance": "Explicit English fallback: runtime identity no-op; original provenance: Corpus-confirmed from gs.options_menu.Options_Sound.Stereo (identical to the English source, 'STEREO'); no German-specific text to adapt.",
-          "original_reason": "engine-contract-gap",
-          "original_provenance": "Corpus-confirmed from gs.options_menu.Options_Sound.Stereo (identical to the English source, 'STEREO'); no German-specific text to adapt."
-        },
-        "AM": {
-          "override": "AM",
-          "reason": "engine-fallback",
-          "provenance": "Explicit English fallback: runtime identity no-op; original provenance: Corpus automatic unique match from poke-corpus GoldSilver gs.print_hours_mins.String_AM.",
-          "original_reason": "engine-corpus",
-          "original_provenance": "Corpus automatic unique match from poke-corpus GoldSilver gs.print_hours_mins.String_AM."
-        },
-        "PM": {
-          "override": "PM",
-          "reason": "engine-fallback",
-          "provenance": "Explicit English fallback: runtime identity no-op; original provenance: Corpus automatic unique match from poke-corpus GoldSilver gs.print_hours_mins.String_PM.",
-          "original_reason": "engine-corpus",
-          "original_provenance": "Corpus automatic unique match from poke-corpus GoldSilver gs.print_hours_mins.String_PM."
-        },
         "MODS": {
           "override": "MODS",
           "reason": "engine-fallback",
@@ -422,27 +259,6 @@
           "provenance": "Explicit English fallback: runtime identity no-op; original provenance: AI-generated German translation; a generic name-plus-fragment concatenation Battle.lua uses for mod-defined status text; the fragment itself is translated separately and Strings() cannot reorder the two arguments, so identity is the only correct value; requires in-game visual validation.",
           "original_reason": "engine-original",
           "original_provenance": "AI-generated German translation; a generic name-plus-fragment concatenation Battle.lua uses for mod-defined status text; the fragment itself is translated separately and Strings() cannot reorder the two arguments, so identity is the only correct value; requires in-game visual validation."
-        },
-        "???": {
-          "override": "???",
-          "reason": "engine-fallback",
-          "provenance": "Explicit English fallback: runtime identity no-op; original provenance: AI-generated German translation; punctuation-only placeholder, identical in every language; requires in-game visual validation.",
-          "original_reason": "engine-original",
-          "original_provenance": "AI-generated German translation; punctuation-only placeholder, identical in every language; requires in-game visual validation."
-        },
-        "A-Z": {
-          "override": "A-Z",
-          "reason": "engine-fallback",
-          "provenance": "Explicit English fallback: runtime identity no-op; original provenance: Corpus-derived from poke-corpus GoldSilver (gs.pokedex.Pokedex_DrawOptionScreenBG.Modes); the short Pokédex mode label; the cart's own long mode names (\"A bis Z\", \"Dalla A alla Z\") keep A and Z, so the short form is identical.",
-          "original_reason": "engine-contract-gap",
-          "original_provenance": "Corpus-derived from poke-corpus GoldSilver (gs.pokedex.Pokedex_DrawOptionScreenBG.Modes); the short Pokédex mode label; the cart's own long mode names (\"A bis Z\", \"Dalla A alla Z\") keep A and Z, so the short form is identical."
-        },
-        "NAME/": {
-          "override": "NAME/",
-          "reason": "engine-fallback",
-          "provenance": "Explicit English fallback: runtime identity no-op; original provenance: Corpus-derived from poke-corpus GoldSilver (gs.trainer_card.TrainerCard_PrintTopHalfOfCard.Name_Money); the German cart's trainer card prints no label here at all; an empty override is not expressible, so the English label stays.",
-          "original_reason": "engine-contract-gap",
-          "original_provenance": "Corpus-derived from poke-corpus GoldSilver (gs.trainer_card.TrainerCard_PrintTopHalfOfCard.Name_Money); the German cart's trainer card prints no label here at all; an empty override is not expressible, so the English label stays."
         },
         "m": {
           "override": "m",
@@ -473,22 +289,16 @@
           "original_provenance": "AI-generated German translation of gen1recomp's cross-game Union Room TRADING BOARD text (src/online/union/Board.lua, src/ui/union/gen1/Board.lua or src/ui/gen2/union/Board.lua), worded from the official FireRed/LeafGreen row frlg.common.strings.gText_Level; requires in-game visual validation."
         }
       },
-      "no_op_total": 28
+      "no_op_total": 18
     },
     "es": {
-      "total": 30,
+      "total": 17,
       "entries": {
         "%dX": {
           "override": "%dX",
           "reason": "engine-fallback",
           "status": "reviewed-identity",
           "provenance": "Explicit English fallback: a technical multiplier notation, kept identical in every language (matching 1X/2X/3X)."
-        },
-        "%s.": {
-          "override": "%s.",
-          "reason": "engine-fallback",
-          "status": "reviewed-identity",
-          "provenance": "Explicit English fallback: poke-corpus's own name-then-period convention keeps a bare ASCII period after a name token in every language (including ja-Hrkt/ko, which otherwise favour the full-width \"。\"); no divergence to translate."
         },
         "1X": {
           "override": "1X",
@@ -514,20 +324,6 @@
           "status": "reviewed-identity",
           "provenance": "Explicit English fallback: a technical multiplier notation, kept identical in every language (matching 1X/2X/3X)."
         },
-        "<PK><MN>": {
-          "override": "<PK><MN>",
-          "reason": "engine-fallback",
-          "status": "reviewed-identity",
-          "provenance": "Explicit English fallback: runtime identity no-op; original provenance: Corpus automatic unique match from poke-corpus GoldSilver; printf and multiline contract validated.",
-          "original_reason": "engine-corpus",
-          "original_provenance": "Corpus automatic unique match from poke-corpus GoldSilver; printf and multiline contract validated."
-        },
-        "ABRA": {
-          "override": "ABRA",
-          "reason": "engine-fallback",
-          "status": "reviewed-identity",
-          "provenance": "Explicit English fallback: poke-corpus GoldSilver gs.names.PokemonNames.63 spells this identically to the English source in this language; no divergence to translate."
-        },
         "AUTO": {
           "override": "AUTO",
           "reason": "engine-fallback",
@@ -540,24 +336,6 @@
           "status": "reviewed-identity",
           "provenance": "Explicit English fallback: the official Nintendo model name for the original Game Boy, a technical/brand term kept identical in every language."
         },
-        "DRATINI": {
-          "override": "DRATINI",
-          "reason": "engine-fallback",
-          "status": "reviewed-identity",
-          "provenance": "Explicit English fallback: poke-corpus GoldSilver gs.names.PokemonNames.147 spells this identically to the English source in this language."
-        },
-        "EEVEE": {
-          "override": "EEVEE",
-          "reason": "engine-fallback",
-          "status": "reviewed-identity",
-          "provenance": "Explicit English fallback: poke-corpus GoldSilver gs.names.PokemonNames.133 spells this identically to the English source in this language."
-        },
-        "EKANS": {
-          "override": "EKANS",
-          "reason": "engine-fallback",
-          "status": "reviewed-identity",
-          "provenance": "Explicit English fallback: poke-corpus GoldSilver gs.names.PokemonNames.23 spells this identically to the English source in this language."
-        },
         "GEN 2": {
           "override": "GEN 2",
           "reason": "engine-fallback",
@@ -569,18 +347,6 @@
           "reason": "engine-fallback",
           "status": "reviewed-identity",
           "provenance": "Explicit English fallback: this colour-palette theme name is already spelled identically to the English source in this language."
-        },
-        "MINERAL": {
-          "override": "MINERAL",
-          "reason": "engine-fallback",
-          "status": "reviewed-identity",
-          "provenance": "Explicit English fallback: this Johto badge name is already spelled identically to the English source in this language, confirmed from poke-corpus GoldSilver's badge-award dialogue (\"...recibió la MEDALLA MINERAL.\")."
-        },
-        "MR.MIME": {
-          "override": "MR.MIME",
-          "reason": "engine-fallback",
-          "status": "reviewed-identity",
-          "provenance": "Explicit English fallback: poke-corpus GoldSilver gs.names.PokemonNames.122 spells this identically to the English source in this language."
         },
         "NORMAL": {
           "override": "NORMAL",
@@ -616,37 +382,11 @@
           "status": "reviewed-identity",
           "provenance": "Explicit English fallback: this catalog's own established POKéMON spelling is kept identical to the English source in every existing translation for this language; no divergence to translate."
         },
-        "POKéRUS": {
-          "override": "POKéRUS",
-          "reason": "engine-fallback",
-          "status": "reviewed-identity",
-          "provenance": "Explicit English fallback: runtime identity no-op; original provenance: Corpus automatic unique match from poke-corpus GoldSilver; printf and multiline contract validated.",
-          "original_reason": "engine-corpus",
-          "original_provenance": "Corpus automatic unique match from poke-corpus GoldSilver; printf and multiline contract validated."
-        },
-        "PORYGON": {
-          "override": "PORYGON",
-          "reason": "engine-fallback",
-          "status": "reviewed-identity",
-          "provenance": "Explicit English fallback: poke-corpus GoldSilver gs.names.PokemonNames.137 spells this identically to the English source in this language; no divergence to translate."
-        },
         "PP": {
           "override": "PP",
           "reason": "engine-fallback",
           "status": "reviewed-identity",
           "provenance": "Explicit English fallback: \"PP\" (Power Points) is a universal Pokémon abbreviation kept identical in every language; no compatible standalone PokeCorpus row found."
-        },
-        "RADIO": {
-          "override": "RADIO",
-          "reason": "engine-fallback",
-          "status": "reviewed-identity",
-          "provenance": "Explicit English fallback: \"radio\" is a shared loanword spelled identically to the English source in this language; no divergence to translate."
-        },
-        "SANDSHREW": {
-          "override": "SANDSHREW",
-          "reason": "engine-fallback",
-          "status": "reviewed-identity",
-          "provenance": "Explicit English fallback: poke-corpus GoldSilver gs.names.PokemonNames.27 spells this identically to the English source in this language."
         },
         "SKIN": {
           "override": "SKIN",
@@ -659,22 +399,9 @@
           "reason": "engine-fallback",
           "status": "reviewed-identity",
           "provenance": "Explicit English fallback: \"zoom\" is already a common word identical to the English source in this language."
-        },
-        "……": {
-          "override": "……",
-          "reason": "engine-fallback",
-          "status": "reviewed-identity",
-          "provenance": "Explicit English fallback: poke-corpus GoldSilver gs.text.SixDotsCharText is the identical six-dot glyph string in all six languages."
         }
       },
       "no_op_entries": {
-        "%d min.": {
-          "override": "%d min.",
-          "reason": "engine-fallback",
-          "provenance": "Explicit English fallback: runtime identity no-op; original provenance: Corpus-confirmed from gs.timeset.String_min (identical to the English source, \"min.\"); no Spanish-specific text to adapt.",
-          "original_reason": "engine-contract-gap",
-          "original_provenance": "Corpus-confirmed from gs.timeset.String_min (identical to the English source, \"min.\"); no Spanish-specific text to adapt."
-        },
         "/": {
           "override": "/",
           "reason": "engine-fallback",
@@ -688,13 +415,6 @@
           "provenance": "Explicit English fallback: runtime identity no-op; original provenance: Invariant level token used by the engine renderer.",
           "original_reason": "engine-original",
           "original_provenance": "Invariant level token used by the engine renderer."
-        },
-        "{STRBUF}.": {
-          "override": "{STRBUF}.",
-          "reason": "engine-fallback",
-          "provenance": "Explicit English fallback: runtime identity no-op; original provenance: Runtime name fragment; punctuation is language-invariant.",
-          "original_reason": "engine-contract-gap",
-          "original_provenance": "Runtime name fragment; punctuation is language-invariant."
         },
         "⁂": {
           "override": "⁂",
@@ -745,20 +465,6 @@
           "original_reason": "engine-original",
           "original_provenance": "AI-generated Spanish translation of the port-added grouped Gen 2 Options label; requires in-game visual validation."
         },
-        "AM": {
-          "override": "AM",
-          "reason": "engine-fallback",
-          "provenance": "Explicit English fallback: runtime identity no-op; original provenance: Corpus automatic unique match from poke-corpus GoldSilver gs.print_hours_mins.String_AM.",
-          "original_reason": "engine-corpus",
-          "original_provenance": "Corpus automatic unique match from poke-corpus GoldSilver gs.print_hours_mins.String_AM."
-        },
-        "PM": {
-          "override": "PM",
-          "reason": "engine-fallback",
-          "provenance": "Explicit English fallback: runtime identity no-op; original provenance: Corpus automatic unique match from poke-corpus GoldSilver gs.print_hours_mins.String_PM.",
-          "original_reason": "engine-corpus",
-          "original_provenance": "Corpus automatic unique match from poke-corpus GoldSilver gs.print_hours_mins.String_PM."
-        },
         "MODS": {
           "override": "MODS",
           "reason": "engine-fallback",
@@ -772,13 +478,6 @@
           "provenance": "Explicit English fallback: runtime identity no-op; original provenance: AI-generated Spanish translation; a generic name-plus-fragment concatenation Battle.lua uses for mod-defined status text; the fragment itself is translated separately and Strings() cannot reorder the two arguments, so identity is the only correct value; requires in-game visual validation.",
           "original_reason": "engine-original",
           "original_provenance": "AI-generated Spanish translation; a generic name-plus-fragment concatenation Battle.lua uses for mod-defined status text; the fragment itself is translated separately and Strings() cannot reorder the two arguments, so identity is the only correct value; requires in-game visual validation."
-        },
-        "<PO><KE>GEAR": {
-          "override": "<PO><KE>GEAR",
-          "reason": "engine-fallback",
-          "provenance": "Explicit English fallback: runtime identity no-op; original provenance: Corpus-derived from poke-corpus GoldSilver (gs.start_menu.StartMenu.PokegearString); the cart's own start-menu label, keeping the engine's <PO><KE> glyph pair for the western spellings.",
-          "original_reason": "engine-contract-gap",
-          "original_provenance": "Corpus-derived from poke-corpus GoldSilver (gs.start_menu.StartMenu.PokegearString); the cart's own start-menu label, keeping the engine's <PO><KE> glyph pair for the western spellings."
         },
         "m": {
           "override": "m",
@@ -795,22 +494,16 @@
           "original_provenance": "Corpus-confirmed from gs.pokedex.Pokedex_DrawDexEntryScreenBG.Weight: the unit after a metric #DEX value (ui/gen2/PokedexMenu.lua) is the English \"kg\" in this language."
         }
       },
-      "no_op_total": 18
+      "no_op_total": 13
     },
     "fr": {
-      "total": 42,
+      "total": 25,
       "entries": {
         "%dX": {
           "override": "%dX",
           "reason": "engine-fallback",
           "status": "reviewed-identity",
           "provenance": "Explicit English fallback: a technical multiplier notation, kept identical in every language (matching 1X/2X/3X)."
-        },
-        "%s.": {
-          "override": "%s.",
-          "reason": "engine-fallback",
-          "status": "reviewed-identity",
-          "provenance": "Explicit English fallback: poke-corpus's own name-then-period convention keeps a bare ASCII period after a name token in every language (including ja-Hrkt/ko, which otherwise favour the full-width \"。\"); no divergence to translate."
         },
         "1X": {
           "override": "1X",
@@ -836,57 +529,17 @@
           "status": "reviewed-identity",
           "provenance": "Explicit English fallback: a technical multiplier notation, kept identical in every language (matching 1X/2X/3X)."
         },
-        "<PK><MN>": {
-          "override": "<PK><MN>",
-          "reason": "engine-fallback",
-          "status": "reviewed-identity",
-          "provenance": "Explicit English fallback: runtime identity no-op; original provenance: Corpus automatic unique match from poke-corpus GoldSilver; printf and multiline contract validated.",
-          "original_reason": "engine-corpus",
-          "original_provenance": "Corpus automatic unique match from poke-corpus GoldSilver; printf and multiline contract validated."
-        },
-        "ABRA": {
-          "override": "ABRA",
-          "reason": "engine-fallback",
-          "status": "reviewed-identity",
-          "provenance": "Explicit English fallback: poke-corpus GoldSilver gs.names.PokemonNames.63 spells this identically to the English source in this language; no divergence to translate."
-        },
         "AUTO": {
           "override": "AUTO",
           "reason": "engine-fallback",
           "status": "reviewed-identity",
           "provenance": "Explicit English fallback: \"AUTO\" is already a common abbreviation identical to the English source in this language."
         },
-        "CASCADE": {
-          "override": "CASCADE",
-          "reason": "engine-fallback",
-          "status": "reviewed-identity",
-          "provenance": "Explicit English fallback: this Kanto badge name is already spelled identically to the English source in this language, confirmed from poke-corpus GoldSilver's badge-award dialogue (\"...V'là le BADGECASCADE.\")."
-        },
         "CYAN": {
           "override": "CYAN",
           "reason": "engine-fallback",
           "status": "reviewed-identity",
           "provenance": "Explicit English fallback: this colour-palette theme name is already spelled identically to the English source in this language."
-        },
-        "Challenge": {
-          "override": "Challenge",
-          "reason": "engine-fallback",
-          "status": "reviewed-identity",
-          "provenance": "Explicit English fallback: poke-corpus Crystal c.mobile_5f.MenuData_ChallengeExplanationCancel spells this identically to the English source in French."
-        },
-        "DECORATION": {
-          "override": "DECORATION",
-          "reason": "engine-fallback",
-          "status": "reviewed-identity",
-          "provenance": "Explicit English fallback: runtime identity no-op; original provenance: Corpus automatic unique match from poke-corpus GoldSilver; printf and multiline contract validated.",
-          "original_reason": "engine-corpus",
-          "original_provenance": "Corpus automatic unique match from poke-corpus GoldSilver; printf and multiline contract validated."
-        },
-        "DEFENSE": {
-          "override": "DEFENSE",
-          "reason": "engine-fallback",
-          "status": "reviewed-identity",
-          "provenance": "Explicit English fallback: poke-corpus GoldSilver gs.item_effects.StatStrings spells this identically to the English source in French."
         },
         "DMG": {
           "override": "DMG",
@@ -900,12 +553,6 @@
           "status": "reviewed-identity",
           "provenance": "Explicit English fallback: a version/generation label for one of the built-in colour-palette themes, kept identical in every language (matching DMG)."
         },
-        "GLACIER": {
-          "override": "GLACIER",
-          "reason": "engine-fallback",
-          "status": "reviewed-identity",
-          "provenance": "Explicit English fallback: this Johto badge name is already spelled identically to the English source in this language, confirmed from poke-corpus GoldSilver's badge-award dialogue (\"...reçoit le BADGEGLACIER.\")."
-        },
         "INDIGO": {
           "override": "INDIGO",
           "reason": "engine-fallback",
@@ -917,12 +564,6 @@
           "reason": "engine-fallback",
           "status": "reviewed-identity",
           "provenance": "Explicit English fallback: this colour-palette theme name is already spelled identically to the English source in this language."
-        },
-        "MINERAL": {
-          "override": "MINERAL",
-          "reason": "engine-fallback",
-          "status": "reviewed-identity",
-          "provenance": "Explicit English fallback: this Johto badge name is already spelled identically to the English source in this language, confirmed from poke-corpus GoldSilver's badge-award dialogue (\"...reçoit le BADGEMINERAL.\")."
         },
         "NORMAL": {
           "override": "NORMAL",
@@ -976,20 +617,6 @@
           "status": "reviewed-identity",
           "provenance": "Explicit English fallback: this catalog's own established POKéMON spelling is kept identical to the English source in every existing translation for this language; no divergence to translate."
         },
-        "POKéRUS": {
-          "override": "POKéRUS",
-          "reason": "engine-fallback",
-          "status": "reviewed-identity",
-          "provenance": "Explicit English fallback: runtime identity no-op; original provenance: Corpus automatic unique match from poke-corpus GoldSilver; printf and multiline contract validated.",
-          "original_reason": "engine-corpus",
-          "original_provenance": "Corpus automatic unique match from poke-corpus GoldSilver; printf and multiline contract validated."
-        },
-        "PORYGON": {
-          "override": "PORYGON",
-          "reason": "engine-fallback",
-          "status": "reviewed-identity",
-          "provenance": "Explicit English fallback: poke-corpus GoldSilver gs.names.PokemonNames.137 spells this identically to the English source in this language; no divergence to translate."
-        },
         "PP": {
           "override": "PP",
           "reason": "engine-fallback",
@@ -1004,12 +631,6 @@
           "original_reason": "engine-corpus",
           "original_provenance": "Corpus automatic unique match from poke-corpus GoldSilver; printf and multiline contract validated."
         },
-        "RADIO": {
-          "override": "RADIO",
-          "reason": "engine-fallback",
-          "status": "reviewed-identity",
-          "provenance": "Explicit English fallback: \"radio\" is a shared loanword spelled identically to the English source in this language; no divergence to translate."
-        },
         "ROSE": {
           "override": "ROSE",
           "reason": "engine-fallback",
@@ -1022,57 +643,20 @@
           "status": "reviewed-identity",
           "provenance": "Explicit English fallback: \"skin\" is already a common gaming loanword identical to the English source in this language."
         },
-        "SPECIAL": {
-          "override": "SPECIAL",
-          "reason": "engine-fallback",
-          "status": "reviewed-identity",
-          "provenance": "Explicit English fallback: poke-corpus GoldSilver gs.item_effects.StatStrings spells this identically to the English source in French."
-        },
         "STATS": {
           "override": "STATS",
           "reason": "engine-fallback",
           "status": "reviewed-identity",
           "provenance": "Explicit English fallback: poke-corpus GoldSilver's French menu rows already render this word identically to the English source (no divergence to translate)."
         },
-        "TYPE/": {
-          "override": "TYPE/",
-          "reason": "engine-fallback",
-          "status": "reviewed-identity",
-          "provenance": "Explicit English fallback: poke-corpus GoldSilver gs.core.MoveInfoBox.Type spells this identically to the English source in French."
-        },
-        "Whoa!\n%d min.?": {
-          "override": "Whoa!\n%d min.?",
-          "reason": "engine-fallback",
-          "status": "reviewed-identity",
-          "provenance": "Explicit English fallback: poke-corpus GoldSilver gs.common_1.OakTimeWhoaMinutesText spells the \"Whoa!\" fragment identically to the English source in French."
-        },
-        "ZEPHYR": {
-          "override": "ZEPHYR",
-          "reason": "engine-fallback",
-          "status": "reviewed-identity",
-          "provenance": "Explicit English fallback: this Johto badge name is already spelled identically to the English source in this language, confirmed from poke-corpus GoldSilver's badge-award dialogue (\"C'est le BADGE ZEPHYR officiel de la LIGUE #MON.\")."
-        },
         "ZOOM": {
           "override": "ZOOM",
           "reason": "engine-fallback",
           "status": "reviewed-identity",
           "provenance": "Explicit English fallback: \"zoom\" is already a common word identical to the English source in this language."
-        },
-        "……": {
-          "override": "……",
-          "reason": "engine-fallback",
-          "status": "reviewed-identity",
-          "provenance": "Explicit English fallback: poke-corpus GoldSilver gs.text.SixDotsCharText is the identical six-dot glyph string in all six languages."
         }
       },
       "no_op_entries": {
-        "%d min.": {
-          "override": "%d min.",
-          "reason": "engine-fallback",
-          "provenance": "Explicit English fallback: runtime identity no-op; original provenance: Corpus-confirmed from gs.timeset.String_min (identical to the English source, \"min.\"); no French-specific text to adapt.",
-          "original_reason": "engine-contract-gap",
-          "original_provenance": "Corpus-confirmed from gs.timeset.String_min (identical to the English source, \"min.\"); no French-specific text to adapt."
-        },
         "/": {
           "override": "/",
           "reason": "engine-fallback",
@@ -1100,13 +684,6 @@
           "provenance": "Explicit English fallback: runtime identity no-op; original provenance: overrides/fr/rby/engine.json, user-validated manual translation (2026-08-05) of the same shared orientation value, identical to the English source.",
           "original_reason": "engine-original",
           "original_provenance": "overrides/fr/rby/engine.json: user-validated manual translation (2026-08-05); engine-only orientation value, which gen1recomp v0.3.51 also prints as the value of Gold and Silver's ORIENTATION option (src/ui/gen2/OptionsMenu.lua:242, Orientation.modeLabel; Android and iOS only)."
-        },
-        "{STRBUF}.": {
-          "override": "{STRBUF}.",
-          "reason": "engine-fallback",
-          "provenance": "Explicit English fallback: runtime identity no-op; original provenance: Runtime name fragment; punctuation is language-invariant.",
-          "original_reason": "engine-contract-gap",
-          "original_provenance": "Runtime name fragment; punctuation is language-invariant."
         },
         "⁂": {
           "override": "⁂",
@@ -1136,13 +713,6 @@
           "original_reason": "engine-original",
           "original_provenance": "AI-generated engine-original translation; shared OptionsMenu.lua/LauncherSettings.lua row also used by RBY; no compatible PokeCorpus qid; requires in-game visual validation."
         },
-        ":TYPE": {
-          "override": ":TYPE",
-          "reason": "engine-fallback",
-          "provenance": "Explicit English fallback: runtime identity no-op; original provenance: Corpus-confirmed from gs.options_menu.StringOptions (real Gold ROM OPTION-screen text), identical to the English source -- the real French cart keeps \":TYPE\" unchanged.",
-          "original_reason": "engine-original",
-          "original_provenance": "Corpus-confirmed from gs.options_menu.StringOptions (real Gold ROM OPTION-screen text), identical to the English source -- the real French cart keeps \":TYPE\" unchanged."
-        },
         "BADGES": {
           "override": "BADGES",
           "reason": "engine-fallback",
@@ -1171,47 +741,12 @@
           "original_reason": "engine-original",
           "original_provenance": "AI-generated French translation of the port-added grouped Gen 2 Options label; requires in-game visual validation."
         },
-        "MONO  ": {
-          "override": "MONO  ",
-          "reason": "engine-fallback",
-          "provenance": "Explicit English fallback: runtime identity no-op; original provenance: Corpus-confirmed from gs.options_menu.Options_Sound.Mono (identical to the English source, 'MONO'); no French-specific text to adapt.",
-          "original_reason": "engine-contract-gap",
-          "original_provenance": "Corpus-confirmed from gs.options_menu.Options_Sound.Mono (identical to the English source, 'MONO'); no French-specific text to adapt."
-        },
-        "STEREO": {
-          "override": "STEREO",
-          "reason": "engine-fallback",
-          "provenance": "Explicit English fallback: runtime identity no-op; original provenance: Corpus-confirmed from gs.options_menu.Options_Sound.Stereo (identical to the English source, 'STEREO'); no French-specific text to adapt.",
-          "original_reason": "engine-contract-gap",
-          "original_provenance": "Corpus-confirmed from gs.options_menu.Options_Sound.Stereo (identical to the English source, 'STEREO'); no French-specific text to adapt."
-        },
-        "AM": {
-          "override": "AM",
-          "reason": "engine-fallback",
-          "provenance": "Explicit English fallback: runtime identity no-op; original provenance: Corpus automatic unique match from poke-corpus GoldSilver gs.print_hours_mins.String_AM.",
-          "original_reason": "engine-corpus",
-          "original_provenance": "Corpus automatic unique match from poke-corpus GoldSilver gs.print_hours_mins.String_AM."
-        },
-        "PM": {
-          "override": "PM",
-          "reason": "engine-fallback",
-          "provenance": "Explicit English fallback: runtime identity no-op; original provenance: Corpus automatic unique match from poke-corpus GoldSilver gs.print_hours_mins.String_PM.",
-          "original_reason": "engine-corpus",
-          "original_provenance": "Corpus automatic unique match from poke-corpus GoldSilver gs.print_hours_mins.String_PM."
-        },
         "MODS": {
           "override": "MODS",
           "reason": "engine-fallback",
           "provenance": "Explicit English fallback: runtime identity no-op; original provenance: Kept as-is (proper noun, no translation), matching this catalog's own user-validated RBY MODS entry.",
           "original_reason": "engine-original",
           "original_provenance": "Kept as-is (proper noun, no translation), matching this catalog's own user-validated RBY MODS entry."
-        },
-        "Points": {
-          "override": "Points",
-          "reason": "engine-fallback",
-          "provenance": "Explicit English fallback: runtime identity no-op; original provenance: Corpus automatic unique match from poke-corpus Crystal; printf and multiline contract validated.",
-          "original_reason": "engine-corpus",
-          "original_provenance": "Corpus automatic unique match from poke-corpus Crystal; printf and multiline contract validated."
         },
         "STANDARD": {
           "override": "STANDARD",
@@ -1227,27 +762,6 @@
           "original_reason": "engine-original",
           "original_provenance": "AI-generated French translation; a generic name-plus-fragment concatenation Battle.lua uses for mod-defined status text; the fragment itself is translated separately and Strings() cannot reorder the two arguments, so identity is the only correct value; requires in-game visual validation."
         },
-        "???": {
-          "override": "???",
-          "reason": "engine-fallback",
-          "provenance": "Explicit English fallback: runtime identity no-op; original provenance: AI-generated French translation; punctuation-only placeholder, identical in every language; requires in-game visual validation.",
-          "original_reason": "engine-original",
-          "original_provenance": "AI-generated French translation; punctuation-only placeholder, identical in every language; requires in-game visual validation."
-        },
-        "TYPE1": {
-          "override": "TYPE1",
-          "reason": "engine-fallback",
-          "provenance": "Explicit English fallback: runtime identity no-op; original provenance: Corpus-derived from poke-corpus GoldSilver (gs.pokedex.Pokedex_DrawSearchScreenBG.Types); the French cart's own Pokédex search label is identical.",
-          "original_reason": "engine-contract-gap",
-          "original_provenance": "Corpus-derived from poke-corpus GoldSilver (gs.pokedex.Pokedex_DrawSearchScreenBG.Types); the French cart's own Pokédex search label is identical."
-        },
-        "TYPE2": {
-          "override": "TYPE2",
-          "reason": "engine-fallback",
-          "provenance": "Explicit English fallback: runtime identity no-op; original provenance: Corpus-derived from poke-corpus GoldSilver (gs.pokedex.Pokedex_DrawSearchScreenBG.Types); the French cart's own Pokédex search label is identical.",
-          "original_reason": "engine-contract-gap",
-          "original_provenance": "Corpus-derived from poke-corpus GoldSilver (gs.pokedex.Pokedex_DrawSearchScreenBG.Types); the French cart's own Pokédex search label is identical."
-        },
         "m": {
           "override": "m",
           "reason": "engine-fallback",
@@ -1261,37 +775,18 @@
           "provenance": "Explicit English fallback: runtime identity no-op; original provenance: Corpus-confirmed from gs.pokedex.Pokedex_DrawDexEntryScreenBG.Weight: the unit after a metric #DEX value (ui/gen2/PokedexMenu.lua) is the English \"kg\" in this language.",
           "original_reason": "engine-contract-gap",
           "original_provenance": "Corpus-confirmed from gs.pokedex.Pokedex_DrawDexEntryScreenBG.Weight: the unit after a metric #DEX value (ui/gen2/PokedexMenu.lua) is the English \"kg\" in this language."
-        },
-        "BALLS:": {
-          "override": "BALLS:",
-          "reason": "engine-fallback",
-          "provenance": "Explicit English fallback: runtime identity no-op; original provenance: Corpus gs.menu_2.StartMenu_PrintBugContestStatus.BallsString, which the French cart writes BALLS: too.",
-          "original_reason": "engine-corpus",
-          "original_provenance": "Corpus gs.menu_2.StartMenu_PrintBugContestStatus.BallsString (identical to the English source)."
         }
       },
-      "no_op_total": 29
+      "no_op_total": 17
     },
     "it": {
-      "total": 34,
+      "total": 18,
       "entries": {
-        " 50 :  ¥1000": {
-          "override": " 50 :  ¥1000",
-          "reason": "engine-fallback",
-          "status": "reviewed-identity",
-          "provenance": "Explicit English fallback: poke-corpus GoldSilver gs.std_scripts.CoinVendor_IntroScript.MenuData's first segment is spelled identically to the English source in this language (same ¥-before-amount order); no divergence to translate."
-        },
         "%dX": {
           "override": "%dX",
           "reason": "engine-fallback",
           "status": "reviewed-identity",
           "provenance": "Explicit English fallback: a technical multiplier notation, kept identical in every language (matching 1X/2X/3X)."
-        },
-        "%s.": {
-          "override": "%s.",
-          "reason": "engine-fallback",
-          "status": "reviewed-identity",
-          "provenance": "Explicit English fallback: poke-corpus's own name-then-period convention keeps a bare ASCII period after a name token in every language (including ja-Hrkt/ko, which otherwise favour the full-width \"。\"); no divergence to translate."
         },
         "1X": {
           "override": "1X",
@@ -1317,61 +812,17 @@
           "status": "reviewed-identity",
           "provenance": "Explicit English fallback: a technical multiplier notation, kept identical in every language (matching 1X/2X/3X)."
         },
-        "500 : ¥10000": {
-          "override": "500 : ¥10000",
-          "reason": "engine-fallback",
-          "status": "reviewed-identity",
-          "provenance": "Explicit English fallback: poke-corpus GoldSilver gs.std_scripts.CoinVendor_IntroScript.MenuData's second segment is spelled identically to the English source in this language; no divergence to translate."
-        },
-        "<PK><MN>": {
-          "override": "<PK><MN>",
-          "reason": "engine-fallback",
-          "status": "reviewed-identity",
-          "provenance": "Explicit English fallback: runtime identity no-op; original provenance: Corpus automatic unique match from poke-corpus GoldSilver; printf and multiline contract validated.",
-          "original_reason": "engine-corpus",
-          "original_provenance": "Corpus automatic unique match from poke-corpus GoldSilver; printf and multiline contract validated."
-        },
-        "ABRA": {
-          "override": "ABRA",
-          "reason": "engine-fallback",
-          "status": "reviewed-identity",
-          "provenance": "Explicit English fallback: poke-corpus GoldSilver gs.names.PokemonNames.63 spells this identically to the English source in this language; no divergence to translate."
-        },
         "AUTO": {
           "override": "AUTO",
           "reason": "engine-fallback",
           "status": "reviewed-identity",
           "provenance": "Explicit English fallback: \"AUTO\" is already a common abbreviation identical to the English source in this language."
         },
-        "BOX%d": {
-          "override": "BOX%d",
-          "reason": "engine-fallback",
-          "status": "reviewed-identity",
-          "provenance": "Explicit English fallback: poke-corpus GoldSilver's Italian BOX-number labels already render this word identically to the English source (no divergence to translate)."
-        },
         "DMG": {
           "override": "DMG",
           "reason": "engine-fallback",
           "status": "reviewed-identity",
           "provenance": "Explicit English fallback: the official Nintendo model name for the original Game Boy, a technical/brand term kept identical in every language."
-        },
-        "DRATINI": {
-          "override": "DRATINI",
-          "reason": "engine-fallback",
-          "status": "reviewed-identity",
-          "provenance": "Explicit English fallback: poke-corpus GoldSilver gs.names.PokemonNames.147 spells this identically to the English source in this language."
-        },
-        "EEVEE": {
-          "override": "EEVEE",
-          "reason": "engine-fallback",
-          "status": "reviewed-identity",
-          "provenance": "Explicit English fallback: poke-corpus GoldSilver gs.names.PokemonNames.133 spells this identically to the English source in this language."
-        },
-        "EKANS": {
-          "override": "EKANS",
-          "reason": "engine-fallback",
-          "status": "reviewed-identity",
-          "provenance": "Explicit English fallback: poke-corpus GoldSilver gs.names.PokemonNames.23 spells this identically to the English source in this language."
         },
         "GEN 2": {
           "override": "GEN 2",
@@ -1390,12 +841,6 @@
           "reason": "engine-fallback",
           "status": "reviewed-identity",
           "provenance": "Explicit English fallback: this colour-palette theme name is already spelled identically to the English source in this language."
-        },
-        "MR.MIME": {
-          "override": "MR.MIME",
-          "reason": "engine-fallback",
-          "status": "reviewed-identity",
-          "provenance": "Explicit English fallback: poke-corpus GoldSilver gs.names.PokemonNames.122 spells this identically to the English source in this language."
         },
         "OK": {
           "override": "OK",
@@ -1429,43 +874,11 @@
           "status": "reviewed-identity",
           "provenance": "Explicit English fallback: this catalog's own established POKéMON spelling is kept identical to the English source in every existing translation for this language; no divergence to translate."
         },
-        "POKéRUS": {
-          "override": "POKéRUS",
-          "reason": "engine-fallback",
-          "status": "reviewed-identity",
-          "provenance": "Explicit English fallback: runtime identity no-op; original provenance: Corpus automatic unique match from poke-corpus GoldSilver; printf and multiline contract validated.",
-          "original_reason": "engine-corpus",
-          "original_provenance": "Corpus automatic unique match from poke-corpus GoldSilver; printf and multiline contract validated."
-        },
-        "PORYGON": {
-          "override": "PORYGON",
-          "reason": "engine-fallback",
-          "status": "reviewed-identity",
-          "provenance": "Explicit English fallback: poke-corpus GoldSilver gs.names.PokemonNames.137 spells this identically to the English source in this language; no divergence to translate."
-        },
         "PP": {
           "override": "PP",
           "reason": "engine-fallback",
           "status": "reviewed-identity",
           "provenance": "Explicit English fallback: \"PP\" (Power Points) is a universal Pokémon abbreviation kept identical in every language; no compatible standalone PokeCorpus row found."
-        },
-        "RADIO": {
-          "override": "RADIO",
-          "reason": "engine-fallback",
-          "status": "reviewed-identity",
-          "provenance": "Explicit English fallback: \"radio\" is a shared loanword spelled identically to the English source in this language; no divergence to translate."
-        },
-        "SANDSHREW": {
-          "override": "SANDSHREW",
-          "reason": "engine-fallback",
-          "status": "reviewed-identity",
-          "provenance": "Explicit English fallback: poke-corpus GoldSilver gs.names.PokemonNames.27 spells this identically to the English source in this language."
-        },
-        "SEL": {
-          "override": "SEL",
-          "reason": "engine-fallback",
-          "status": "reviewed-identity",
-          "provenance": "Explicit English fallback: poke-corpus GoldSilver's Italian menu rows never diverge from \"SEL\" for this word (already identical to the English source), so no translation is invented."
         },
         "SKIN": {
           "override": "SKIN",
@@ -1478,22 +891,9 @@
           "reason": "engine-fallback",
           "status": "reviewed-identity",
           "provenance": "Explicit English fallback: \"zoom\" is already a common word identical to the English source in this language."
-        },
-        "……": {
-          "override": "……",
-          "reason": "engine-fallback",
-          "status": "reviewed-identity",
-          "provenance": "Explicit English fallback: poke-corpus GoldSilver gs.text.SixDotsCharText is the identical six-dot glyph string in all six languages."
         }
       },
       "no_op_entries": {
-        "%d min.": {
-          "override": "%d min.",
-          "reason": "engine-fallback",
-          "provenance": "Explicit English fallback: runtime identity no-op; original provenance: Corpus-confirmed from gs.timeset.String_min (identical to the English source, \"min.\"); no Italian-specific text to adapt.",
-          "original_reason": "engine-contract-gap",
-          "original_provenance": "Corpus-confirmed from gs.timeset.String_min (identical to the English source, \"min.\"); no Italian-specific text to adapt."
-        },
         "/": {
           "override": "/",
           "reason": "engine-fallback",
@@ -1507,13 +907,6 @@
           "provenance": "Explicit English fallback: runtime identity no-op; original provenance: Invariant level token used by the engine renderer.",
           "original_reason": "engine-original",
           "original_provenance": "Invariant level token used by the engine renderer."
-        },
-        "{STRBUF}.": {
-          "override": "{STRBUF}.",
-          "reason": "engine-fallback",
-          "provenance": "Explicit English fallback: runtime identity no-op; original provenance: Runtime name fragment; punctuation is language-invariant.",
-          "original_reason": "engine-contract-gap",
-          "original_provenance": "Runtime name fragment; punctuation is language-invariant."
         },
         "⁂": {
           "override": "⁂",
@@ -1557,34 +950,6 @@
           "original_reason": "engine-original",
           "original_provenance": "AI-generated Italian translation of the port-added grouped Gen 2 Options label; requires in-game visual validation."
         },
-        "MONO  ": {
-          "override": "MONO  ",
-          "reason": "engine-fallback",
-          "provenance": "Explicit English fallback: runtime identity no-op; original provenance: Corpus-confirmed from gs.options_menu.Options_Sound.Mono (identical to the English source, 'MONO'); no Italian-specific text to adapt.",
-          "original_reason": "engine-contract-gap",
-          "original_provenance": "Corpus-confirmed from gs.options_menu.Options_Sound.Mono (identical to the English source, 'MONO'); no Italian-specific text to adapt."
-        },
-        "STEREO": {
-          "override": "STEREO",
-          "reason": "engine-fallback",
-          "provenance": "Explicit English fallback: runtime identity no-op; original provenance: Corpus-confirmed from gs.options_menu.Options_Sound.Stereo (identical to the English source, 'STEREO'); no Italian-specific text to adapt.",
-          "original_reason": "engine-contract-gap",
-          "original_provenance": "Corpus-confirmed from gs.options_menu.Options_Sound.Stereo (identical to the English source, 'STEREO'); no Italian-specific text to adapt."
-        },
-        "AM": {
-          "override": "AM",
-          "reason": "engine-fallback",
-          "provenance": "Explicit English fallback: runtime identity no-op; original provenance: Corpus automatic unique match from poke-corpus GoldSilver gs.print_hours_mins.String_AM.",
-          "original_reason": "engine-corpus",
-          "original_provenance": "Corpus automatic unique match from poke-corpus GoldSilver gs.print_hours_mins.String_AM."
-        },
-        "PM": {
-          "override": "PM",
-          "reason": "engine-fallback",
-          "provenance": "Explicit English fallback: runtime identity no-op; original provenance: Corpus automatic unique match from poke-corpus GoldSilver gs.print_hours_mins.String_PM.",
-          "original_reason": "engine-corpus",
-          "original_provenance": "Corpus automatic unique match from poke-corpus GoldSilver gs.print_hours_mins.String_PM."
-        },
         "MODS": {
           "override": "MODS",
           "reason": "engine-fallback",
@@ -1605,27 +970,6 @@
           "provenance": "Explicit English fallback: runtime identity no-op; original provenance: AI-generated Italian translation; a generic name-plus-fragment concatenation Battle.lua uses for mod-defined status text; the fragment itself is translated separately and Strings() cannot reorder the two arguments, so identity is the only correct value; requires in-game visual validation.",
           "original_reason": "engine-original",
           "original_provenance": "AI-generated Italian translation; a generic name-plus-fragment concatenation Battle.lua uses for mod-defined status text; the fragment itself is translated separately and Strings() cannot reorder the two arguments, so identity is the only correct value; requires in-game visual validation."
-        },
-        "<PO><KE>GEAR": {
-          "override": "<PO><KE>GEAR",
-          "reason": "engine-fallback",
-          "provenance": "Explicit English fallback: runtime identity no-op; original provenance: Corpus-derived from poke-corpus GoldSilver (gs.start_menu.StartMenu.PokegearString); the cart's own start-menu label, keeping the engine's <PO><KE> glyph pair for the western spellings.",
-          "original_reason": "engine-contract-gap",
-          "original_provenance": "Corpus-derived from poke-corpus GoldSilver (gs.start_menu.StartMenu.PokegearString); the cart's own start-menu label, keeping the engine's <PO><KE> glyph pair for the western spellings."
-        },
-        "???": {
-          "override": "???",
-          "reason": "engine-fallback",
-          "provenance": "Explicit English fallback: runtime identity no-op; original provenance: AI-generated Italian translation; punctuation-only placeholder, identical in every language; requires in-game visual validation.",
-          "original_reason": "engine-original",
-          "original_provenance": "AI-generated Italian translation; punctuation-only placeholder, identical in every language; requires in-game visual validation."
-        },
-        "A-Z": {
-          "override": "A-Z",
-          "reason": "engine-fallback",
-          "provenance": "Explicit English fallback: runtime identity no-op; original provenance: Corpus-derived from poke-corpus GoldSilver (gs.pokedex.Pokedex_DrawOptionScreenBG.Modes); the short Pokédex mode label; the cart's own long mode names (\"A bis Z\", \"Dalla A alla Z\") keep A and Z, so the short form is identical.",
-          "original_reason": "engine-contract-gap",
-          "original_provenance": "Corpus-derived from poke-corpus GoldSilver (gs.pokedex.Pokedex_DrawOptionScreenBG.Modes); the short Pokédex mode label; the cart's own long mode names (\"A bis Z\", \"Dalla A alla Z\") keep A and Z, so the short form is identical."
         },
         "m": {
           "override": "m",
@@ -1649,22 +993,16 @@
           "original_provenance": "AI-generated Italian translation of gen1recomp's cross-game Union Room TRADING BOARD text (src/online/union/Board.lua, src/ui/union/gen1/Board.lua or src/ui/gen2/union/Board.lua), worded from the official FireRed/LeafGreen row frlg.common.union_room_message.gText_UR_Info; requires in-game visual validation."
         }
       },
-      "no_op_total": 23
+      "no_op_total": 14
     },
     "ja-Hrkt": {
-      "total": 10,
+      "total": 8,
       "entries": {
         "%dX": {
           "override": "%dX",
           "reason": "engine-fallback",
           "status": "reviewed-identity",
           "provenance": "Explicit English fallback: a technical multiplier notation, kept identical in every language (matching 1X/2X/3X)."
-        },
-        "%s.": {
-          "override": "%s.",
-          "reason": "engine-fallback",
-          "status": "reviewed-identity",
-          "provenance": "Explicit English fallback: poke-corpus's own name-then-period convention keeps a bare ASCII period after a name token in every language (including ja-Hrkt/ko, which otherwise favour the full-width \"。\"); no divergence to translate."
         },
         "1X": {
           "override": "1X",
@@ -1707,12 +1045,6 @@
           "reason": "engine-fallback",
           "status": "reviewed-identity",
           "provenance": "Explicit English fallback: \"PP\" (Power Points) is a universal Pokémon abbreviation kept identical in every language; no compatible standalone PokeCorpus row found."
-        },
-        "……": {
-          "override": "……",
-          "reason": "engine-fallback",
-          "status": "reviewed-identity",
-          "provenance": "Explicit English fallback: poke-corpus GoldSilver gs.text.SixDotsCharText is the identical six-dot glyph string in all six languages."
         }
       },
       "no_op_entries": {
@@ -1765,13 +1097,6 @@
           "original_reason": "engine-original",
           "original_provenance": "Invariant gender symbol."
         },
-        "???": {
-          "override": "???",
-          "reason": "engine-fallback",
-          "provenance": "Explicit English fallback: runtime identity no-op; original provenance: Invariant unknown-value fallback; Crystal c.poke_seer.GetCaughtLevel.unknown_level has a NULL Japanese corpus target.",
-          "original_reason": "engine-contract-gap",
-          "original_provenance": "Invariant unknown-value fallback; Crystal c.poke_seer.GetCaughtLevel.unknown_level has a NULL Japanese corpus target."
-        },
         "MODS": {
           "override": "MODS",
           "reason": "engine-fallback",
@@ -1787,22 +1112,16 @@
           "original_provenance": "AI-generated Japanese translation; a generic name-plus-fragment concatenation Battle.lua uses for mod-defined status text; the fragment itself is translated separately and Strings() cannot reorder the two arguments, so identity is the only correct value; requires in-game visual validation."
         }
       },
-      "no_op_total": 10
+      "no_op_total": 9
     },
     "ko": {
-      "total": 10,
+      "total": 8,
       "entries": {
         "%dX": {
           "override": "%dX",
           "reason": "engine-fallback",
           "status": "reviewed-identity",
           "provenance": "Explicit English fallback: a technical multiplier notation, kept identical in every language (matching 1X/2X/3X)."
-        },
-        "%s.": {
-          "override": "%s.",
-          "reason": "engine-fallback",
-          "status": "reviewed-identity",
-          "provenance": "Explicit English fallback: poke-corpus's own name-then-period convention keeps a bare ASCII period after a name token in every language (including ja-Hrkt/ko, which otherwise favour the full-width \"。\"); no divergence to translate."
         },
         "1X": {
           "override": "1X",
@@ -1845,12 +1164,6 @@
           "reason": "engine-fallback",
           "status": "reviewed-identity",
           "provenance": "Explicit English fallback: \"PP\" (Power Points) is a universal Pokémon abbreviation kept identical in every language; no compatible standalone PokeCorpus row found."
-        },
-        "……": {
-          "override": "……",
-          "reason": "engine-fallback",
-          "status": "reviewed-identity",
-          "provenance": "Explicit English fallback: poke-corpus GoldSilver gs.text.SixDotsCharText is the identical six-dot glyph string in all six languages."
         }
       },
       "no_op_entries": {
@@ -1874,13 +1187,6 @@
           "provenance": "Explicit English fallback: runtime identity no-op; original provenance: Canonical Korean Pokémon abbreviation.",
           "original_reason": "engine-contract-gap",
           "original_provenance": "Canonical Korean Pokémon abbreviation."
-        },
-        "{STRBUF}.": {
-          "override": "{STRBUF}.",
-          "reason": "engine-fallback",
-          "provenance": "Explicit English fallback: runtime identity no-op; original provenance: Runtime name fragment; punctuation retained from the Korean corpus convention.",
-          "original_reason": "engine-contract-gap",
-          "original_provenance": "Runtime name fragment; punctuation retained from the Korean corpus convention."
         },
         "⁂": {
           "override": "⁂",
@@ -1923,23 +1229,9 @@
           "provenance": "Explicit English fallback: runtime identity no-op; original provenance: AI-generated Korean translation; a generic name-plus-fragment concatenation Battle.lua uses for mod-defined status text; the fragment itself is translated separately and Strings() cannot reorder the two arguments, so identity is the only correct value; requires in-game visual validation.",
           "original_reason": "engine-original",
           "original_provenance": "AI-generated Korean translation; a generic name-plus-fragment concatenation Battle.lua uses for mod-defined status text; the fragment itself is translated separately and Strings() cannot reorder the two arguments, so identity is the only correct value; requires in-game visual validation."
-        },
-        "???": {
-          "override": "???",
-          "reason": "engine-fallback",
-          "provenance": "Explicit English fallback: runtime identity no-op; original provenance: AI-generated Korean translation; punctuation-only placeholder, identical in every language; requires in-game visual validation.",
-          "original_reason": "engine-original",
-          "original_provenance": "AI-generated Korean translation; punctuation-only placeholder, identical in every language; requires in-game visual validation."
-        },
-        "ID No": {
-          "override": "ID No",
-          "reason": "engine-fallback",
-          "provenance": "Explicit English fallback: runtime identity no-op; original provenance: AI-generated Korean translation; the Korean trainer card keeps the Latin ID No label; requires in-game visual validation.",
-          "original_reason": "engine-original",
-          "original_provenance": "AI-generated Korean translation; the Korean trainer card keeps the Latin ID No label; requires in-game visual validation."
         }
       },
-      "no_op_total": 12
+      "no_op_total": 9
     }
   }
 }

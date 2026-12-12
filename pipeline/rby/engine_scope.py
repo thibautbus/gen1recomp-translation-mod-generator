@@ -275,7 +275,7 @@ def validate_catalog_universe(catalog_keys: Iterable[str], checkout: str | Path,
     source_with_dynamic = complete_engine_keys(calls, scope)
     missing = sorted(catalog - source_with_dynamic)
     if missing:
-        raise ValueError(f"engine catalog/source key universe mismatch (missing={len(missing)})")
+        raise ValueError(f"engine catalog/source key universe mismatch (missing={len(missing)}): {missing!r}")
     return {"catalog_total": len(catalog), "source_keys": len(source_with_dynamic), "callsites": len(calls), "forced_dynamic": len(forced_dynamic_keys(scope)), "engine_dynamic": len(engine_dynamic_values(scope))}
 
 

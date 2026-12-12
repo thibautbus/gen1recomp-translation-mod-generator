@@ -9,7 +9,7 @@ from pipeline.gsc.index_join import (
     join_landmarks, parse_indexed_catalog,
 )
 from pipeline.gsc.localized_registries import (
-    DECORATION_ATTR_NAMES, decoration_catalog, phone_contact_catalog,
+    DECORATION_ATTR_NAMES, DECORATION_NAME_ENGLISH, decoration_catalog, phone_contact_catalog,
     radio_channel_catalog, status_label_catalog, type_name_catalog,
 )
 
@@ -420,7 +420,18 @@ class DecorationAttrNamesMatchTheLiveEngineTests(unittest.TestCase):
         text = source.read_text(encoding="utf-8")
         match = re.search(r"local ATTRIBUTES = \{(.*?)\n\}", text, re.DOTALL)
         self.assertIsNotNone(match, "Decorations.lua's ATTRIBUTES table shape has changed")
-        names = re.findall(r'deco\([A-Z]+,\s*"([^"]*)"', match.group(1))
+        # Since v0.4.6 a row names its DecorationNames entry by a 0-based
+        # constant (FEATHERY_BED = 18 is DecorationNames#19) and a
+        # species-backed row names the species.
+        constants = {}
+        for names_part, values_part in re.findall(r"^local ([A-Z0-9_, ]+) = ([0-9, ]+)$", text, re.M):
+            for name, value in zip(names_part.split(","), values_part.split(",")):
+                constants[name.strip()] = int(value)
+        names = [
+            species or DECORATION_NAME_ENGLISH[constants[constant] + 1]
+            for constant, species in re.findall(
+                r'deco\([A-Z]+,\s*(?:([A-Z0-9_]+)|"([^"]*)")', match.group(1))
+        ]
         self.assertEqual(
             names, list(DECORATION_ATTR_NAMES),
             "gs_localized_registries.DECORATION_ATTR_NAMES is out of sync with the "
