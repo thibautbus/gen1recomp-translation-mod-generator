@@ -1,0 +1,12 @@
+{
+  "schema": "gen1recomp-translation-mods/rby-rom-strings",
+  "version": 1,
+  "description": "Gen 1 cart strings the engine prints joined to another one (pipeline/rby/rom_strings.py). Each composition names a `suffix` string the engine always appends to one of the `prefixes` (src/ui/NamingScreen.lua and src/ui/OakSpeech.lua print YourTextString or RivalsTextString, then NameTextString). The English cart composes the title the same way (\"YOUR \" + \"NAME?\"); a cart whose prefixes are whole titles (\"VOTRE NOM?\", \"NOM DU RIVAL?\") prints them alone, so the translation splits every title before its closing mark and the suffix becomes that mark. This file contains selectors only, never translated prose.",
+  "compositions": [
+    {
+      "suffix": "NameTextString",
+      "prefixes": ["YourTextString", "RivalsTextString"],
+      "why": "The naming screen's title: engine/menus/naming_screen.asm prints YourTextString or RivalsTextString, then NameTextString, on the English cart only."
+    }
+  ]
+}

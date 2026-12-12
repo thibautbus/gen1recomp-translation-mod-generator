@@ -7,7 +7,7 @@ displays: text gen1recomp keeps out of a mod's reach is tracked in
 [docs/upstream-fixes.md](upstream-fixes.md). Every build writes a coverage
 report with the full per-key scope, matching strategy and fallback
 provenance; it stays under the ignored `.cache/` tree. All figures use
-Gen1Recomp revision `5bf900e3` (v0.4.0) and the pinned ROMs and corpus
+Gen1Recomp revision `f857204b` (v0.4.10) and the pinned ROMs and corpus
 snapshots; regenerate them whenever one of those inputs changes. Engine
 metrics are informational: unmatched or ambiguous entries keep the
 engine's English fallback.
@@ -31,6 +31,16 @@ live in `overrides/<language>/rby/yellow_engine.json`.
   for Red/Blue and `3400` for Yellow.
 - `RBY-related engine strings` covers engine keys used by original RBY
   gameplay and interfaces.
+- `Cart strings read by label` covers the strings the engine reads from the
+  cart beside the dialogue since gen1recomp v0.4.6 (the battle and Safari
+  menus, the stat box, the PC names, the naming-screen titles, the link
+  results; Yellow adds its diploma and printer labels): 42 on Red and Blue,
+  52 on Yellow. They ship in the dialogue catalogs. An affix the engine
+  joins to a name keeps the English where the target cart puts it on the
+  other side (`Enemy `, `'s PC`, see the RBY section of
+  [docs/upstream-fixes.md](upstream-fixes.md)), and a few rows have no
+  corpus match (the Pokémon League PC's name, the move-relearn prompt,
+  Yellow's diploma title).
 
 The ROM aggregates exclude extracted labels that do not render visible
 text. Reviewed exceptions are recorded in
@@ -67,14 +77,15 @@ leak onto a Gold or Silver one.
   than left to the English ROM's own. `ko` falls short of 100% because
   PokeCorpus has no Korean Crystal collection (Crystal's own #DEX text and
   trainer names).
-- `Gold and Silver-related engine strings` covers the 983 engine keys used
-  by at least one production Gen 2 callsite. 39 keys reachable only from a
-  Crystal-exclusive feature (Move Tutor, gender selection, the PokeSeer,
-  Buena's prize exchange, Battle Tower) are excluded from this scope, since
-  none of it exists on a real Gold or Silver cart; they are translated and
-  shipped all the same, and reported as `engine_crystal` in the Crystal
-  section of the generated coverage report; see
-  [`config/gsc/engine_scope_exclusions.json`](../config/gsc/engine_scope_exclusions.json).
+- `Gold and Silver-related engine strings` covers the 179 engine keys used
+  by at least one production Gen 2 callsite: since gen1recomp v0.4.6 the
+  Gen 2 screens print most of their text from the cart by label (see
+  `Engine text read by cart label` below), and the keys left are the port's
+  own menus and options. The Crystal-exclusive features (Move Tutor, gender
+  selection, the PokeSeer, Buena's prize exchange, Battle Tower) read the
+  cart too, so
+  [`config/gsc/engine_scope_exclusions.json`](../config/gsc/engine_scope_exclusions.json)
+  excludes no key any more.
   A key whose English spelling was reviewed as this language's own (`PP`,
   `♂`, a badge or palette name the cart spells identically) counts as
   translated, like an identical corpus match does; only
@@ -86,23 +97,25 @@ leak onto a Gold or Silver one.
 - `Crystal dialogue coverage` is Crystal's own dialogue pointers, joined
   against the `Crystal/` collection, so this is not the same catalog as the
   aggregate above. Its denominator excludes 16 markup-only records, same
-  convention as the ROM aggregate. Crystal's own named catalogs and its 39
-  Crystal-exclusive engine strings are also translated (fr/de/es/it/ja-Hrkt:
-  39/39 engine strings and 6/6 named registries). Korean has no Crystal
-  corpus, so its Crystal dialogue stays in English, but its 6/6 named
-  registries and 38/39 engine strings are hand-composed; the 39th, "???",
-  is an English-identical no-op.
+  convention as the ROM aggregate. Crystal's own named catalogs are also
+  translated (6/6 named registries in every language). Korean has no
+  Crystal corpus, so its Crystal dialogue stays in English, but its 6/6
+  named registries are hand-composed.
 - `Engine text read by cart label` covers the cart lines the engine prints
   by label from `data.text` rather than through `Strings()`: the battle
-  messages since gen1recomp v0.4.0, plus the Union Room's cancelled link
-  (48 labels on Gold and Silver). The scope is every label of the extracted
-  catalog named in an engine file
-  [`config/gsc/rom_text_scope.json`](../config/gsc/rom_text_scope.json)
-  lists as a reader, and each label takes the corpus row of the same name.
-  Every language reaches 48/48. Crystal's own wording of those lines, its
-  gender question and Battle Tower rules (55 labels) is reported as the
-  Crystal `rom_text` section, 55/55 except in Korean, whose Crystal battles
-  show the Gold/Silver lines.
+  messages since gen1recomp v0.4.0 and, since v0.4.6, nearly every menu,
+  prompt and screen (843 Gen 2 `Strings()` keys moved there). The scope is
+  every label the Gold importer extracts (2830 lines and table entries,
+  character grids excepted, see
+  [`config/gsc/rom_text_scope.json`](../config/gsc/rom_text_scope.json));
+  each takes the corpus row of the same name, and only when that row's
+  English is the cart's. A line keeps the English when its translation
+  names the values in another order, changes the line count, or puts an
+  affix on the other side of a name (Gold and Silver section of
+  [docs/upstream-fixes.md](upstream-fixes.md)); the rest of the gap is
+  labels with no corpus row (debug and mobile strings, the Japanese-only
+  layouts). Crystal's own wording is reported as the Crystal `rom_text`
+  section; its catalog ships only the lines that differ from Gold's.
 
 ## FireRed and LeafGreen
 
@@ -212,10 +225,10 @@ leak onto a Gold or Silver one.
 ## Other engine strings
 
 The remaining engine keys are keys used by neither RBY nor Gold and Silver,
-so their denominator is the residual scope: `2638` total engine keys, minus
-the `417` RBY-related keys and the `983` Gold and Silver-related keys, plus
-back the `91` keys shared by both scopes so they are subtracted only once:
-`2638 - (417 + 983 - 91) = 1329`. The numerator counts keys translated in
+so their denominator is the residual scope: `1570` total engine keys, minus
+the `111` RBY-related keys and the `179` Gold and Silver-related keys, plus
+back the `6` keys shared by both scopes so they are subtracted only once:
+`1570 - (111 + 179 - 6) = 1286`. The numerator counts keys translated in
 at least one of the RBY and Gold/Silver/Crystal artifacts, the RBY
 release's Yellow layer included; this is a project-level metric, not a
 claim that every key is present in both games. The FireRed-, Ruby/Sapphire-

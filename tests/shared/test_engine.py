@@ -73,69 +73,6 @@ class EngineTests(unittest.TestCase):
         self.assertEqual(output[source], "{PLAYER} trouve\n{STRBUF}!")
         self.assertEqual(report["details"][source], "semantic")
 
-    def test_real_gold_semantic_anchor_config_matches_the_bare_form(self):
-        # Real regression caught by an independent review of the fix above:
-        # config/gsc/semantic_anchors.json's ONE composite (multi-placeholder)
-        # Gold anchor, gs.battle.BattleText_EnemyIsAboutToUseWillPlayerChangeMon,
-        # declared its RAM placeholder as the OLD named engine form
-        # ("{RAM:wEnemyMonNickname}") -- what corpus_to_engine used to produce
-        # from the corpus's "{text_ram wEnemyMonNickname}" before this fix.
-        # With bare_dynamic_tokens now baring the corpus side to "{STRBUF}",
-        # the declared placeholder no longer matched what the source actually
-        # produced, and resolve_parts failed the whole anchor closed
-        # (declared_dynamic != source_dynamic) -- reproduced directly against
-        # the checked-in config before it was corrected alongside this test.
-        # Loads the REAL file, not a hand-built fixture, so a future edit that
-        # reintroduces a named placeholder for Gold fails this test too.
-        source = "%s\nis about to use\x0b%s.\x0cWill %s\nchange POKéMON?"
-        qid = "gs.battle.BattleText_EnemyIsAboutToUseWillPlayerChangeMon"
-        rows = [
-            CorpusRecord(qid, "en",
-                "{text_start}<ENEMY><LINE>is about to use<CONT>@{text_ram wEnemyMonNickname}"
-                "{text_start}.<PARA>Will <PLAYER><LINE>change #MON?<DONE>", "gold"),
-            CorpusRecord(qid, "fr",
-                "{text_start}<ENEMY><LINE>va utiliser<CONT>@{text_ram wEnemyMonNickname}"
-                "{text_start}.<PARA><PLAYER> va-t-il<LINE>changer de PKMN?<DONE>", "gold"),
-        ]
-        anchors_path = Path(__file__).resolve().parents[2] / "config" / "gsc" / "semantic_anchors.json"
-        output, report = match_engine_catalog(
-            {source: ""}, rows, semantic_anchors=anchors_path, target_lang="fr",
-        )
-        self.assertEqual(output[source], "%s\nva utiliser\x0b%s.\x0c%s va-t-il\nchanger de PKMN?")
-        self.assertEqual(report["details"][source], "semantic")
-
-    def test_real_gold_source_alias_matches_the_bare_form(self):
-        # Real regression caught by a THIRD independent review: this repo's
-        # only other Gold semantic-anchor entry naming a RAM buffer,
-        # gs.common_2.ContestJudging_FirstPlaceText's source_aliases, had the
-        # exact same stale-named-token bug as the anchor above, just missed
-        # in the first pass because it lives in a "source_aliases" list
-        # rather than a "placeholders" dict. Reproduced directly: with the
-        # alias still reading "{RAM:wBugContestWinnerName}"/"{RAM:wStringBuffer1}",
-        # this exact setup returned "" (method "semantic_unresolved");
-        # corrected to the bare "{STRBUF}" form.
-        qid = "gs.common_2.ContestJudging_FirstPlaceText"
-        rows = [
-            CorpusRecord(qid, "en",
-                "{text_start}This Bug-Catching<LINE>Contest winner is@{text_pause}{text_start}"
-                "…<PARA>@{text_ram wBugContestWinnerName}{text_start},<LINE>who caught a<CONT>"
-                "@{text_ram wStringBuffer1}{text_start}!@@", "gold"),
-            CorpusRecord(qid, "fr",
-                "{text_start}Le gagnant du<LINE>concours des<CONT>insectes est@{text_pause}"
-                "{text_start}...<PARA>@{text_ram wBugContestWinnerName}{text_start},<LINE>"
-                "qui a capturé un<CONT>@{text_ram wStringBuffer1}{text_start}!@@", "gold"),
-        ]
-        source = "This Bug-Catching\nContest winner is\x0c%s,\nwho caught a\n%s!"
-        anchors_path = Path(__file__).resolve().parents[2] / "config" / "gsc" / "semantic_anchors.json"
-        output, report = match_engine_catalog(
-            {source: ""}, rows, semantic_anchors=anchors_path, target_lang="fr",
-        )
-        self.assertEqual(
-            output[source],
-            "Le gagnant du\nconcours des\x0binsectes est...\x0c%s,\nqui a capturé un\x0b%s!",
-        )
-        self.assertEqual(report["details"][source], "semantic")
-
     def test_gold_config_never_names_a_ram_or_num_buffer(self):
         # General guard, added after TWO separate stale-named-token
         # regressions in this same config file were each only caught by a

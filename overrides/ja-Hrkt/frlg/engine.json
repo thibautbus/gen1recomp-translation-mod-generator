@@ -32,26 +32,6 @@
       "reason": "engine-original",
       "provenance": "AI-generated Japanese translation of a string gen1recomp writes itself; worded in the cart's kana style; requires in-game visual validation."
     },
-    "%s wants to battle!\nWill you accept?": {
-      "override": "%sが しょうぶを\nもうしこんできた！ うける？",
-      "reason": "engine-original",
-      "provenance": "AI-generated Japanese translation of a string gen1recomp writes itself; worded in the cart's kana style; requires in-game visual validation."
-    },
-    "%s wants to chat!\nWill you join?": {
-      "override": "%sが チャットに\nさそっている！ さんかする？",
-      "reason": "engine-original",
-      "provenance": "AI-generated Japanese translation of a string gen1recomp writes itself; worded in the cart's kana style; requires in-game visual validation."
-    },
-    "%s wants to show\nyou a TRAINER CARD. OK?": {
-      "override": "%sが トレーナーカードを\nみせたがっている！ いい？",
-      "reason": "engine-original",
-      "provenance": "AI-generated Japanese translation of a string gen1recomp writes itself; worded in the cart's kana style; requires in-game visual validation."
-    },
-    "%s wants to trade!": {
-      "override": "%sが こうかんを\nもうしこんできた！",
-      "reason": "engine-original",
-      "provenance": "AI-generated Japanese translation of a string gen1recomp writes itself; worded in the cart's kana style; requires in-game visual validation."
-    },
     "A:OK  B:BACK": {
       "override": "A：けってい　B：もどる",
       "reason": "engine-original",
@@ -67,18 +47,8 @@
       "reason": "engine-corpus",
       "provenance": "Title of the Ruby/Sapphire link lobby when a player asks to join the leader's group (src/core/game3/rs/link_entry.lua:154); shortened from the cart's own question (e.common.union_room.sText_PlayerContactedYouAddToMembers, \"Add to the members?\")."
     },
-    "AURORA TICKET": {
-      "override": "オーロラチケット",
-      "reason": "engine-original",
-      "provenance": "AI-generated Japanese translation of a string gen1recomp writes itself; worded in the cart's kana style; requires in-game visual validation."
-    },
     "AUTO or CHOOSE finds a partner.\nSET PIN hosts a private room.": {
       "override": "オートか えらぶで あいてを さがす。\nあんしょうばんごうで へやを つくる。",
-      "reason": "engine-original",
-      "provenance": "AI-generated Japanese translation of a string gen1recomp writes itself; worded in the cart's kana style; requires in-game visual validation."
-    },
-    "An EGG can't be used on.": {
-      "override": "タマゴには　つかえない。",
       "reason": "engine-original",
       "provenance": "AI-generated Japanese translation of a string gen1recomp writes itself; worded in the cart's kana style; requires in-game visual validation."
     },
@@ -87,11 +57,6 @@
       "reason": "engine-original",
       "provenance": "Button hint of the Ruby/Sapphire link lobby added by gen1recomp (src/ui/game3/rs/cable_lobby.lua:50); CANCEL as the Ruby/Sapphire cart words it (rs.common.strings.gOtherText_CancelNoTerminator)."
     },
-    "BATTLE COUNT CARD": {
-      "override": "たいせんカウントカード",
-      "reason": "engine-original",
-      "provenance": "AI-generated Japanese translation of a string gen1recomp writes itself; worded in the cart's kana style; requires in-game visual validation."
-    },
     "BATTLE SPEED": {
       "override": "たたかいのはやさ",
       "reason": "engine-original",
@@ -99,11 +64,6 @@
     },
     "BET %d": {
       "override": "ベット%d",
-      "reason": "engine-original",
-      "provenance": "AI-generated Japanese translation of a string gen1recomp writes itself; worded in the cart's kana style; requires in-game visual validation."
-    },
-    "CAVE have changed.": {
-      "override": "ポケモンが　かわりました。",
       "reason": "engine-original",
       "provenance": "AI-generated Japanese translation of a string gen1recomp writes itself; worded in the cart's kana style; requires in-game visual validation."
     },
@@ -152,21 +112,6 @@
       "reason": "engine-original",
       "provenance": "AI-generated Japanese translation of a string gen1recomp writes itself; worded in the cart's kana style; requires in-game visual validation."
     },
-    "From the POKéMON CENTER we": {
-      "override": "ポケモンセンターから",
-      "reason": "engine-original",
-      "provenance": "AI-generated Japanese translation of a string gen1recomp writes itself; worded in the cart's kana style; requires in-game visual validation."
-    },
-    "GIFT System.": {
-      "override": "ごりようありがとうございます。",
-      "reason": "engine-original",
-      "provenance": "AI-generated Japanese translation of a string gen1recomp writes itself; worded in the cart's kana style; requires in-game visual validation."
-    },
-    "Go and see what turns up": {
-      "override": "なにが　でるか　みにいこう",
-      "reason": "engine-original",
-      "provenance": "AI-generated Japanese translation of a string gen1recomp writes itself; worded in the cart's kana style; requires in-game visual validation."
-    },
     "HIGH": {
       "override": "たかい",
       "reason": "engine-original",
@@ -197,11 +142,6 @@
       "reason": "engine-original",
       "provenance": "Read the same way in Japanese: the cart's Japanese fonts draw the Latin block's characters in their full-width form."
     },
-    "It is for use at VERMILION CITY port.": {
-      "override": "クチバシティの　みなとで　つかえます。",
-      "reason": "engine-original",
-      "provenance": "AI-generated Japanese translation of a string gen1recomp writes itself; worded in the cart's kana style; requires in-game visual validation."
-    },
     "LOW": {
       "override": "ひくい",
       "reason": "engine-original",
@@ -214,11 +154,6 @@
     },
     "Link desync! %s differs. Are both games the same version and mods?": {
       "override": "どうきが ずれた！ %sが ちがう。\nバージョンと モッドは おなじ？",
-      "reason": "engine-original",
-      "provenance": "AI-generated Japanese translation of a string gen1recomp writes itself; worded in the cart's kana style; requires in-game visual validation."
-    },
-    "Look for them and battle!": {
-      "override": "さがして　しょうぶしよう！",
       "reason": "engine-original",
       "provenance": "AI-generated Japanese translation of a string gen1recomp writes itself; worded in the cart's kana style; requires in-game visual validation."
     },
@@ -239,16 +174,6 @@
     },
     "MOD MANAGER": {
       "override": "モッドかんり",
-      "reason": "engine-original",
-      "provenance": "AI-generated Japanese translation of a string gen1recomp writes itself; worded in the cart's kana style; requires in-game visual validation."
-    },
-    "MOVE %s": {
-      "override": "わざ%s",
-      "reason": "engine-original",
-      "provenance": "AI-generated Japanese translation of a string gen1recomp writes itself; worded in the cart's kana style; requires in-game visual validation."
-    },
-    "MYSTIC TICKET": {
-      "override": "ふしぎなチケット",
       "reason": "engine-original",
       "provenance": "AI-generated Japanese translation of a string gen1recomp writes itself; worded in the cart's kana style; requires in-game visual validation."
     },
@@ -276,11 +201,6 @@
       "override": "オン",
       "reason": "engine-original",
       "provenance": "Same value as overrides/ja-Hrkt/rby/engine.json and gsc/engine.json; generic switch value of port-added Options rows (src/ui/game3/option_rows.lua: VSync, KEY BAR, music filter...), not the battle scene's watch / don't watch the corpus rows gText_BattleSceneOn/Off say."
-    },
-    "OPTION %s": {
-      "override": "せんたく%s",
-      "reason": "engine-original",
-      "provenance": "AI-generated Japanese translation of a string gen1recomp writes itself; worded in the cart's kana style; requires in-game visual validation."
     },
     "OUT1": {
       "override": "OUT1",
@@ -317,20 +237,10 @@
       "reason": "engine-original",
       "provenance": "Read the same way in Japanese: the cart's Japanese fonts draw the Latin block's characters in their full-width form."
     },
-    "POKéMON EGG": {
-      "override": "ポケモンのタマゴ",
-      "reason": "engine-original",
-      "provenance": "AI-generated Japanese translation of a string gen1recomp writes itself; worded in the cart's kana style; requires in-game visual validation."
-    },
     "PS": {
       "override": "PS",
       "reason": "engine-original",
       "provenance": "Read the same way in Japanese: the cart's Japanese fonts draw the Latin block's characters in their full-width form."
-    },
-    "Please raise it with love and": {
-      "override": "あいじょうを　もって",
-      "reason": "engine-original",
-      "provenance": "AI-generated Japanese translation of a string gen1recomp writes itself; worded in the cart's kana style; requires in-game visual validation."
     },
     "RETURN TO MAIN\nMENU?": {
       "override": "メインメニューに\nもどりますか？",
@@ -362,11 +272,6 @@
       "reason": "engine-original",
       "provenance": "Same value as overrides/ja-Hrkt/gsc/engine.json; Options group label (src/ui/game3/option_rows.lua, Rows.GROUPS), the game speed settings, not the SPEED stat the corpus row strings.gText_LevelUp_Speed names."
     },
-    "STAMP CARD": {
-      "override": "スタンプカード",
-      "reason": "engine-original",
-      "provenance": "AI-generated Japanese translation of a string gen1recomp writes itself; worded in the cart's kana style; requires in-game visual validation."
-    },
     "START": {
       "override": "スタート",
       "reason": "engine-original",
@@ -374,11 +279,6 @@
     },
     "STRONG": {
       "override": "つよい",
-      "reason": "engine-original",
-      "provenance": "AI-generated Japanese translation of a string gen1recomp writes itself; worded in the cart's kana style; requires in-game visual validation."
-    },
-    "SURFING PICHU EGG": {
-      "override": "なみのりピチューのタマゴ",
       "reason": "engine-original",
       "provenance": "AI-generated Japanese translation of a string gen1recomp writes itself; worded in the cart's kana style; requires in-game visual validation."
     },
@@ -402,16 +302,6 @@
       "reason": "engine-original",
       "provenance": "AI-generated Japanese translation of a string gen1recomp writes itself; worded in the cart's kana style; requires in-game visual validation."
     },
-    "Speak to the deliveryman": {
-      "override": "はいたついんに　はなしかけて",
-      "reason": "engine-original",
-      "provenance": "AI-generated Japanese translation of a string gen1recomp writes itself; worded in the cart's kana style; requires in-game visual validation."
-    },
-    "System.": {
-      "override": "ごりようありがとうございます。",
-      "reason": "engine-original",
-      "provenance": "AI-generated Japanese translation of a string gen1recomp writes itself; worded in the cart's kana style; requires in-game visual validation."
-    },
     "TOP": {
       "override": "うえ",
       "reason": "engine-original",
@@ -422,21 +312,6 @@
       "reason": "engine-original",
       "provenance": "AI-generated Japanese translation of a string gen1recomp writes itself; worded in the cart's kana style; requires in-game visual validation."
     },
-    "TRAINERS with the same CARD.": {
-      "override": "たいせんきろくを　のこします。",
-      "reason": "engine-original",
-      "provenance": "AI-generated Japanese translation of a string gen1recomp writes itself; worded in the cart's kana style; requires in-game visual validation."
-    },
-    "Thank you for using the MYSTERY": {
-      "override": "ふしぎなおくりものを",
-      "reason": "engine-original",
-      "provenance": "AI-generated Japanese translation of a string gen1recomp writes itself; worded in the cart's kana style; requires in-game visual validation."
-    },
-    "Thank you for using the STAMP CARD": {
-      "override": "スタンプカードシステムを",
-      "reason": "engine-original",
-      "provenance": "AI-generated Japanese translation of a string gen1recomp writes itself; worded in the cart's kana style; requires in-game visual validation."
-    },
     "The BAG is empty.": {
       "override": "バッグは　からっぽだ！",
       "reason": "engine-original",
@@ -444,11 +319,6 @@
     },
     "The PIN didn't match.": {
       "override": "あんしょうばんごうが ちがう。",
-      "reason": "engine-original",
-      "provenance": "AI-generated Japanese translation of a string gen1recomp writes itself; worded in the cart's kana style; requires in-game visual validation."
-    },
-    "The POKéMON living in ALTERING": {
-      "override": "うつりかわりのどうくつに　すむ",
       "reason": "engine-original",
       "provenance": "AI-generated Japanese translation of a string gen1recomp writes itself; worded in the cart's kana style; requires in-game visual validation."
     },
@@ -477,28 +347,13 @@
       "reason": "engine-original",
       "provenance": "AI-generated Japanese translation of a string gen1recomp writes itself; worded in the cart's kana style; requires in-game visual validation."
     },
-    "There is a ticket here for you.": {
-      "override": "あなたへの　チケットが　あります。",
-      "reason": "engine-original",
-      "provenance": "AI-generated Japanese translation of a string gen1recomp writes itself; worded in the cart's kana style; requires in-game visual validation."
-    },
     "This POKéMON isn't holding anything.": {
       "override": "この　ポケモンは　なにも　もっていない。",
       "reason": "engine-original",
       "provenance": "AI-generated Japanese translation of a string gen1recomp writes itself; worded in the cart's kana style; requires in-game visual validation."
     },
-    "This can't be used right now.": {
-      "override": "いまは　つかえません。",
-      "reason": "engine-original",
-      "provenance": "AI-generated Japanese translation of a string gen1recomp writes itself; worded in the cart's kana style; requires in-game visual validation."
-    },
     "Too many tries. Please try again later.": {
       "override": "ためしすぎです。あとで もういちど。",
-      "reason": "engine-original",
-      "provenance": "AI-generated Japanese translation of a string gen1recomp writes itself; worded in the cart's kana style; requires in-game visual validation."
-    },
-    "Trade with other TRAINERS to fill": {
-      "override": "ほかのトレーナーと　こうかんして",
       "reason": "engine-original",
       "provenance": "AI-generated Japanese translation of a string gen1recomp writes itself; worded in the cart's kana style; requires in-game visual validation."
     },
@@ -527,23 +382,8 @@
       "reason": "engine-original",
       "provenance": "AI-generated Japanese translation of a string gen1recomp writes itself; worded in the cart's kana style; requires in-game visual validation."
     },
-    "Which move?": {
-      "override": "どのわざ？",
-      "reason": "engine-original",
-      "provenance": "AI-generated Japanese translation of a string gen1recomp writes itself; worded in the cart's kana style; requires in-game visual validation."
-    },
     "You don't have that item.": {
       "override": "その　どうぐを　もっていない。",
-      "reason": "engine-original",
-      "provenance": "AI-generated Japanese translation of a string gen1recomp writes itself; worded in the cart's kana style; requires in-game visual validation."
-    },
-    "Your BATTLE COUNT CARD keeps": {
-      "override": "たいせんカウントカードは",
-      "reason": "engine-original",
-      "provenance": "AI-generated Japanese translation of a string gen1recomp writes itself; worded in the cart's kana style; requires in-game visual validation."
-    },
-    "at a POKéMON CENTER.": {
-      "override": "ポケモンセンターで　うけとってね。",
       "reason": "engine-original",
       "provenance": "AI-generated Japanese translation of a string gen1recomp writes itself; worded in the cart's kana style; requires in-game visual validation."
     },
@@ -556,31 +396,6 @@
       "override": "ポケルス",
       "reason": "engine-corpus",
       "provenance": "From strings.gText_Pokerus; the STATUS group's POKéRUS word, which the cart writes in kana."
-    },
-    "have a gift, a POKéMON EGG!": {
-      "override": "ポケモンのタマゴを　プレゼント！",
-      "reason": "engine-original",
-      "provenance": "AI-generated Japanese translation of a string gen1recomp writes itself; worded in the cart's kana style; requires in-game visual validation."
-    },
-    "kindness.": {
-      "override": "そだててくださいね。",
-      "reason": "engine-original",
-      "provenance": "AI-generated Japanese translation of a string gen1recomp writes itself; worded in the cart's kana style; requires in-game visual validation."
-    },
-    "on SIX ISLAND.": {
-      "override": "６のしまへ。",
-      "reason": "engine-original",
-      "provenance": "AI-generated Japanese translation of a string gen1recomp writes itself; worded in the cart's kana style; requires in-game visual validation."
-    },
-    "track of your battle record against": {
-      "override": "おなじカードを　もつトレーナーとの",
-      "reason": "engine-original",
-      "provenance": "AI-generated Japanese translation of a string gen1recomp writes itself; worded in the cart's kana style; requires in-game visual validation."
-    },
-    "your STAMP CARD.": {
-      "override": "スタンプカードを　うめてね。",
-      "reason": "engine-original",
-      "provenance": "AI-generated Japanese translation of a string gen1recomp writes itself; worded in the cart's kana style; requires in-game visual validation."
     },
     "{A_BUTTON}NEXT   {B_BUTTON}SKIP": {
       "override": "{A_BUTTON}つぎへ   {B_BUTTON}とばす",
@@ -776,6 +591,11 @@
       "override": "ゲームのみ",
       "reason": "engine-original",
       "provenance": "AI-generated Japanese translation of a string gen1recomp writes itself (the AUDIO MODE option row added in v0.3.63: the game's own sound, an external soundtrack, or both); worded in the cart's kana style; requires in-game visual validation."
+    },
+    "MAP": {
+      "override": "ちず",
+      "reason": "engine-original",
+      "provenance": "Value of the void fill option row (src/ui/game3/option_rows.lua, VoidFill.label): the map's own tiles past its edge. Same word as the Gold/Silver Pokegear MAP card, whose override this was until that card read the cart by label (gen1recomp v0.4.6)."
     }
   }
 }

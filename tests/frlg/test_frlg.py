@@ -1163,12 +1163,12 @@ class FrlgConfigTests(unittest.TestCase):
             self.skipTest("pinned FireRedLeafGreen corpus or pret charmap unavailable")
         charmap = load_charmap(charmap_path)
         qids = set((corpus / "qid_msg.txt").read_text(encoding="utf-8").splitlines())
+        # CANCEL2/TAKE_MAIL/CHECK_TAG/CONFIRM are action ids the menus look
+        # up in the cart's own option tables, never printed themselves.
         expected_engine_fallbacks = {
-            "CHECK_TAG", "CONFIRM", "ESC/2ND CANCELS", "EVENT TICKETS",
-            "It is for use at LILYCOVE CITY port.", "OLD SEA MAP", "PRESS A BUTTON",
-            "RELEASE TO SET", "We received this OLD SEA MAP",
-            "Would you like to forfeit the match\nand quit now?", "addressed to you.",
-            "on ROUTE 103.",
+            "CANCEL2", "CHECK_TAG", "CONFIRM", "ESC/2ND CANCELS", "EVENT TICKETS",
+            "PRESS A BUTTON", "RELEASE TO SET", "TAKE_MAIL",
+            "Would you like to forfeit the match\nand quit now?",
         }
         for key, qid in load_dialogue_decisions().items():
             self.assertIn(qid, qids, key)

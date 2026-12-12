@@ -2,13 +2,6 @@
   "schema": "gen1recomp-translation-mods/engine-overrides",
   "version": 1,
   "entries": {
-    "%s looks\nunhappy about it!": {
-      "override": "そやけど　%s　いやそうやで！",
-      "reason": "yellow-only-engine-text",
-      "game_version": "yellow",
-      "warning": "Requires in-game visual validation",
-      "provenance": "Corpus-backed from poke-corpus y.text_3.PikachuUnhappyText; the engine key (src/ui/BoxMenu.lua release-Pikachu branch, Yellow-only) renders the released Pikachu name via a %s printf, so the corpus {RAM:wNameBuffer} token is adapted to the printf contract."
-    },
     "HALL OF FAME No": {
       "override": "でんどういり No.",
       "reason": "yellow-only-engine-text",
@@ -30,13 +23,6 @@
       "warning": "Requires in-game visual validation",
       "provenance": "AI-generated translation; engine-authored Surfing Pikachu minigame HUD text (src/ui/SurfingMinigame.lua), no PokeCorpus source -- worded to match this project's prior \"new record\" phrasing for the same HUD; see docs/upstream-fixes.md for the full investigation."
     },
-    "PIKACHU looks\ncontent.": {
-      "override": "ピカチュウは　ごきげんそう。",
-      "reason": "yellow-only-engine-text",
-      "game_version": "yellow",
-      "warning": "Requires in-game visual validation",
-      "provenance": "AI-generated translation; engine-authored Yellow Pewter POKéMON CENTER sleeping-Pikachu text (src/world/OverworldController.lua, _LooksContentText fallback); the related corpus row y.text_7.LooksContentText differs in wording, so the shorter engine text is translated directly; no dynamic parameter."
-    },
     "PRINT BOX": {
       "override": "ボックスを　プリント",
       "reason": "yellow-only-engine-text",
@@ -57,13 +43,6 @@
       "game_version": "yellow",
       "warning": "Requires in-game visual validation",
       "provenance": "AI-generated translation; engine-authored Surfing Pikachu minigame HUD label (src/ui/SurfingMinigame.lua), no PokeCorpus source -- see docs/upstream-fixes.md for the full investigation."
-    },
-    "There isn't any\nresponse...": {
-      "override": "あれ？　いない…",
-      "reason": "yellow-only-engine-text",
-      "game_version": "yellow",
-      "warning": "Requires in-game visual validation",
-      "provenance": "Corpus-backed from poke-corpus y.text_3.SleepingPikachuText1; engine fallback (src/ui/PartyMenu.lua refuseUnavailable, Yellow Pikachu follower); no dynamic parameter."
     },
     "Total": {
       "override": "ごうけい",

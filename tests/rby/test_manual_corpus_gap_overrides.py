@@ -10,8 +10,6 @@ KEYS = (
     "No good! It's not\neven near water.",
     "PP",
     "PRNT",
-    "The boulder fell\nthrough.",
-    "The boulder fell\nthrough!",
     "BOX%2d",
 )
 
@@ -19,39 +17,37 @@ EXPECTED = {
     "fr": [
         ":N%d No.%03d", "Vide.",
         "Pas bon! Même pas\nprès de l'eau.", "PP", "PRNT",
-        "Le rocher est tombé\ndans le trou.", "Le rocher est tombé\ndans le trou!", "BOITE%2d",
+        "BOITE%2d",
     ],
     "de": [
         ":L%d Nr.%03d", "Leer.",
         "Schade! Nicht mal\nin Wassernähe.", "PP", "PRNT",
-        "Der Felsen fiel\ndurch das Loch.", "Der Felsen fiel\ndurch das Loch!", "BOX%2d",
+        "BOX%2d",
     ],
     "es": [
         ":N%d Nº%03d", "Vacía.",
         "¡Qué mal! No estás\nni cerca del agua.", "PP", "PRNT",
-        "La roca cayó\npor el agujero.", "¡La roca cayó\npor el agujero!", "CAJA%2d",
+        "CAJA%2d",
     ],
     "it": [
         ":L%d Nº%03d", "Vuoto.",
         "Niente da fare!\nLontano dall'acqua.", "PP", "PRNT",
-        "Il masso è caduto\nnel buco.", "Il masso è caduto\nnel buco!", "BOX%2d",
+        "BOX%2d",
     ],
     "ja-Hrkt": [
         ":L%d No.%03d", "からっぽ。",
         "だめだ！\nみずの　そばじゃ　ない！", "PP", "PRNT",
-        "いわが　あなに\nおちた。", "いわが　あなに\nおちた！", "ボックス%2d",
+        "ボックス%2d",
     ],
 }
 
 CONTRACT_GAP_KEYS = (
-    "Once released,\n%s is\ngone forever. OK?",
     "BADGES",
-    "%s\nfainted!",
     "POKéDEX",
 )
 
 COLLISION_KEYS = (
-    "%s\nfainted!", "POKéDEX",
+    "POKéDEX",
 )
 
 POKEDEX_NUMBER_LABELS = {
@@ -74,20 +70,6 @@ class ManualCorpusGapOverrideTests(unittest.TestCase):
             self.assertIn("DexEntryMenu.lua:97", row["provenance"], language)
             self.assertIn("PokeCorpus qid", row["provenance"], language)
             self.assertIn("in-game visual validation", row["provenance"], language)
-
-    def test_japanese_quantity_prompt_is_corpus_inspired(self):
-        row = load_engine_overrides(
-            Path("overrides/ja-Hrkt/rby/engine.json")
-        )["How many?"]
-        self.assertEqual(row["override"], "いくつ？")
-        self.assertEqual(row["reason"], "engine-contract-gap")
-        self.assertIn("Corpus-inspired", row["provenance"])
-        self.assertIn("PlayerPC.lua:47", row["provenance"])
-        self.assertIn("DepositHowManyText", row["provenance"])
-        self.assertIn("WithdrawHowManyText", row["provenance"])
-        self.assertIn("TossHowManyText", row["provenance"])
-        self.assertIn("splitting the key upstream", row["provenance"])
-        self.assertIn("in-game validation", row["provenance"])
 
     def test_all_languages_have_exact_manual_corpus_gap_values(self):
         for language, values in EXPECTED.items():

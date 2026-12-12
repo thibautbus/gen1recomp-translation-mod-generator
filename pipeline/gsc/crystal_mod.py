@@ -36,7 +36,7 @@ from pathlib import Path
 from .crystal_registries import crystal_registry_catalogs
 from .crystal_strings import match_crystal_engine_strings
 from .join import GsJoinEntry, join_gs_pointers, read_corpus_rows
-from .rom_text import join_rom_text, parse_rom_text_catalog, rom_text_scope
+from .rom_text import join_rom_text, joined_labels, parse_rom_text_catalog, rom_text_scope
 from .text import GS_POINTER_RE, parse_gs_text_catalog
 from ..shared.engine_profile import UPSTREAM_PROFILE, normalize_engine_profile, profile_for
 
@@ -240,7 +240,8 @@ def crystal_feature_catalogs(
     if profile_for(profile).supports_rom_text and engine_source is not None:
         extracted = parse_rom_text_catalog(Path(crystal_out_dir) / "gs_rom_text.tsv")
         rom_text, rom_text_stats = join_rom_text(
-            extracted, rom_text_scope(engine_source, extracted), corpus_rows, language, "c.",
+            extracted, rom_text_scope(engine_source, extracted, edition="crystal"), corpus_rows, language, "c.",
+            joined=joined_labels(engine_source, extracted),
         )
         catalogs = {**named, "rom_text": rom_text, "strings": strings}
         rom_text_report = {

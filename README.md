@@ -174,7 +174,7 @@ FireRed and LeafGreen (US, v1.0) are published as one `translation-<lang>-gen3`
 mod for `fr`, `de`, `es`, `it` and `ja-Hrkt`, built from either cart: the
 build keys the other edition's text through pret's symbol tables, so a mod
 built from FireRed or from LeafGreen is the same. At the pinned Gen1Recomp
-v0.4.0, most FireRed screens draw their text from the cart, so the mod
+v0.4.10, most FireRed screens draw their text from the cart, so the mod
 translates them with the official rows, in the cart's own fonts (Japanese
 included). [docs/gen3-pipeline.md](docs/gen3-pipeline.md) explains the join
 and the release gate; the [known gaps](#known-gaps) list what stays English.
@@ -331,7 +331,7 @@ copying the ZIP itself.
 ## Translation coverage
 
 The tables measure what each mod ships, not what the current runtime
-displays, at Gen1Recomp revision `5bf900e3` (v0.4.0) with the pinned ROMs and
+displays, at Gen1Recomp revision `f857204b` (v0.4.10) with the pinned ROMs and
 corpus snapshots; what is not shipped keeps its English.
 [docs/coverage.md](docs/coverage.md) defines each metric and breaks down what
 is left.
@@ -340,34 +340,43 @@ is left.
 
 The ZIP is universal, but ROM coverage is reported separately for Red/Blue and
 Yellow; the engine strings are those original RBY gameplay and interfaces use.
+The short cart strings the engine reads by label (the foe's and the PC's
+affixes, the naming screen's titles, the diploma) are their own column; the
+ones left keep their English because the engine joins them to a name in the
+English order (see [docs/upstream-fixes.md](docs/upstream-fixes.md#cart-affixes-the-engine-joins-in-the-english-order)).
 
-| Target | Red Blue ROM aggregate | Yellow ROM aggregate | RBY-related engine strings |
-| --- | ---: | ---: | ---: |
-| `fr` | 3286/3286 (100%) | 3400/3400 (100%) | 417/417 (100%) |
-| `de` | 3286/3286 (100%) | 3400/3400 (100%) | 417/417 (100%) |
-| `es` | 3286/3286 (100%) | 3400/3400 (100%) | 417/417 (100%) |
-| `it` | 3286/3286 (100%) | 3400/3400 (100%) | 417/417 (100%) |
-| `ja-Hrkt` | 3286/3286 (100%) | 3397/3400 (99.91%) | 417/417 (100%) |
+| Target | Red Blue ROM aggregate | Yellow ROM aggregate | RBY-related engine strings | Cart strings read by label (Red/Blue, Yellow) |
+| --- | ---: | ---: | ---: | ---: |
+| `fr` | 3281/3281 (100%) | 3395/3395 (100%) | 111/111 (100%) | 38/42, 45/52 |
+| `de` | 3281/3281 (100%) | 3395/3395 (100%) | 111/111 (100%) | 39/42, 45/52 |
+| `es` | 3281/3281 (100%) | 3395/3395 (100%) | 111/111 (100%) | 38/42, 46/52 |
+| `it` | 3281/3281 (100%) | 3395/3395 (100%) | 111/111 (100%) | 39/42, 46/52 |
+| `ja-Hrkt` | 3281/3281 (100%) | 3392/3395 (99.91%) | 111/111 (100%) | 38/42, 48/52 |
 
 ### Gold, Silver and Crystal
 
 Crystal's own dialogue is measured separately from Gold and Silver's text.
-Korean's gaps are Crystal's own text, which has no Korean collection. The
-battle messages the engine reads by cart label are their own column.
+Korean's gaps are Crystal's own text, which has no Korean collection. Since
+Gen1Recomp v0.4.6 the engine prints most menus and screens from cart text it
+reads by label, translated from the official rows of the same label; the
+labels left keep their English: no official row (the Battle Tower and mobile
+lines the Japanese cart lacks), an official row worded for another line, or a
+row whose values or name affix the engine cannot place
+([docs/coverage.md](docs/coverage.md) breaks them down).
 
-| Target | Gold and Silver ROM aggregate | Gold and Silver-related engine strings | Engine text read by cart label | Crystal dialogue coverage |
-| --- | ---: | ---: | ---: | ---: |
-| `fr` | 6839/6839 (100%) | 983/983 (100%) | 48/48 (100%) | 3994/3994 (100%) |
-| `de` | 6839/6839 (100%) | 983/983 (100%) | 48/48 (100%) | 3994/3994 (100%) |
-| `es` | 6839/6839 (100%) | 983/983 (100%) | 48/48 (100%) | 3994/3994 (100%) |
-| `it` | 6839/6839 (100%) | 983/983 (100%) | 48/48 (100%) | 3994/3994 (100%) |
-| `ja-Hrkt` | 6839/6839 (100%) | 983/983 (100%) | 48/48 (100%) | 3994/3994 (100%) |
-| `ko` | 5796/6839 (84.75%) | 983/983 (100%) | 48/48 (100%) | 0/3994 (0%) |
+| Target | Gold and Silver ROM aggregate | Gold and Silver-related engine strings | Gold cart text read by label | Crystal cart text read by label | Crystal dialogue coverage |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `fr` | 6851/6851 (100%) | 179/179 (100%) | 2658/2830 (93.92%) | 3826/4387 (87.21%) | 4006/4006 (100%) |
+| `de` | 6851/6851 (100%) | 179/179 (100%) | 2649/2830 (93.60%) | 3931/4387 (89.61%) | 4006/4006 (100%) |
+| `es` | 6851/6851 (100%) | 179/179 (100%) | 2666/2830 (94.20%) | 3944/4387 (89.90%) | 4006/4006 (100%) |
+| `it` | 6851/6851 (100%) | 179/179 (100%) | 2648/2830 (93.57%) | 3828/4387 (87.26%) | 4006/4006 (100%) |
+| `ja-Hrkt` | 6851/6851 (100%) | 179/179 (100%) | 2589/2830 (91.48%) | 3623/4387 (82.58%) | 4006/4006 (100%) |
+| `ko` | 5808/6851 (84.78%) | 179/179 (100%) | 2603/2830 (91.98%) | 0/4387 (0%) | 0/4006 (0%) |
 
 ### FireRed and LeafGreen
 
 FireRed and LeafGreen land on the same figures. The engine strings reach
-1934/1946 (99.38%) in every language; the twelve left are rows Gen1Recomp
+1896/1905 (99.53%) in every language; the nine left are rows Gen1Recomp
 added without a cart row.
 
 | Target | FireRed/LeafGreen ROM aggregate |
@@ -381,7 +390,7 @@ added without a cart row.
 ### Ruby and Sapphire
 
 Every edition and revision lands on the same figures. The engine strings reach
-2546/2552 (99.76%) in every language.
+2502/2510 (99.68%) in every language.
 
 | Target | Ruby/Sapphire ROM aggregate |
 | --- | ---: |
@@ -393,7 +402,7 @@ Every edition and revision lands on the same figures. The engine strings reach
 
 ### Emerald
 
-The engine strings reach 2678/2685 (99.74%) in every language.
+The engine strings reach 2635/2644 (99.66%) in every language.
 
 | Target | Emerald ROM aggregate |
 | --- | ---: |
@@ -405,17 +414,17 @@ The engine strings reach 2678/2685 (99.74%) in every language.
 
 ### Other engine strings
 
-The engine keys neither RBY nor Gold and Silver use (a residual scope of 1329
+The engine keys neither RBY nor Gold and Silver use (a residual scope of 1286
 keys), translated in at least one of those two mods; a project-level metric.
 
 | Target | Other engine strings |
 | --- | ---: |
-| `fr` | 199/1329 (14.97%) |
-| `de` | 199/1329 (14.97%) |
-| `es` | 197/1329 (14.82%) |
-| `it` | 198/1329 (14.90%) |
-| `ja-Hrkt` | 195/1329 (14.67%) |
-| `ko` | 112/1329 (8.43%) |
+| `fr` | 132/1286 (10.26%) |
+| `de` | 132/1286 (10.26%) |
+| `es` | 132/1286 (10.26%) |
+| `it` | 133/1286 (10.34%) |
+| `ja-Hrkt` | 130/1286 (10.11%) |
+| `ko` | 66/1286 (5.13%) |
 
 ## Remaining limitations
 

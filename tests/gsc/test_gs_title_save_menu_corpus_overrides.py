@@ -36,65 +36,49 @@ ENGINE_ORIGINAL = {
     "fr": {
         "CONTINUE": "CONTINUER", "NEW GAME": "NOUVEAU JEU", "OPTION": "OPTIONS",
         "TIME": "DUREE JEU", "YES": "OUI", "NO": "NON", "BADGES": "BADGES",
-        "Would you like to\nsave the game?": "Voulez-vous sauve-\ngarder la partie?",
-        "SAVING… DON'T TURN\nOFF THE POWER.": "SAUVEGARDE...\nNE PAS ETEINDRE.",
-        "%s saved\nthe game.": "%s sauve\nla partie.",
     },
     "de": {
         "CONTINUE": "WEITER", "NEW GAME": "NEUES SPIEL", "OPTION": "OPTIONEN",
         "TIME": "SPIELZEIT", "YES": "JA", "NO": "NEIN", "BADGES": "ORDEN",
-        "Would you like to\nsave the game?": "Möchtest du das\nSpiel SICHERN?",
-        "SAVING… DON'T TURN\nOFF THE POWER.": "Speichern…",
-        "%s saved\nthe game.": "%s hat das\nSpiel gesichert.",
     },
     "es": {
         "CONTINUE": "CONTINUAR", "NEW GAME": "JUEGO NUEVO", "OPTION": "OPCIÓN",
         "TIME": "TIEMPO J.", "YES": "SÍ", "NO": "NO", "BADGES": "MEDALLAS",
-        "Would you like to\nsave the game?": "¿Quieres guardar\nel juego?",
-        "SAVING… DON'T TURN\nOFF THE POWER.": "GUARDANDO… NO\nAPAGAR LA CONSOLA.",
-        "%s saved\nthe game.": "%s guardó\nel juego.",
     },
     "it": {
         "CONTINUE": "CONTINUA", "NEW GAME": "NUOVO GIOCO", "OPTION": "OPZIONI",
         "TIME": "DURATA", "YES": "SÌ", "NO": "NO", "BADGES": "MEDAGLIE",
-        "Would you like to\nsave the game?": "Vuoi salvare il\ngioco?",
-        "SAVING… DON'T TURN\nOFF THE POWER.": "SALVATAGGIO…\nNON SPEGNERE.",
-        "%s saved\nthe game.": "%s ha\nsalvato il gioco.",
     },
 }
 
 ENGINE_CONTRACT_GAP = {
     "fr": {
-        "EXIT GAME": "QUITTER", "PLAYER %s": "JOUEUR %s", "NO SAVE FILE": "PAS DE SAUVEGARDE",
-        "There is already a\nsave file. Is it\x0bOK to overwrite?": "Il y a déjà une\nsauvegarde. La\x0bremplacer?",
+        "EXIT GAME": "QUITTER", "NO SAVE FILE": "PAS DE SAUVEGARDE",
         "Could not save.": "Sauvegarde impossible.",
     },
     "de": {
-        "EXIT GAME": "SPIEL BEENDEN", "PLAYER %s": "SPIELER %s", "NO SAVE FILE": "KEIN SPIELSTAND",
-        "There is already a\nsave file. Is it\x0bOK to overwrite?": "einen Spielstand.\nSpielstand\x0büberschreiben?",
+        "EXIT GAME": "SPIEL BEENDEN", "NO SAVE FILE": "KEIN SPIELSTAND",
         "Could not save.": "Speichern fehlgeschlagen.",
     },
     "es": {
-        "EXIT GAME": "SALIR", "PLAYER %s": "JUGADOR %s", "NO SAVE FILE": "SIN GUARDAR",
-        "There is already a\nsave file. Is it\x0bOK to overwrite?": "Ya existe un\narchivo guardado.\x0b¿Sobreescribirlo?",
+        "EXIT GAME": "SALIR", "NO SAVE FILE": "SIN GUARDAR",
         "Could not save.": "No se pudo guardar.",
     },
     "it": {
-        "EXIT GAME": "ESCI", "PLAYER %s": "GIOCA %s", "NO SAVE FILE": "NESSUN SALVATAGGIO",
-        "There is already a\nsave file. Is it\x0bOK to overwrite?": "salvato in\nmemoria. Vuoi\x0bsostituirlo?",
+        "EXIT GAME": "ESCI", "NO SAVE FILE": "NESSUN SALVATAGGIO",
         "Could not save.": "Salvataggio fallito.",
     },
 }
 
-# POKéDEX (#DEX) and AM/PM are identical to the English source in every
-# language poke-corpus covers here, so they carry no override at all.
+# POKéDEX (#DEX) is identical to the English source in every
+# language poke-corpus covers here, so it carries no override at all.
 # Identical runtime values such as fr's BADGES and es/it's NO are tracked in
 # engine_fallbacks.json's no-op policy rather than emitted as overrides.
 NO_OP_KEYS = {
-    "fr": {"POKéDEX", "AM", "PM"},
-    "de": {"POKéDEX", "AM", "PM"},
-    "es": {"POKéDEX", "AM", "PM"},
-    "it": {"POKéDEX", "AM", "PM"},
+    "fr": {"POKéDEX"},
+    "de": {"POKéDEX"},
+    "es": {"POKéDEX"},
+    "it": {"POKéDEX"},
 }
 
 

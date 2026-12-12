@@ -12,7 +12,6 @@ Produced by `python scripts/pipeline.py frlg-hardcoded-strings` (`pipeline/frlg/
 | `src/core/game3/asset_stream.lua` | 1 | Raw-text candidate; review needed | — |
 | `src/core/game3/audio_policy_rs.lua` | 2 | Raw-text candidate; review needed | — |
 | `src/core/game3/audio_policy_rse.lua` | 9 | Raw-text candidate; review needed | — |
-| `src/core/game3/battle/builtin_moves.lua` | 860 | Raw-text candidate; review needed | — |
 | `src/core/game3/battle/effect_chance_rs.lua` | 29 | Raw-text candidate; review needed | — |
 | `src/core/game3/battle/env_rs.lua` | 9 | Raw-text candidate; review needed | — |
 | `src/core/game3/battle/env_rse.lua` | 1 | Raw-text candidate; review needed | — |

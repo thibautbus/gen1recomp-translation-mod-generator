@@ -841,6 +841,18 @@
     "09:6f9b": {
       "qid": "c.common_1.LookTownMapText",
       "symbol": "LookTownMapText"
+    },
+    "09:485f": {
+      "qid": "c.scrolling_menu.ScrollingMenu_UpdateDisplay.CancelString",
+      "symbol": "ScrollingMenu_UpdateDisplay.CancelString"
+    },
+    "33:40ae": {
+      "qid": "c.display_stats.DisplayCaughtContestMonStats.Stock",
+      "symbol": "DisplayCaughtContestMonStats.Stock"
+    },
+    "33:40a7": {
+      "qid": "c.display_stats.DisplayCaughtContestMonStats.Health",
+      "symbol": "DisplayCaughtContestMonStats.Health"
     }
   }
 }

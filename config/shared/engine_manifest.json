@@ -1,7 +1,7 @@
 {
   "schema": "gen1recomp-translation-mods/engine-manifest",
   "version": 1,
-  "gen1recomp_revision": "5bf900e3fa8510bbec9f2d02a3015ee17c08eb64",
+  "gen1recomp_revision": "f857204bd27537436f973b6affb2d573d4d7dc3c",
   "source_subdir": "src",
   "forced_dynamic_keys": {},
   "engine_dynamic_values": {
@@ -10,7 +10,7 @@
       "eligibility": "ineligible",
       "reason": "engine-contract-gap",
       "provenance": "engine_dynamic",
-      "callsite": "src/ui/OptionsMenu.lua:376-378 and src/import/LauncherSettings.lua:298 (PaletteFX.modeLabel raw value)",
+      "callsite": "src/ui/OptionsMenu.lua:376-378 and src/import/LauncherSettings.lua:299 (PaletteFX.modeLabel raw value)",
       "qid": ""
     },
     "OG BLUE": {
@@ -18,7 +18,7 @@
       "eligibility": "ineligible",
       "reason": "engine-contract-gap",
       "provenance": "engine_dynamic",
-      "callsite": "src/ui/OptionsMenu.lua:376-378 and src/import/LauncherSettings.lua:298 (PaletteFX.modeLabel raw value)",
+      "callsite": "src/ui/OptionsMenu.lua:376-378 and src/import/LauncherSettings.lua:299 (PaletteFX.modeLabel raw value)",
       "qid": ""
     },
     "OG YELLOW": {
@@ -26,7 +26,7 @@
       "eligibility": "ineligible",
       "reason": "engine-contract-gap",
       "provenance": "engine_dynamic",
-      "callsite": "src/ui/OptionsMenu.lua:376-378 and src/import/LauncherSettings.lua:298 (PaletteFX.modeLabel raw value)",
+      "callsite": "src/ui/OptionsMenu.lua:376-378 and src/import/LauncherSettings.lua:299 (PaletteFX.modeLabel raw value)",
       "qid": ""
     },
     "SGB": {
@@ -34,7 +34,7 @@
       "eligibility": "ineligible",
       "reason": "engine-contract-gap",
       "provenance": "engine_dynamic",
-      "callsite": "src/ui/OptionsMenu.lua:376-378 and src/import/LauncherSettings.lua:298 (PaletteFX.modeLabel raw value)",
+      "callsite": "src/ui/OptionsMenu.lua:376-378 and src/import/LauncherSettings.lua:299 (PaletteFX.modeLabel raw value)",
       "qid": ""
     },
     "ADVANCED": {
@@ -42,7 +42,7 @@
       "eligibility": "ineligible",
       "reason": "engine-contract-gap",
       "provenance": "engine_dynamic",
-      "callsite": "src/ui/OptionsMenu.lua:376-378 and src/import/LauncherSettings.lua:298 (PaletteFX.modeLabel raw value)",
+      "callsite": "src/ui/OptionsMenu.lua:376-378 and src/import/LauncherSettings.lua:299 (PaletteFX.modeLabel raw value)",
       "qid": ""
     },
     "OG INV": {
@@ -50,7 +50,7 @@
       "eligibility": "ineligible",
       "reason": "engine-contract-gap",
       "provenance": "engine_dynamic",
-      "callsite": "src/ui/OptionsMenu.lua:376-378 and src/import/LauncherSettings.lua:298 (PaletteFX.modeLabel raw value)",
+      "callsite": "src/ui/OptionsMenu.lua:376-378 and src/import/LauncherSettings.lua:299 (PaletteFX.modeLabel raw value)",
       "qid": ""
     },
     "SGB INV": {
@@ -58,7 +58,7 @@
       "eligibility": "ineligible",
       "reason": "engine-contract-gap",
       "provenance": "engine_dynamic",
-      "callsite": "src/ui/OptionsMenu.lua:376-378 and src/import/LauncherSettings.lua:298 (PaletteFX.modeLabel raw value)",
+      "callsite": "src/ui/OptionsMenu.lua:376-378 and src/import/LauncherSettings.lua:299 (PaletteFX.modeLabel raw value)",
       "qid": ""
     },
     "CLASSIC": {
@@ -66,7 +66,7 @@
       "eligibility": "ineligible",
       "reason": "engine-contract-gap",
       "provenance": "engine_dynamic",
-      "callsite": "src/ui/OptionsMenu.lua:376-378 and src/import/LauncherSettings.lua:298 (PaletteFX.modeLabel raw value)",
+      "callsite": "src/ui/OptionsMenu.lua:376-378 and src/import/LauncherSettings.lua:299 (PaletteFX.modeLabel raw value)",
       "qid": ""
     },
     "GBC": {
@@ -74,7 +74,7 @@
       "eligibility": "ineligible",
       "reason": "engine-contract-gap",
       "provenance": "engine_dynamic",
-      "callsite": "src/ui/OptionsMenu.lua:376-378 and src/import/LauncherSettings.lua:298 (PaletteFX.modeLabel raw value)",
+      "callsite": "src/ui/OptionsMenu.lua:376-378 and src/import/LauncherSettings.lua:299 (PaletteFX.modeLabel raw value)",
       "qid": ""
     },
     "WINDOWED": {
@@ -82,7 +82,7 @@
       "eligibility": "ineligible",
       "reason": "engine-contract-gap",
       "provenance": "engine_dynamic",
-      "callsite": "src/ui/OptionsMenu.lua:463 and src/import/LauncherSettings.lua:347 (VideoMode.modeLabel raw value)",
+      "callsite": "src/ui/OptionsMenu.lua:458 and src/import/LauncherSettings.lua:348 (VideoMode.modeLabel raw value)",
       "qid": ""
     },
     "BORDERLESS": {
@@ -90,7 +90,7 @@
       "eligibility": "ineligible",
       "reason": "engine-contract-gap",
       "provenance": "engine_dynamic",
-      "callsite": "src/ui/OptionsMenu.lua:463 and src/import/LauncherSettings.lua:347 (VideoMode.modeLabel raw value)",
+      "callsite": "src/ui/OptionsMenu.lua:458 and src/import/LauncherSettings.lua:348 (VideoMode.modeLabel raw value)",
       "qid": ""
     },
     "TREES": {
@@ -98,7 +98,7 @@
       "eligibility": "ineligible",
       "reason": "engine-contract-gap",
       "provenance": "engine_dynamic",
-      "callsite": "src/ui/OptionsMenu.lua:447 and src/import/LauncherSettings.lua:332 (TileRenderer.voidFillLabel raw value)",
+      "callsite": "src/ui/OptionsMenu.lua:442 and src/import/LauncherSettings.lua:333 (TileRenderer.voidFillLabel raw value)",
       "qid": ""
     },
     "WATER": {
@@ -106,7 +106,7 @@
       "eligibility": "ineligible",
       "reason": "engine-contract-gap",
       "provenance": "engine_dynamic",
-      "callsite": "src/ui/OptionsMenu.lua:447 and src/import/LauncherSettings.lua:332 (TileRenderer.voidFillLabel raw value)",
+      "callsite": "src/ui/OptionsMenu.lua:442 and src/import/LauncherSettings.lua:333 (TileRenderer.voidFillLabel raw value)",
       "qid": ""
     },
     "OFF": {
@@ -114,7 +114,7 @@
       "eligibility": "ineligible",
       "reason": "engine-contract-gap",
       "provenance": "engine_dynamic",
-      "callsite": "src/ui/OptionsMenu.lua:329 and src/import/LauncherSettings.lua:276 (FILTERS raw value)",
+      "callsite": "src/ui/OptionsMenu.lua:329 and src/import/LauncherSettings.lua:277 (FILTERS raw value)",
       "qid": ""
     },
     "1X": {
@@ -122,7 +122,7 @@
       "eligibility": "ineligible",
       "reason": "engine-contract-gap",
       "provenance": "engine_dynamic",
-      "callsite": "src/ui/OptionsMenu.lua:329 and src/import/LauncherSettings.lua:276 (FILTERS raw value)",
+      "callsite": "src/ui/OptionsMenu.lua:329 and src/import/LauncherSettings.lua:277 (FILTERS raw value)",
       "qid": ""
     },
     "2X": {
@@ -130,7 +130,7 @@
       "eligibility": "ineligible",
       "reason": "engine-contract-gap",
       "provenance": "engine_dynamic",
-      "callsite": "src/ui/OptionsMenu.lua:329 and src/import/LauncherSettings.lua:276 (FILTERS raw value)",
+      "callsite": "src/ui/OptionsMenu.lua:329 and src/import/LauncherSettings.lua:277 (FILTERS raw value)",
       "qid": ""
     },
     "3X": {
@@ -138,7 +138,7 @@
       "eligibility": "ineligible",
       "reason": "engine-contract-gap",
       "provenance": "engine_dynamic",
-      "callsite": "src/ui/OptionsMenu.lua:329 and src/import/LauncherSettings.lua:276 (FILTERS raw value)",
+      "callsite": "src/ui/OptionsMenu.lua:329 and src/import/LauncherSettings.lua:277 (FILTERS raw value)",
       "qid": ""
     },
     "NORMAL": {
@@ -146,7 +146,7 @@
       "eligibility": "ineligible",
       "reason": "engine-contract-gap",
       "provenance": "engine_dynamic",
-      "callsite": "src/ui/OptionsMenu.lua:41-47; src/ui/gen2/OptionsMenu.lua:246-253; src/import/LauncherSettings.lua:392; src/import/LauncherSettings.lua:398; src/import/LauncherSettings.lua:404; src/import/LauncherSettings.lua:669 (GameSpeed.levelLabel raw value)",
+      "callsite": "src/ui/OptionsMenu.lua:41-47; src/ui/gen2/OptionsMenu.lua:246-253; src/import/LauncherSettings.lua:393; src/import/LauncherSettings.lua:399; src/import/LauncherSettings.lua:405; src/import/LauncherSettings.lua:670 (GameSpeed.levelLabel raw value)",
       "qid": ""
     },
     "FAST": {
@@ -154,7 +154,7 @@
       "eligibility": "ineligible",
       "reason": "engine-contract-gap",
       "provenance": "engine_dynamic",
-      "callsite": "src/ui/OptionsMenu.lua:59; src/ui/OptionsMenu.lua:180; src/import/LauncherSettings.lua:112; src/import/LauncherSettings.lua:208 (SPEEDS table; dynamic Strings lookup)",
+      "callsite": "src/ui/OptionsMenu.lua:59; src/ui/OptionsMenu.lua:180; src/import/LauncherSettings.lua:113; src/import/LauncherSettings.lua:209 (SPEEDS table; dynamic Strings lookup)",
       "qid": "rb.main_menu.TextSpeedOptionText"
     },
     "MEDIUM": {
@@ -162,7 +162,7 @@
       "eligibility": "ineligible",
       "reason": "engine-contract-gap",
       "provenance": "engine_dynamic",
-      "callsite": "src/ui/OptionsMenu.lua:59; src/ui/OptionsMenu.lua:180; src/import/LauncherSettings.lua:112; src/import/LauncherSettings.lua:208 (SPEEDS table; dynamic Strings lookup)",
+      "callsite": "src/ui/OptionsMenu.lua:59; src/ui/OptionsMenu.lua:180; src/import/LauncherSettings.lua:113; src/import/LauncherSettings.lua:209 (SPEEDS table; dynamic Strings lookup)",
       "qid": "rb.main_menu.TextSpeedOptionText"
     },
     "SLOW": {
@@ -170,7 +170,7 @@
       "eligibility": "ineligible",
       "reason": "engine-contract-gap",
       "provenance": "engine_dynamic",
-      "callsite": "src/ui/OptionsMenu.lua:59; src/ui/OptionsMenu.lua:180; src/import/LauncherSettings.lua:112; src/import/LauncherSettings.lua:208 (SPEEDS table; dynamic Strings lookup)",
+      "callsite": "src/ui/OptionsMenu.lua:59; src/ui/OptionsMenu.lua:180; src/import/LauncherSettings.lua:113; src/import/LauncherSettings.lua:209 (SPEEDS table; dynamic Strings lookup)",
       "qid": "rb.main_menu.TextSpeedOptionText"
     },
     "low": {
@@ -178,7 +178,7 @@
       "eligibility": "ineligible",
       "reason": "engine-contract-gap",
       "provenance": "engine_dynamic",
-      "callsite": "src/ui/OptionsMenu.lua:364 and src/import/LauncherSettings.lua:288 (Performance.label; dynamic Strings lookup)",
+      "callsite": "src/ui/OptionsMenu.lua:364 and src/import/LauncherSettings.lua:289 (Performance.label; dynamic Strings lookup)",
       "qid": ""
     },
     "balanced": {
@@ -186,7 +186,7 @@
       "eligibility": "ineligible",
       "reason": "engine-contract-gap",
       "provenance": "engine_dynamic",
-      "callsite": "src/ui/OptionsMenu.lua:364 and src/import/LauncherSettings.lua:288 (Performance.label; dynamic Strings lookup)",
+      "callsite": "src/ui/OptionsMenu.lua:364 and src/import/LauncherSettings.lua:289 (Performance.label; dynamic Strings lookup)",
       "qid": ""
     },
     "high": {
@@ -194,7 +194,7 @@
       "eligibility": "ineligible",
       "reason": "engine-contract-gap",
       "provenance": "engine_dynamic",
-      "callsite": "src/ui/OptionsMenu.lua:364 and src/import/LauncherSettings.lua:288 (Performance.label; dynamic Strings lookup)",
+      "callsite": "src/ui/OptionsMenu.lua:364 and src/import/LauncherSettings.lua:289 (Performance.label; dynamic Strings lookup)",
       "qid": ""
     },
     "auto": {
@@ -202,7 +202,7 @@
       "eligibility": "ineligible",
       "reason": "engine-contract-gap",
       "provenance": "engine_dynamic",
-      "callsite": "src/ui/OptionsMenu.lua:364 and src/import/LauncherSettings.lua:288 (Performance.label; dynamic Strings lookup)",
+      "callsite": "src/ui/OptionsMenu.lua:364 and src/import/LauncherSettings.lua:289 (Performance.label; dynamic Strings lookup)",
       "qid": ""
     },
     "ADAPTIVE": {
@@ -210,7 +210,7 @@
       "eligibility": "ineligible",
       "reason": "engine-contract-gap",
       "provenance": "engine_dynamic",
-      "callsite": "src/ui/OptionsMenu.lua:533 and src/ui/gen2/OptionsMenu.lua:469 (VSync.label; dynamic Strings lookup)",
+      "callsite": "src/ui/OptionsMenu.lua:528 and src/ui/gen2/OptionsMenu.lua:469 (VSync.label; dynamic Strings lookup)",
       "qid": ""
     },
     "AUTO": {
@@ -218,7 +218,7 @@
       "eligibility": "ineligible",
       "reason": "engine-contract-gap",
       "provenance": "engine_dynamic",
-      "callsite": "src/ui/OptionsMenu.lua:476, src/ui/gen2/OptionsMenu.lua:262 and src/import/LauncherSettings.lua:187 (Orientation.modeLabel; dynamic Strings lookup)",
+      "callsite": "src/ui/OptionsMenu.lua:471, src/ui/gen2/OptionsMenu.lua:262 and src/import/LauncherSettings.lua:188 (Orientation.modeLabel; dynamic Strings lookup)",
       "qid": ""
     },
     "PORTRAIT": {
@@ -226,7 +226,7 @@
       "eligibility": "ineligible",
       "reason": "engine-contract-gap",
       "provenance": "engine_dynamic",
-      "callsite": "src/ui/OptionsMenu.lua:476, src/ui/gen2/OptionsMenu.lua:262 and src/import/LauncherSettings.lua:187 (Orientation.modeLabel; dynamic Strings lookup)",
+      "callsite": "src/ui/OptionsMenu.lua:471, src/ui/gen2/OptionsMenu.lua:262 and src/import/LauncherSettings.lua:188 (Orientation.modeLabel; dynamic Strings lookup)",
       "qid": ""
     },
     "LANDSCAPE": {
@@ -234,7 +234,7 @@
       "eligibility": "ineligible",
       "reason": "engine-contract-gap",
       "provenance": "engine_dynamic",
-      "callsite": "src/ui/OptionsMenu.lua:476, src/ui/gen2/OptionsMenu.lua:262 and src/import/LauncherSettings.lua:187 (Orientation.modeLabel; dynamic Strings lookup)",
+      "callsite": "src/ui/OptionsMenu.lua:471, src/ui/gen2/OptionsMenu.lua:262 and src/import/LauncherSettings.lua:188 (Orientation.modeLabel; dynamic Strings lookup)",
       "qid": ""
     },
     "REVERSE LANDSCAPE": {
@@ -242,7 +242,7 @@
       "eligibility": "ineligible",
       "reason": "engine-contract-gap",
       "provenance": "engine_dynamic",
-      "callsite": "src/ui/OptionsMenu.lua:476, src/ui/gen2/OptionsMenu.lua:262 and src/import/LauncherSettings.lua:187 (Orientation.modeLabel; dynamic Strings lookup)",
+      "callsite": "src/ui/OptionsMenu.lua:471, src/ui/gen2/OptionsMenu.lua:262 and src/import/LauncherSettings.lua:188 (Orientation.modeLabel; dynamic Strings lookup)",
       "qid": ""
     },
     "LIGHT": {
@@ -250,7 +250,7 @@
       "eligibility": "ineligible",
       "reason": "engine-contract-gap",
       "provenance": "engine_dynamic",
-      "callsite": "src/ui/OptionsMenu.lua:648 and src/ui/gen2/OptionsMenu.lua:419 and src/import/LauncherSettings.lua:143 (TouchControls.hapticLabel; dynamic Strings lookup)",
+      "callsite": "src/ui/OptionsMenu.lua:643 and src/ui/gen2/OptionsMenu.lua:419 and src/import/LauncherSettings.lua:144 (TouchControls.hapticLabel; dynamic Strings lookup)",
       "qid": ""
     },
     "STRONG": {
@@ -258,7 +258,7 @@
       "eligibility": "ineligible",
       "reason": "engine-contract-gap",
       "provenance": "engine_dynamic",
-      "callsite": "src/ui/OptionsMenu.lua:648 and src/ui/gen2/OptionsMenu.lua:419 and src/import/LauncherSettings.lua:143 (TouchControls.hapticLabel; dynamic Strings lookup)",
+      "callsite": "src/ui/OptionsMenu.lua:643 and src/ui/gen2/OptionsMenu.lua:419 and src/import/LauncherSettings.lua:144 (TouchControls.hapticLabel; dynamic Strings lookup)",
       "qid": ""
     },
     "PALETTE": {
@@ -266,7 +266,7 @@
       "eligibility": "ineligible",
       "reason": "engine-contract-gap",
       "provenance": "engine_dynamic",
-      "callsite": "src/ui/OptionsMenu.lua:410 and src/ui/gen2/OptionsMenu.lua:328 (Strings dynamic lookup)",
+      "callsite": "src/ui/OptionsMenu.lua:405 and src/ui/gen2/OptionsMenu.lua:328 (Strings dynamic lookup)",
       "qid": ""
     },
     "SKIN": {
@@ -274,7 +274,7 @@
       "eligibility": "ineligible",
       "reason": "engine-contract-gap",
       "provenance": "engine_dynamic",
-      "callsite": "src/ui/OptionsMenu.lua:500 and src/ui/gen2/OptionsMenu.lua:389 and src/import/LauncherSettings.lua:369 (Strings dynamic lookup)",
+      "callsite": "src/ui/OptionsMenu.lua:495 and src/ui/gen2/OptionsMenu.lua:389 and src/import/LauncherSettings.lua:370 (Strings dynamic lookup)",
       "qid": ""
     },
     "CENTER": {
@@ -282,7 +282,7 @@
       "eligibility": "ineligible",
       "reason": "engine-contract-gap",
       "provenance": "engine_dynamic",
-      "callsite": "src/ui/OptionsMenu.lua:500 and src/ui/gen2/OptionsMenu.lua:398 and src/import/LauncherSettings.lua:369 (Strings dynamic lookup)",
+      "callsite": "src/ui/OptionsMenu.lua:495 and src/ui/gen2/OptionsMenu.lua:398 and src/import/LauncherSettings.lua:370 (Strings dynamic lookup)",
       "qid": ""
     },
     "UPPER": {
@@ -290,7 +290,7 @@
       "eligibility": "ineligible",
       "reason": "engine-contract-gap",
       "provenance": "engine_dynamic",
-      "callsite": "src/ui/OptionsMenu.lua:500 and src/ui/gen2/OptionsMenu.lua:398 and src/import/LauncherSettings.lua:369 (Strings dynamic lookup)",
+      "callsite": "src/ui/OptionsMenu.lua:495 and src/ui/gen2/OptionsMenu.lua:398 and src/import/LauncherSettings.lua:370 (Strings dynamic lookup)",
       "qid": ""
     },
     "TOP": {
@@ -298,23 +298,7 @@
       "eligibility": "ineligible",
       "reason": "engine-contract-gap",
       "provenance": "engine_dynamic",
-      "callsite": "src/ui/OptionsMenu.lua:500 and src/ui/gen2/OptionsMenu.lua:398 and src/import/LauncherSettings.lua:369 (Strings dynamic lookup)",
-      "qid": ""
-    },
-    "AM": {
-      "category": "gen2",
-      "eligibility": "ineligible",
-      "reason": "engine-contract-gap",
-      "provenance": "engine_dynamic",
-      "callsite": "src/ui/gen2/Pokegear.lua:69-70 (literal meridiem labels)",
-      "qid": ""
-    },
-    "PM": {
-      "category": "gen2",
-      "eligibility": "ineligible",
-      "reason": "engine-contract-gap",
-      "provenance": "engine_dynamic",
-      "callsite": "src/ui/gen2/Pokegear.lua:69-70 (literal meridiem labels)",
+      "callsite": "src/ui/OptionsMenu.lua:495 and src/ui/gen2/OptionsMenu.lua:398 and src/import/LauncherSettings.lua:370 (Strings dynamic lookup)",
       "qid": ""
     },
     "FILL ": {
@@ -322,7 +306,7 @@
       "eligibility": "ineligible",
       "reason": "engine-contract-gap",
       "provenance": "engine_dynamic",
-      "callsite": "src/ui/gen2/OptionsMenu.lua:923 (Strings dynamic display domain)",
+      "callsite": "src/ui/gen2/OptionsMenu.lua:945 (Strings dynamic display domain)",
       "qid": ""
     },
     "DEVICE": {
@@ -330,7 +314,7 @@
       "eligibility": "ineligible",
       "reason": "engine-contract-gap",
       "provenance": "engine_dynamic",
-      "callsite": "src/ui/OptionsMenu.lua:606 and src/ui/OptionsMenu.lua:615 (Strings dynamic date/time format domain)",
+      "callsite": "src/ui/OptionsMenu.lua:601 and src/ui/OptionsMenu.lua:610 (Strings dynamic date/time format domain)",
       "qid": ""
     },
     "DD-MM-YYYY": {
@@ -338,7 +322,7 @@
       "eligibility": "ineligible",
       "reason": "engine-contract-gap",
       "provenance": "engine_dynamic",
-      "callsite": "src/ui/OptionsMenu.lua:606 (Strings dynamic date-format domain)",
+      "callsite": "src/ui/OptionsMenu.lua:601 (Strings dynamic date-format domain)",
       "qid": ""
     },
     "MM-DD-YYYY": {
@@ -346,7 +330,7 @@
       "eligibility": "ineligible",
       "reason": "engine-contract-gap",
       "provenance": "engine_dynamic",
-      "callsite": "src/ui/OptionsMenu.lua:606 (Strings dynamic date-format domain)",
+      "callsite": "src/ui/OptionsMenu.lua:601 (Strings dynamic date-format domain)",
       "qid": ""
     },
     "YYYY-MM-DD": {
@@ -354,7 +338,7 @@
       "eligibility": "ineligible",
       "reason": "engine-contract-gap",
       "provenance": "engine_dynamic",
-      "callsite": "src/ui/OptionsMenu.lua:606 (Strings dynamic date-format domain)",
+      "callsite": "src/ui/OptionsMenu.lua:601 (Strings dynamic date-format domain)",
       "qid": ""
     },
     "24 HOUR": {
@@ -362,7 +346,7 @@
       "eligibility": "ineligible",
       "reason": "engine-contract-gap",
       "provenance": "engine_dynamic",
-      "callsite": "src/ui/OptionsMenu.lua:615 (Strings dynamic time-format domain)",
+      "callsite": "src/ui/OptionsMenu.lua:610 (Strings dynamic time-format domain)",
       "qid": ""
     },
     "12 HOUR": {
@@ -370,7 +354,7 @@
       "eligibility": "ineligible",
       "reason": "engine-contract-gap",
       "provenance": "engine_dynamic",
-      "callsite": "src/ui/OptionsMenu.lua:615 (Strings dynamic time-format domain)",
+      "callsite": "src/ui/OptionsMenu.lua:610 (Strings dynamic time-format domain)",
       "qid": ""
     }
   }

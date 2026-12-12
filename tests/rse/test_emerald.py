@@ -663,10 +663,12 @@ class EmeraldConfigTests(unittest.TestCase):
             self.skipTest("pinned Emerald corpus or pret charmap unavailable")
         charmap = load_charmap(charmap_path, EMERALD.dialect)
         # engine rows with neither an Emerald corpus row nor a reviewed
-        # override (docs/upstream-fixes.md, Emerald entry 2)
+        # override (docs/upstream-fixes.md, Emerald entry 2); CANCEL2,
+        # TAKE_MAIL and CHECK_TAG are action ids the menus look up in the
+        # cart's own option tables, never printed themselves
         expected = {
-            "CHECK_TAG", "ESC/2ND CANCELS", "OPEN", "PRESS A BUTTON", "RELEASE TO SET", "SPECIAL AREA",
-            "easyChat.EVENTS|{POKEBLOCK}",
+            "CANCEL2", "CHECK_TAG", "ESC/2ND CANCELS", "OPEN", "PRESS A BUTTON", "RELEASE TO SET",
+            "SPECIAL AREA", "TAKE_MAIL", "easyChat.EVENTS|{POKEBLOCK}",
         }
         for language in ("fr", "de", "es", "it", "ja-Hrkt"):
             with self.subTest(language=language):

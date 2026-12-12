@@ -18,12 +18,13 @@ LANGUAGES = ("fr", "de", "es", "it", "ja-Hrkt", "ko")
 # exactly the one key this split actually added.  v0.3.51 rewords two of
 # them to the cart's own line breaks ("%s is getting pumped!", "%s's
 # shrouded in MIST!"), whose old keys the engine no longer reaches: 549.
-NEW_ENTRY_COUNT = 532
-# The corpus confirms AM/PM as the English source in these locales.  They are
-# intentionally omitted from those override tables so the runtime does not
-# carry a pointless identity override; the complete-set check accounts for
-# that explicit no-op policy below.
-NO_OP_ENGINE_KEYS = {"AM", "PM"}
+# v0.4.6 moves 454 more to cart-label reads (RomText), translated through
+# the rom_text catalog instead, and AM/PM (the Pokegear clock) too: 76.
+NEW_ENTRY_COUNT = 76
+# Keys of the batch the corpus confirms as the English source, kept out of
+# the override tables (the Pokegear's AM/PM were the last two: since v0.4.6
+# the clock reads String_AM/String_PM from the cart).
+NO_OP_ENGINE_KEYS = frozenset()
 # The specific 550-key batch the upstream Gen-2 work added, frozen at the
 # time it landed. This has to be an explicit, persisted list rather than
 # "every key currently tagged engine-corpus": the engine has kept growing

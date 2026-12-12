@@ -2,7 +2,7 @@
 
 This file tracks, game by game, what the translation mods cannot translate, or translate only through a compromise, because of how gen1recomp draws the text. The mods use only the public `gen1recomp` content and hook APIs, so a gap here is closed by an engine change, never by reaching into private UI classes.
 
-The pin is gen1recomp v0.4.0 (`5bf900e3`, `gen1recomp_revision` in `config/shared/engine_manifest.json` and `config/pipeline.toml`). Each game section says which revision its file:line citations were reviewed at; a citation marked "(v0.4.0)" was checked against the pin, one marked "(v0.3.63)" against the previous pin. Line numbers drift between releases, so a citation from an older revision names the right function, not always the right line.
+The pin is gen1recomp v0.4.10 (`f857204b`, `gen1recomp_revision` in `config/shared/engine_manifest.json` and `config/pipeline.toml`). Each game section says which revision its file:line citations were reviewed at; a citation marked "(v0.4.10)" was checked against the pin, one marked "(v0.4.0)" or "(v0.3.63)" against an earlier pin. Line numbers drift between releases, so a citation from an older revision names the right function, not always the right line.
 
 Each game section follows the same order:
 
@@ -20,7 +20,7 @@ Two reports that are not translation gaps close the file: gen1recomp rendering b
 
 ## Contents
 
-- [Open gaps at the pinned revision (v0.4.0)](#open-gaps-at-the-pinned-revision-v040)
+- [Open gaps at the pinned revision (v0.4.10)](#open-gaps-at-the-pinned-revision-v0410)
 - [RBY](#rby): Red, Blue and Yellow
 - [Gold and Silver](#gold-and-silver): Gold, Silver and Crystal
 - [FireRed](#firered): FireRed and LeafGreen
@@ -31,13 +31,15 @@ Two reports that are not translation gaps close the file: gen1recomp rendering b
 - [Build tooling bugs in `tools/modkit.py` on Windows](#build-tooling-bugs-in-toolsmodkitpy-on-windows-not-translation-gaps)
 - [History of the fixed entries](upstream-fixes-history.md) and the [game3 hardcoded-text inventory](game3-hardcoded-text-inventory.md)
 
-## Open gaps at the pinned revision (v0.4.0)
+## Open gaps at the pinned revision (v0.4.10)
 
 The code path behind every entry below was checked against the pinned tree; figures measured at an older revision are dated in the entry itself. Most entries leave text in English because no override reaches it; FireRed entries 14 and 15 are translated today, through a catalog `modkit pack` would refuse if it were keyed the usual way, and Emerald entry 9 is translated but overflows.
 
 | Game | Entry | What is affected | Upstream change needed |
 | --- | --- | --- | --- |
-| Red, Blue, Yellow | — | Nothing known | — |
+| Red, Blue, Yellow | [Cart affixes the engine joins in the English order](#cart-affixes-the-engine-joins-in-the-english-order) | French and Italian `Enemy `, every target's `'s PC` | Read the whole phrase from a `%s` template (`Strings()` or a cart row with a buffer) |
+| Gold, Silver, Crystal | [Cart affixes the engine joins in the English order](#cart-affixes-the-engine-joins-in-the-english-order) | French and Italian `Enemy `, the PC's `Got `/`Stored `, the town map's `'S NEST` | As above |
+| Red, Blue, Yellow; Gold, Silver, Crystal | [Cart lines whose values a translation reorders](#cart-lines-whose-values-a-translation-reorders) | A few battle, item and shop lines per language (Gen 1: `_MoveIsDisabledText`, `_VitaminStatRoseText`…; Gold: 10 in French, 38 in Japanese) | Numbered slots in `RomText`, or a named table from every caller |
 | Gold, Silver, Crystal | [Buena's password words](#buenas-password-words-crystal) | Crystal: the radio password's town, type and station words | Pass a `string` word through `Strings()` (or a registry) where it is drawn |
 | Gold, Silver, Crystal | [Item descriptions](#item-and-tm-descriptions-in-the-pack) | The PACK's item and TM descriptions | A `description` field in the Gen 2 `items` registry, or `Strings()` on the description |
 | Gold, Silver, Crystal | [Default box names](#default-box-names) | `BOX1` … `BOX14` for a box the player never renamed | `Strings()` in `Boxes.defaultName` |
@@ -73,6 +75,7 @@ Summary of what a translation mod can reach at the pinned revision:
 | Surface | Reachable | Mechanism |
 | --- | --- | --- |
 | Cart dialogue, Red/Blue and Yellow | Yes | `mod.content.text:override(label, value)`, by pokered label, with a Yellow layer |
+| Cart strings the engine reads by label beside the dialogue (battle and Safari menus, stat box, PC names, naming-screen titles, link results, Yellow's diploma and printer) | Yes since v0.4.6 | The same `text` registry; `tools/rby/extract_strings.lua` lists them, `pipeline/rby/rom_strings.py` joins them |
 | Engine strings (menus, battle messages, options, launcher) | Yes | `strings` registry, `overrides/<language>/rby/engine.json` |
 | Status abbreviations | Yes | `statuses` registry |
 | Pokédex kinds | Yes | `species_kinds` catalog |
@@ -80,7 +83,11 @@ Summary of what a translation mod can reach at the pinned revision:
 
 ### Required upstream capabilities
 
-None at v0.3.63. The last entry this list held, Silph Co. 9F's nurse, reads her three labels from the dialogue catalog (`data/scripts/flavor/silph_co_9f.lua:14-21`, v0.3.63).
+#### Cart affixes the engine joins in the English order
+
+Since v0.4.6 the engine reads short cart strings by label and joins them to a name itself: `romLine("EnemyText") .. name` for a foe (`Battle:battlerName`, Gen 1 and Gen 2), `playerName .. RomText(data, "PlayersPCText")` for the PC's name, and in Gen 2 the PC's `Got `/`Stored ` and the town map's `'S NEST`. The English cart puts these affixes on that side; the French and Italian carts write the foe's qualifier after the name (`" ennemi"`, `" nemico"`), and every target writes the PC's owner after it (`"PC DE "`, `"PC VON "`, `"PC DI "`). Translated in place, the engine would print `" ennemiRATTATA"` or `"REDPC DE "`. The pipeline keeps the English for an affix whose side differs (`affix_mismatch` in `rom_text_coverage`/`rom_strings`), and for a piece the engine joins to the next one without the separator the English has there (`¡Adelante,` before a Crystal nickname, where `Go! ` keeps a space); a piece that keeps its line break (`\nlance\v` .. move name) ships as the cart has it. Fix: read the whole phrase from a template with a `%s` (a `Strings()` key or a cart row with a buffer), so a translation places the name.
+
+The naming screen's title is the reverse case and is handled: the engine prints `YourTextString` or `RivalsTextString`, then `NameTextString` (`src/ui/NamingScreen.lua:94-95`, `src/ui/OakSpeech.lua:474-475`, v0.4.10), as the English cart does (`YOUR ` + `NAME?`), while the French, Spanish and Italian carts hold whole titles (`VOTRE NOM?`, `NOM?`). `config/rby/rom_strings.json` splits those titles before their question mark, so the engine's join prints each title once, on the effective catalog of each edition (Yellow's layer applied first); when a title cannot be split, every piece of the composition keeps its English.
 
 ### Translated via a compromise (`engine-contract-gap`)
 
@@ -129,12 +136,20 @@ Summary of what a translation mod can reach at the pinned revision:
 | Menu rows the engine hands to a public list hook (PC, START menu descriptions, party submenu) | Yes | `ui.*` hooks, `config/gsc/literal_handlers.json` |
 | Status abbreviations, #DEX kinds and texts | Yes | `statuses` and `pokemon` registries |
 | Pokédex heights and weights in metres and kilograms | Yes since v0.3.61 | `pokemon` patches (`dexEntry.heightM`/`weightKg`) |
-| Battle messages and the few other lines the engine reads by cart label (`Battle:romText`, `src/core/RomText.lua`) | Yes since v0.4.0 | `rom_text` registry (`data.text`), `lang/rom_text.lua` plus Crystal's own wording in `lang/crystal_rom_text.lua` |
+| Cart text the engine reads by label (`src/core/RomText.lua`): the battle messages since v0.4.0, and since v0.4.6 most menus, the PC, the Pokégear, the Pokédex, the mart and link screens, Crystal's Battle Tower and mobile screens | Yes | `rom_text` registry (`data.text`), `lang/rom_text.lua` plus Crystal's own wording in `lang/crystal_rom_text.lua`; every label the Gold or Crystal importer extracts is in scope |
 | Buena's password words, item descriptions, default box names, in-game trades | **No** | see below |
 
 ### Required upstream capabilities
 
-Gen 2 keys its script text by `bank:address`. The engine reads a small part of the cart's text by label from `data.text` instead (the battle messages since v0.4.0, Crystal's gender question and Battle Tower rules, the Union Room's cancelled link), which the mod overrides through the `rom_text` registry; `config/gsc/rom_text_scope.json` lists the files that read it. A screen that prints cart text through neither, nor `Strings()`, is out of a mod's reach.
+Gen 2 keys its script text by `bank:address`. The engine reads the rest of the cart's text by label from `data.text` instead (the battle messages since v0.4.0; since v0.4.6, which moved 843 Gen 2 `Strings()` keys to `RomText`, the menus and most screens), which the mod overrides through the `rom_text` registry. `pipeline/gsc/rom_text.py` joins every extracted label to the corpus row of the same name; `config/gsc/rom_text_scope.json` names the files that pass named values and the character grids left out. A screen that prints cart text through neither, nor `Strings()`, is out of a mod's reach.
+
+#### Cart lines whose values a translation reorders
+
+`RomText` fills a line's slots (`{STRBUF}`, `{NUM}`, `{ITEM}`…) in the order its caller passes the values, except for `Battle:romText`, which passes them by name (`src/core/RomText.lua`, v0.4.10). A cart whose line names the values in another order than the English (the French `DisabledMoveText` and `SpiteEffectText`, a Japanese mart's price and quantity) cannot be printed by a positional caller, and before v0.4.6 these lines were `Strings()` keys a translation reordered with numbered directives. The pipeline keeps the English for such a line (`slots_mismatch` in `rom_text_coverage`): 10 Gold lines in French, 23 to 25 in German, Spanish and Italian, 35 to 38 in Japanese and Korean. Gen 1 has the same constraint since v0.4.6, and a worse failure: a line whose value count does not fit the call raises an error. Its dialogue therefore keeps the English value slots (`{USER}`, `{TARGET}`, `{RAM:…}`, `{NUM:…}`) in order on every line, and every slot on a line the engine names in its code (`dialogue_slot_guard` in the coverage report, `pipeline/rby/rom_strings.py`): `_MoveIsDisabledText` and `_VitaminStatRoseText` in French, the Antidote and Parlyz Heal lines in German, the poison and burn damage lines in Italian. Fix: numbered slots in `RomText` (`{2:STRBUF}`), or named values from every caller as `Battle:romText` does.
+
+#### Crystal lines laid out differently from Gold's
+
+Every edition applies `lang/rom_text.lua`, and Crystal applies `lang/crystal_rom_text.lua` on top. Where Crystal's English has other slots or another line count than Gold's under the same label (Crystal's `GoMonText` is `Go! `, the nickname printed apart; Gold's is `Go! {STRBUF}!`) and the corpus has no Crystal row to translate it, Gold's translation would not fit Crystal's call, so the Crystal catalog puts Crystal's English back for that label.
 
 #### Buena's password words (Crystal)
 

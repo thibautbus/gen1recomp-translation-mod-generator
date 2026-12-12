@@ -29,7 +29,9 @@ from .join import (
     join_gs_pointers, load_gs_dialogue_overrides, load_gs_placeholder_decisions,
     load_gs_pointer_decisions, load_gold_silver_pointer_aliases, read_corpus_rows,
 )
-from .rom_text import join_rom_text, parse_rom_text_catalog, rom_text_scope
+from .rom_text import (
+    joined_labels, join_rom_text, parse_rom_text_catalog, rom_text_edition_layer, rom_text_scope,
+)
 from .text import parse_gs_text_catalog
 from .trainer_names import parse_trainer_names, trainer_name_catalog
 from ..shared.leak_audit import audit_generated_catalogs
@@ -126,7 +128,8 @@ GS_CATALOG_HOOKS = {
     "decorations": "mod.content.decorations:patch(id, { name = value })",
     "radio_channels": "mod.content.radio_channels:patch(id, { name = value })",
     # The cart text the engine reads by label (data.text, src/core/RomText.lua):
-    # the Gen 2 battle messages since gen1recomp v0.4.0 (pipeline.gsc.rom_text).
+    # the battle messages since gen1recomp v0.4.0, nearly every menu and screen
+    # since v0.4.6 (pipeline.gsc.rom_text).
     "rom_text": "mod.content.rom_text:override(id, value)",
 }
 GS_CATALOG_HOOKS["ui_labels"] = None
@@ -1309,18 +1312,22 @@ def build_gs_dialogue_mod(
         rom_text, rom_text_stats = join_rom_text(
             rom_text_source, rom_text_scope(engine_source, rom_text_source),
             corpus_rows, language, "gs.",
+            joined=joined_labels(engine_source, rom_text_source),
         )
         extra_catalogs["rom_text"] = rom_text
         stats["rom_text"] = rom_text_stats
         # Crystal's catalog carries its own row for every label in scope;
-        # the ones that read the same as Gold/Silver's add nothing on top of
-        # the catalog every edition applies.
-        crystal_rom_text = (crystal_catalogs or {}).get("rom_text")
-        if crystal_rom_text:
-            crystal_catalogs["rom_text"] = {
-                label: value for label, value in crystal_rom_text.items()
-                if rom_text.get(label) != value
-            }
+        # it ships what differs from the catalog every edition applies
+        # (pipeline.gsc.rom_text.rom_text_edition_layer).
+        crystal_extracted_path = (
+            Path(crystal_out_dir) / "gs_rom_text.tsv" if crystal_out_dir is not None else None
+        )
+        if crystal_catalogs is not None and crystal_extracted_path is not None \
+                and crystal_extracted_path.is_file():
+            crystal_catalogs["rom_text"] = rom_text_edition_layer(
+                rom_text, rom_text_source, crystal_catalogs.get("rom_text") or {},
+                parse_rom_text_catalog(crystal_extracted_path),
+            )
             if crystal_coverage is not None and isinstance(crystal_coverage.get("rom_text"), dict):
                 crystal_coverage["rom_text"]["shipped"] = len(crystal_catalogs["rom_text"])
     stats["index_catalogs"] = index_stats

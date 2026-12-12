@@ -384,7 +384,7 @@ end
 '''
 
 
-def generate_mod(items: Iterable[Alignment], destination: str | Path, mod_id: str = "translation-fr", language: str = "fr", modkit_worksheet: str | Path | None = None, report_path: str | Path | None = None, engine_catalog: str | Path | None = None, engine_overrides: str | Path | None = None, strict_engine: bool = False, semantic_anchors: str | Path | None = None, semantic_anchor_decisions: str | Path | None = None, target_name: str | None = None, literal_handlers: str | Path | None = None, target_description: str | None = None, engine_source: str | Path | None = None, engine_scope: str | Path | None = None, engine_manifest: str | Path | None = None, font_source: str | Path | None = None, font_profile: str = "fusion", yellow_dialogue: dict[str, str] | None = None, yellow_stats: dict | None = None, yellow_catalogs: dict[str, dict[str, str]] | None = None, yellow_engine_overrides: dict[str, str] | None = None, precomputed_join: tuple[dict, dict] | None = None, engine_profile: str = PINNED_PROFILE, pokedex_entries: str | Path | None = None) -> Path:
+def generate_mod(items: Iterable[Alignment], destination: str | Path, mod_id: str = "translation-fr", language: str = "fr", modkit_worksheet: str | Path | None = None, report_path: str | Path | None = None, engine_catalog: str | Path | None = None, engine_overrides: str | Path | None = None, strict_engine: bool = False, semantic_anchors: str | Path | None = None, semantic_anchor_decisions: str | Path | None = None, target_name: str | None = None, literal_handlers: str | Path | None = None, target_description: str | None = None, engine_source: str | Path | None = None, engine_scope: str | Path | None = None, engine_manifest: str | Path | None = None, font_source: str | Path | None = None, font_profile: str = "fusion", yellow_dialogue: dict[str, str] | None = None, yellow_stats: dict | None = None, yellow_catalogs: dict[str, dict[str, str]] | None = None, yellow_engine_overrides: dict[str, str] | None = None, precomputed_join: tuple[dict, dict] | None = None, engine_profile: str = PINNED_PROFILE, pokedex_entries: str | Path | None = None, rom_strings: dict[str, str] | None = None, rom_strings_report: dict | None = None) -> Path:
     """Generate a mod; ``strict_engine`` requires scaffold/catalog presence only.
 
     It does not require complete engine translations: unresolved entries remain
@@ -412,15 +412,30 @@ def generate_mod(items: Iterable[Alignment], destination: str | Path, mod_id: st
     join_report = None
     engine_report = None
     engine_values = None
+    source_keys = None
     worksheets = None
     if modkit_worksheet and strict_engine:
         require_worksheets(modkit_worksheet)
+    slot_guarded: dict[str, str] = {}
     if modkit_worksheet:
         worksheets = read_worksheets(modkit_worksheet)
         if precomputed_join is not None:
             joined, join_report = precomputed_join
         else:
             joined, join_report = join_catalogs(rows, worksheets, language)
+        if rom_strings:
+            # The cart strings the engine prints by label beside the dialogue
+            # (pipeline/rby/rom_strings.py) ship with it, through content.text.
+            joined = {**joined, "dialogue": {**rom_strings, **joined.get("dialogue", {})}}
+        if engine_source and "dialogue" in joined:
+            # RomText fills the slots of a line the engine reads by label in
+            # argument order (pipeline.rby.rom_strings.guard_slots).
+            from .rom_strings import engine_text_reads, guard_slots
+            english = {entry.key: entry.english for entry in worksheets.get("dialogue", ())}
+            kept, slot_guarded = guard_slots(
+                joined["dialogue"], english, engine_text_reads(engine_source, english),
+            )
+            joined = {**joined, "dialogue": kept}
         if engine_catalog is None and strict_engine:
             engine_catalog = Path(modkit_worksheet) / "strings.lua"
     if engine_catalog:
@@ -438,8 +453,6 @@ def generate_mod(items: Iterable[Alignment], destination: str | Path, mod_id: st
             catalog.setdefault(key, "")
         for key in sorted(engine_dynamic_values(scope)):
             catalog.setdefault(key, "")
-        for key in sorted(ENGINE_CATALOG_EXTRA_KEYS):
-            catalog.setdefault(key, "")
         engine_callsites = None
         source_path = None
         if engine_source:
@@ -449,7 +462,14 @@ def generate_mod(items: Iterable[Alignment], destination: str | Path, mod_id: st
             else:
                 source_path, _, _ = verified_source(engine_source, scope)
             engine_callsites = iter_callsites(source_path)
-            for key in sorted(complete_engine_keys(engine_callsites, scope)):
+            source_keys = complete_engine_keys(engine_callsites, scope)
+            for key in sorted(source_keys):
+                catalog.setdefault(key, "")
+        # The qid-driven keys (pipeline/rby/join.py) only where the engine
+        # still prints them through Strings(): a checkout that reads the
+        # line from the cart by label leaves it to the dialogue.
+        for key in sorted(ENGINE_CATALOG_EXTRA_KEYS):
+            if source_keys is None or key in source_keys:
                 catalog.setdefault(key, "")
         overrides = load_engine_overrides(engine_overrides)
         stale_overrides = sorted(set(overrides) - set(catalog))
@@ -493,12 +513,21 @@ def generate_mod(items: Iterable[Alignment], destination: str | Path, mod_id: st
     pokedex_values, pokedex_report = pokedex_footer_catalog(rows, language)
     if engine_values is None:
         engine_values = {}
+
+    def _reached(values: dict[str, str]) -> dict[str, str]:
+        if source_keys is None:
+            return values
+        return {key: value for key, value in values.items() if key in source_keys}
+
+    sendout_values, pokedex_values = _reached(sendout_values), _reached(pokedex_values)
     qid_values = {**sendout_values, **pokedex_values}
     engine_values.update(qid_values)
     romtext_values, romtext_report = romtext_fallback_catalog(engine_values, rows, language)
+    romtext_values = _reached(romtext_values)
     qid_values.update(romtext_values)
     engine_values.update(romtext_values)
     enemy_values, enemy_report = enemy_qualifier_catalog(rows, language)
+    enemy_values = _reached(enemy_values)
     qid_values.update(enemy_values)
     engine_values.update(enemy_values)
     # The qid-driven catalogs above inject translated values AFTER the matcher
@@ -704,7 +733,7 @@ def generate_mod(items: Iterable[Alignment], destination: str | Path, mod_id: st
             "qids": (join_report.get("demo_names") or {}).get("qids"),
         }
         strings_sendout_total = len(sendout_values)
-        strings_sendout_translated = sendout_report["translated"]
+        strings_sendout_translated = sum(1 for value in sendout_values.values() if value)
         rom_total += strings_sendout_total
         rom_translated += strings_sendout_translated
         rom_details["strings_sendout"] = {
@@ -719,14 +748,14 @@ def generate_mod(items: Iterable[Alignment], destination: str | Path, mod_id: st
             "translated": strings_pokedex_translated, "total": strings_pokedex_total,
         }
         strings_romtext_total = len(romtext_values)
-        strings_romtext_translated = romtext_report["translated"]
+        strings_romtext_translated = sum(1 for value in romtext_values.values() if value)
         rom_total += strings_romtext_total
         rom_translated += strings_romtext_translated
         rom_details["strings_romtext"] = {
             "translated": strings_romtext_translated, "total": strings_romtext_total,
         }
         strings_enemy_total = len(enemy_values)
-        strings_enemy_translated = enemy_report["translated"]
+        strings_enemy_translated = sum(1 for value in enemy_values.values() if value)
         rom_total += strings_enemy_total
         rom_translated += strings_enemy_translated
         rom_details["strings_enemy"] = {
@@ -779,5 +808,9 @@ def generate_mod(items: Iterable[Alignment], destination: str | Path, mod_id: st
                     "covered_by_yellow_engine": effective["covered_by_yellow_engine"],
                     "note": "Corpus-backed Yellow dialogue fallbacks and Yellow-only engine strings are included in engine coverage.",
                 }
+        if rom_strings_report is not None:
+            report["rom_strings"] = {**rom_strings_report, "runtime_dependency": "mod.content.text"}
+        if slot_guarded:
+            report["dialogue_slot_guard"] = dict(sorted(slot_guarded.items()))
         Path(report_path).write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return destination
