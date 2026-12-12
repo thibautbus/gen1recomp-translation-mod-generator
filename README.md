@@ -478,6 +478,7 @@ the same split.
 | `pipeline/shared/` | `project.py`, `dependencies.py`, `rom_paths.py`, `roms.py`, `subprocess_run.py`, `engine_profile.py` | Resolve paths, verify private ROMs and prepare pinned dependencies. |
 | `pipeline/shared/` | `corpus.py`, `model.py`, `align.py`, `worksheet.py`, `tokens.py`, `generate.py` | Parse parallel corpora, align qids, preserve control-token contracts and write Lua. |
 | `pipeline/shared/` | `engine_manifest.py`, `strings_harvest.py`, `engine.py` | The pinned engine string universe, the `Strings()`/RomText callsite harvester, and the engine-string join Red/Blue and Gold share. |
+| `pipeline/shared/` | `engine_drift.py` | Compare the pinned engine source with a newer release and report the translated text that moved. |
 | `pipeline/shared/` | `mod_assets.py`, `validate.py`, `leak_audit.py` | What every mod ships besides its catalogs (fonts, load priority), and the release gates. |
 | `pipeline/shared/` | `pokedex_metrics.py` | The official Pokédex heights and weights in metres and kilograms (pret pokeemerald's `pokedex_entries.h`, pinned as `[pret.pokedex_metrics]`), which every mod patches into each species. |
 | `pipeline/rby/` | `build.py`, `join.py`, `mod.py`, `yellow.py`, `yellow_audit.py`, `literals.py` | Build the Red/Blue and Yellow mod: join the catalogs, resolve literal handlers, write the mod and its Yellow layer. |
@@ -521,6 +522,17 @@ python scripts/pipeline.py engine-backlog-matrix
 
 This produces the cross-language backlog matrix under
 `.cache/audit/engine-backlog/`.
+
+### New engine releases
+
+`.github/workflows/engine-drift.yml` compares the pinned gen1recomp revision with its latest release once a day. It opens an issue labelled `engine-update` when that release moves text the mods translate or adds text a game prints, and updates that issue while it stays open. It reads the engine's source only, without a ROM and without running it, so a change in the ROM extraction or in a screen's layout does not show.
+
+To compare two checkouts by hand:
+
+```sh
+python -m pipeline.shared.engine_drift --pinned <checkout> --latest <checkout> \
+  --pinned-name <revision> --tag <release tag> --output report.md
+```
 
 ### Release builds
 
